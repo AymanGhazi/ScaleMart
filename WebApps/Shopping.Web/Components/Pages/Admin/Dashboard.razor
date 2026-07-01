@@ -1,0 +1,223 @@
+@page "/admin"
+@layout AdminLayout
+@attribute [Authorize(Policy = KeycloakPolicies.RequireAdmin)]
+@inject ICatalogService Catalog
+@inject IOrderingService OrderingService
+@inject DiscountGrpcCouponService DiscountGrpc
+@inject IStringLocalizer<Strings> Loc
+
+<PageTitle>@Loc["Admin_Dashboard_PageTitle"]</PageTitle>
+
+<section class="space-y-8">
+    <div>
+        <p class="text-xs font-semibold uppercase tracking-wide text-primary-700 dark:text-primary-300">@Loc["Admin_Dashboard_Kicker"]</p>
+        <h1 class="mt-1 text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">@Loc["Admin_Dashboard_Headline"]</h1>
+        <p class="mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-400">
+            @Loc["Admin_Dashboard_Subtitle"]
+        </p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="rounded-3xl border border-slate-200/70 bg-white/95 p-5 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/65">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-custom">@Loc["Admin_Dashboard_StatSkusLabel"]</p>
+            <p class="mt-3 text-3xl font-semibold text-slate-900 dark:text-white">@( _catalogTotal?.ToString("N0") ?? "…")</p>
+            <p class="mt-2 text-xs text-muted-custom">@Loc["Admin_Dashboard_StatSkusHint"]</p>
+        </div>
+        <div class="rounded-3xl border border-slate-200/70 bg-white/95 p-5 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/65">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-custom">@Loc["Admin_Dashboard_StatOrdersLabel"]</p>
+            <p class="mt-3 text-3xl font-semibold text-slate-900 dark:text-white">@( _orderLedger?.Length.ToString("N0") ?? "…")</p>
+            <p class="mt-2 text-xs text-muted-custom">@Loc["Admin_Dashboard_StatOrdersHint"]</p>
+        </div>
+        <div class="rounded-3xl border border-slate-200/70 bg-white/95 p-5 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/65">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-custom">@Loc["Admin_Dashboard_StatGmvLabel"]</p>
+            <p class="mt-3 text-3xl font-semibold text-slate-900 dark:text-white">@( _gmv is decimal gm ? CurrencyDisplay.FormatWhole(gm) : "…")</p>
+            <p class="mt-2 text-xs text-muted-custom">@Loc["Admin_Dashboard_StatGmvHint"]</p>
+        </div>
+        <div class="rounded-3xl border border-slate-200/70 bg-white/95 p-5 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/65">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-custom">@Loc["Admin_Dashboard_StatPromosLabel"]</p>
+            <p class="mt-3 text-3xl font-semibold text-slate-900 dark:text-white">@( _discountHits?.ToString("N0") ?? "…")</p>
+            <p class="mt-2 text-xs text-muted-custom">@Loc["Admin_Dashboard_StatPromosHint"]</p>
+        </div>
+    </div>
+
+    <div class="grid gap-6 xl:grid-cols-12">
+        <div class="xl:col-span-5">
+            <Card Hoverable="false">
+                <Header>
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-primary-600/15 text-primary-700 dark:bg-primary-500/10 dark:text-primary-200">
+                            <Icon Name="sparkles" class="h-5 w-5"/>
+                        </span>
+                        <div>
+                            <p class="text-sm font-semibold text-slate-900 dark:text-white">@Loc["Admin_Dashboard_MomentumTitle"]</p>
+                            <p class="text-xs text-muted-custom">@Loc["Admin_Dashboard_MomentumSubtitle"]</p>
+                        </div>
+                    </div>
+                </Header>
+                <ChildContent>
+                    <div class="mt-2 grid grid-cols-7 gap-2 pb-5">
+                        @foreach (var bar in _sparklineBars)
+                        {
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="relative flex h-32 w-full items-end overflow-hidden rounded-2xl bg-slate-100/80 shadow-inner dark:bg-slate-800/70">
+                                    <div class="w-full rounded-t-2xl bg-gradient-to-br from-primary-600 via-primary-700 to-blue-900 transition-[height] duration-300 ease-out dark:from-primary-400 dark:to-blue-900"
+                                         style="@($"height:{bar.H}%")"></div>
+                                </div>
+                                <div class="text-[10px] font-semibold uppercase tracking-wide text-muted-custom">@bar.Day</div>
+                            </div>
+                        }
+                    </div>
+                </ChildContent>
+            </Card>
+        </div>
+
+        <div class="space-y-4 xl:col-span-7">
+            <Card Pad="false" Hoverable="false">
+                <ChildContent>
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 px-6 py-4 dark:border-slate-800">
+                        <div>
+                            <p class="text-sm font-semibold text-slate-900 dark:text-white">@Loc["Admin_Dashboard_PipelineTitle"]</p>
+                            <p class="text-xs text-muted-custom">@Loc["Admin_Dashboard_PipelineSubtitle"]</p>
+                        </div>
+                        <Button Variant="outline" Size="sm" Type="button" Href="/admin/orders">@Loc["Admin_Dashboard_ViewAllOrders"]</Button>
+                    </div>
+                    <div class="divide-y divide-slate-200/70 dark:divide-slate-800">
+                        @if (_orderLedger is null)
+                        {
+                            <div class="px-6 py-8 space-y-3">
+                                @for (var i = 0; i < 4; i++)
+                                {
+                                    <Skeleton Variant="line" ExtraClass="h-16 rounded-2xl"/>
+                                }
+                            </div>
+                        }
+                        else if (_orderLedger.Length == 0)
+                        {
+                            <div class="px-6 py-12 text-center text-sm text-muted-custom">@Loc["Admin_Dashboard_EmptyLedger"]</div>
+                        }
+                        else
+                        {
+                            @foreach (var order in TopOrders())
+                            {
+                                <div class="flex flex-wrap items-center justify-between gap-4 px-6 py-4">
+                                    <div class="space-y-1">
+                                        <p class="font-semibold text-slate-900 dark:text-white">@order.OrderName</p>
+                                        <p class="text-xs text-muted-custom"><code>@order.CustomerId</code></p>
+                                    </div>
+                                    <div class="space-y-2 text-end">
+                                        <p class="text-xl font-semibold text-slate-900 dark:text-white">@CurrencyDisplay.Format(order.TotalPrice)</p>
+                                        <Badge Variant="@BadgeVariant(order.Status)">@order.Status</Badge>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </ChildContent>
+            </Card>
+
+            <div class="grid gap-4 lg:grid-cols-2">
+                <Card Hoverable="true">
+                    <ChildContent>
+                    <div class="flex items-start gap-4">
+                        <Icon Name="package" class="mt-1 h-8 w-8 text-primary-600 dark:text-primary-300"/>
+                        <div class="space-y-3">
+                            <p class="font-semibold text-slate-900 dark:text-white">@Loc["Admin_Dashboard_CatalogDeskTitle"]</p>
+                            <p class="text-sm text-muted-custom">@Loc["Admin_Dashboard_CatalogDeskBody"]</p>
+                            <Button Variant="primary" Size="sm" Type="button" Href="/admin/products">@Loc["Admin_Dashboard_CatalogDeskCta"]</Button>
+                        </div>
+                    </div>
+                    </ChildContent>
+                </Card>
+                <Card Hoverable="true">
+                    <ChildContent>
+                    <div class="flex items-start gap-4">
+                        <Icon Name="percent" class="mt-1 h-8 w-8 text-amber-500"/>
+                        <div class="space-y-3">
+                            <p class="font-semibold text-slate-900 dark:text-white">@Loc["Admin_Dashboard_IncentivesTitle"]</p>
+                            <p class="text-sm text-muted-custom">@Loc["Admin_Dashboard_IncentivesBody"]</p>
+                            <Button Variant="outline" Size="sm" Type="button" Href="/admin/discounts">@Loc["Admin_Dashboard_IncentivesCta"]</Button>
+                        </div>
+                    </div>
+                    </ChildContent>
+                </Card>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    private long? _catalogTotal;
+    private OrderModel[]? _orderLedger;
+    private decimal? _gmv;
+    private long? _discountHits;
+    private List<(string Day, int H)> _sparklineBars = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        try
+        {
+            var meta = await Catalog.GetProducts(1, 1);
+            _catalogTotal = meta.TotalItemCount;
+        }
+        catch
+        {
+            _catalogTotal = null;
+        }
+
+        try
+        {
+            var pack = await OrderingService.GetOrders(0, 1000);
+            var data = pack.Orders?.Data?.ToArray() ?? Array.Empty<OrderModel>();
+            _orderLedger = data;
+            _gmv = data.Sum(x => x.TotalPrice);
+        }
+        catch
+        {
+            _orderLedger = Array.Empty<OrderModel>();
+            _gmv = null;
+        }
+
+        try
+        {
+            var page = await Catalog.GetProducts(1, 250);
+            var discounts = await DiscountGrpc.GetAllDiscountsAsync(page.Products.Select(p => p.Name));
+            _discountHits = discounts.Values.LongCount(v => v is { Exists: true, Amount: > 0 });
+        }
+        catch
+        {
+            _discountHits = null;
+        }
+
+        _sparklineBars = BuildSparkline(_gmv ?? 0m);
+    }
+
+    private IEnumerable<OrderModel> TopOrders()
+    {
+        if (_orderLedger is null) yield break;
+        foreach (var o in _orderLedger.OrderByDescending(x => x.TotalPrice).Take(6))
+            yield return o;
+    }
+
+    private static List<(string Day, int H)> BuildSparkline(decimal revenue)
+    {
+        var rnd = new Random(unchecked((int)((long)(revenue * 1337m) % int.MaxValue) + 13));
+        var weights = Enumerable.Range(0, 7).Select(_ => rnd.NextDouble() + 0.2).ToArray();
+        var sum = weights.Sum();
+        var heights = weights.Select(w => (int)Math.Clamp(Math.Round((w / sum) * 88d) + 12d, 18d, 92d)).ToArray();
+        var labels = new[] { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
+        return labels.Select((day, idx) => (day, heights[idx])).ToList();
+    }
+
+    private static string BadgeVariant(OrderStatus status) => status switch
+    {
+        OrderStatus.Completed => "success",
+        OrderStatus.Pending => "warning",
+        OrderStatus.Cancelled => "danger",
+        _ => "neutral",
+    };
+}

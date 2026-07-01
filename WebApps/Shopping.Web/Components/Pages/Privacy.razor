@@ -1,0 +1,17 @@
+@page "/privacy"
+@attribute [AllowAnonymous]
+@inject IStringLocalizer<Strings> Loc
+
+<PageTitle>@Loc["Privacy_PageTitle"]</PageTitle>
+
+<section class="app-container max-w-3xl space-y-6 px-4 py-14 sm:px-6 lg:px-8">
+    <h1 class="text-4xl font-semibold text-slate-900 dark:text-white">@Loc["Privacy_Headline"]</h1>
+    <p class="text-lg text-muted-custom">
+        @Loc["Privacy_Lead"]
+    </p>
+    <ul class="list-disc space-y-3 ps-6 text-slate-700 dark:text-slate-200">
+        <li>@Loc["Privacy_Bullet1"]</li>
+        <li>@Loc["Privacy_Bullet2a"]<code class="rounded bg-slate-100 px-2 py-0.5 dark:bg-slate-800">localStorage</code>@Loc["Privacy_Bullet2b"]</li>
+        <li>@Loc["Privacy_Bullet3"]</li>
+    </ul>
+</section>

@@ -1,0 +1,28 @@
+﻿
+
+namespace Ordering.Domain.Models
+{
+    public class Customer :Entity<CustomerId>
+    {
+        /// <summary>Orders placed by this customer (one customer, many orders).</summary>
+        public ICollection<Order> Orders { get; private set; } = new List<Order>();
+
+        public string Name { get; private set; } = default!;
+        public string Email { get; private set; } = default!;
+        public static Customer Create(CustomerId id, string name, string email)
+        {
+            ArgumentException.ThrowIfNullOrEmpty(name, nameof(name));
+            ArgumentException.ThrowIfNullOrEmpty(email, nameof(email));
+
+            var customer = new Customer
+            {
+                Id = id,
+                Name = name,
+                Email = email
+            };
+
+            return customer;
+        }
+
+    }
+}

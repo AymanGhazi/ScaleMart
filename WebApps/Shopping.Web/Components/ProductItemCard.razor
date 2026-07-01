@@ -1,0 +1,92 @@
+@inject ICatalogService CatalogService
+@inject IBasketService BasketService
+@inject NavigationManager Navigation
+@inject CurrentUser CurrentUser
+
+<article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-card dark:border-slate-700/80 dark:bg-slate-900">
+    <a href="@($"/product/{Product.Id}")" class="relative block overflow-hidden bg-slate-100 dark:bg-slate-800">
+        <img src="@($"images/product/{Product.ImageFile}")"
+             alt=""
+             class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"/>
+    </a>
+    <div class="flex flex-1 flex-col gap-3 p-4">
+        <div>
+            <a href="@($"/product/{Product.Id}")"
+               class="line-clamp-2 text-lg font-semibold text-slate-900 transition hover:text-primary-600 dark:text-white dark:hover:text-primary-400">
+                @Product.Name
+            </a>
+            <p class="mt-2 line-clamp-3 text-sm text-slate-600 dark:text-slate-400">@Product.Description</p>
+        </div>
+
+        <div class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2">
+            <ProductPriceTag ListPrice="@Product.Price" Discount="@Discount" WholeAmounts="true" AlignEnd="true"
+                               EmphasisClass="text-xl font-semibold text-slate-900 dark:text-white"/>
+            @if (CurrentUser.IsInRole(Roles.Admin))
+            {
+                <Button Variant="secondary" Size="sm" Type="button" Href="@($"/admin/products/edit/{Product.Id}")">
+                    Edit
+                </Button>
+            }
+            else
+            {
+                <Button Variant="primary" Size="sm" Type="button" OnClick="AddToCartAsync" Loading="@_adding">
+                    @if (!_adding)
+                    {
+                        <Icon Name="shopping-cart" class="h-4 w-4"/>
+                    }
+                    @(_adding ? "Adding…" : "Add")
+                </Button>
+            }
+        </div>
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired]
+    public ProductModel Product { get; set; } = default!;
+
+    /// <summary>Coupon from Discount.Grpc for <see cref="ProductModel.Name"/> (often bulk-loaded per page).</summary>
+    [Parameter] public ProductDiscount Discount { get; set; } = new(false, 0, "", 0);
+
+    private bool _adding;
+
+    private async Task AddToCartAsync()
+    {
+        if (CurrentUser.IsInRole(Roles.Admin) || _adding)
+            return;
+
+        if (!CurrentUser.IsAuthenticated || string.IsNullOrWhiteSpace(CurrentUser.UserName))
+        {
+            Navigation.NavigateTo($"/login?returnUrl={Uri.EscapeDataString(Navigation.Uri)}", forceLoad: true);
+            return;
+        }
+
+        _adding = true;
+        StateHasChanged();
+
+        try
+        {
+            var productResponse = await CatalogService.GetProduct(Product.Id);
+            var basket = await BasketService.LoadUserBasket(CurrentUser.UserName);
+            var list = productResponse.Product.Price;
+            var item = new ShoppingCartItemModel
+            {
+                ProductId = Product.Id,
+                ProductName = productResponse.Product.Name,
+                CatalogUnitPrice = list,
+                Price = list,
+                Quantity = 1,
+                Color = "Black"
+            };
+            basket.Items ??= new List<ShoppingCartItemModel>();
+            basket.Items.Add(item);
+
+            await BasketService.StoreBasket(new StoreBasketRequest(basket));
+            Navigation.NavigateTo("/cart");
+        }
+        finally
+        {
+            _adding = false;
+        }
+    }
+}

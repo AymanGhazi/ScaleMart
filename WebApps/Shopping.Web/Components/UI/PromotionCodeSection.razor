@@ -1,0 +1,127 @@
+@inject IBasketService BasketService
+@inject IStringLocalizer<Strings> Loc
+
+<div class="mt-4 rounded-2xl border border-dashed border-slate-200 px-4 py-3 dark:border-slate-700">
+    @if (!string.IsNullOrWhiteSpace(Cart?.PromotionCode))
+    {
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="@Lbl">@Loc["Checkout_PromoToken"]</span>
+            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-100">
+                @string.Format(Loc["Checkout_PromoApplied"], Cart!.PromotionCode)
+            </span>
+        </div>
+        <button type="button"
+                class="mt-3 text-xs font-semibold text-primary-600 underline-offset-2 hover:underline disabled:opacity-50 dark:text-primary-400"
+                disabled="@_busy"
+                @onclick="RemoveAsync">
+            @Loc["Checkout_PromoRemove"]
+        </button>
+    }
+    else
+    {
+        <label class="@Lbl" for="@_promoInputId">@Loc["Checkout_PromoToken"]</label>
+        <input id="@_promoInputId"
+               type="text"
+               class="@($"{Ctrl} mt-3")"
+               maxlength="64"
+               placeholder="@Loc["Checkout_PromoPlaceholder"]"
+               disabled="@_busy"
+               autocomplete="off"
+               @bind="_input"
+               @bind:event="oninput" />
+        @if (!string.IsNullOrWhiteSpace(_error))
+        {
+            <p class="mt-2 text-[11px] font-medium text-red-600 dark:text-red-400">@_error</p>
+        }
+        <Button Variant="primary" Type="button" Size="sm" Block="true" Class="mt-3" Loading="@_busy" Disabled="@_busy" OnClick="@ApplyClickedAsync">
+            @Loc["Checkout_PromoApply"]
+        </Button>
+    }
+
+    <p class="mt-2 text-[11px] leading-relaxed text-muted-custom">@Loc["Checkout_PromoNote"]</p>
+</div>
+
+@code {
+    private const string Ctrl =
+        "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-inner outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/30 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100";
+
+    private const string Lbl =
+        "block text-xs font-semibold uppercase tracking-wide text-muted-custom";
+
+    private readonly string _promoInputId = $"promo-{Guid.NewGuid():N}";
+
+    [Parameter]
+    public string UserName { get; set; } = "";
+
+    [Parameter]
+    public ShoppingCartModel Cart { get; set; } = new();
+
+    [Parameter]
+    public EventCallback OnChanged { get; set; }
+
+    private string _input = "";
+    private bool _busy;
+    private string? _error;
+
+    private Task ApplyClickedAsync(MouseEventArgs _) => ApplyPromoAsync();
+
+    private async Task ApplyPromoAsync()
+    {
+        if (_busy) return;
+
+        var attempt = (_input ?? "").Trim();
+        if (attempt.Length == 0)
+        {
+            _error = null;
+            return;
+        }
+
+        _busy = true;
+        _error = null;
+        try
+        {
+            var fresh = await BasketService.LoadUserBasket(UserName);
+            fresh.Items ??= [];
+            fresh.PromotionCode = attempt;
+            await BasketService.StoreBasket(new StoreBasketRequest(fresh));
+
+            await OnChanged.InvokeAsync(null);
+
+            var verify = await BasketService.LoadUserBasket(UserName);
+            if (string.IsNullOrWhiteSpace(verify.PromotionCode)
+                || !string.Equals(verify.PromotionCode.Trim(), attempt, StringComparison.OrdinalIgnoreCase))
+                _error = Loc["Checkout_PromoInvalid"];
+            else
+            {
+                _error = null;
+                _input = "";
+            }
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task RemoveAsync()
+    {
+        if (_busy) return;
+
+        _busy = true;
+        _error = null;
+        try
+        {
+            var fresh = await BasketService.LoadUserBasket(UserName);
+            fresh.Items ??= [];
+            fresh.PromotionCode = null;
+            await BasketService.StoreBasket(new StoreBasketRequest(fresh));
+
+            await OnChanged.InvokeAsync(null);
+            _input = "";
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+}

@@ -1,0 +1,84 @@
+@inject NavigationManager Nav
+@inject IStringLocalizer<Strings> Loc
+
+<aside class="@AsideClass">
+    <div class="flex h-14 shrink-0 items-center gap-2 border-b border-slate-200/80 px-3 dark:border-slate-800">
+        <a href="/admin" class="flex w-full items-center gap-2 font-semibold tracking-tight text-slate-900 dark:text-white @(_collapsed ? "justify-center" : "justify-start")">
+            <Icon Name="layout-dashboard" class="h-6 w-6 shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
+            @if (!_collapsed)
+            {
+                <span class="truncate">@Loc["Admin_PanelTitle"]</span>
+            }
+        </a>
+    </div>
+
+    <nav class="flex flex-1 flex-col gap-1 overflow-y-auto p-2" aria-label="@Loc["Admin_SidebarNav"]">
+        @if (!_collapsed)
+        {
+            <p class="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                @Loc["Admin_SectionOverview"]
+            </p>
+        }
+
+        <AdminNavLink Collapsed="@_collapsed" Href="/admin" IconName="layout-dashboard" Label="@Loc["Admin_PageDashboard"]"/>
+
+        @if (!_collapsed)
+        {
+            <p class="mt-4 px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                @Loc["Admin_SectionCatalog"]
+            </p>
+        }
+
+        <AuthorizeView Policy="@KeycloakPolicies.RequireAdmin">
+            <Authorized>
+                <AdminNavLink Collapsed="@_collapsed" Href="/admin/products" IconName="package" Label="@Loc["Admin_PageProducts"]"/>
+                <AdminNavLink Collapsed="@_collapsed" Href="/admin/products/new" IconName="plus" Label="@Loc["Nav_NewProduct"]"/>
+                <AdminNavLink Collapsed="@_collapsed" Href="/admin/discounts" IconName="percent" Label="@Loc["Nav_Discounts"]"/>
+            </Authorized>
+        </AuthorizeView>
+
+        @if (!_collapsed)
+        {
+            <p class="mt-4 px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                @Loc["Admin_SectionFulfillment"]
+            </p>
+        }
+
+        <AdminNavLink Collapsed="@_collapsed" Href="/admin/orders" IconName="truck" Label="@Loc["Nav_Orders"]"/>
+
+        @if (!_collapsed)
+        {
+            <p class="mt-4 px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                @Loc["Admin_SectionStorefront"]
+            </p>
+            <AdminNavLink Collapsed="@_collapsed" Href="/" IconName="home" Label="@Loc["Admin_ViewStore"]"/>
+            <AdminNavLink Collapsed="@_collapsed" Href="/products" IconName="external-link" Label="@Loc["Admin_BrowseProducts"]"/>
+        }
+    </nav>
+
+    <div class="border-t border-slate-200/80 p-2 dark:border-slate-800">
+        <button type="button"
+                class="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 @(_collapsed ? "justify-center" : "justify-start")"
+                aria-pressed="@(_collapsed)"
+                aria-label="@(_collapsed ? Loc["Admin_ExpandAria"] : Loc["Admin_CollapseAria"])"
+                @onclick="@(() => _collapsed = !_collapsed)">
+            <Icon Name="@(_collapsed ? "chevron-right" : "chevron-left")" class="h-4 w-4 shrink-0" aria-hidden="true"/>
+            @if (!_collapsed)
+            {
+                <span class="truncate">@Loc["Admin_Collapse"]</span>
+            }
+        </button>
+    </div>
+</aside>
+
+@code {
+    private bool _collapsed;
+
+    private string AsideClass =>
+        string.Join(' ', new[]
+        {
+            "sticky top-0 z-[65] hidden h-[100svh] shrink-0 border-e border-slate-200/80 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 md:flex md:flex-col",
+            _collapsed ? "w-[76px]" : "w-[260px]",
+            "transition-[width] duration-250 ease-out",
+        });
+}

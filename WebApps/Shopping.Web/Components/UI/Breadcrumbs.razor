@@ -1,0 +1,29 @@
+@inject IStringLocalizer<Strings> Loc
+
+<nav aria-label="@Loc["Common_BreadcrumbAria"]" dir="ltr" class="text-sm">
+    <ol class="flex flex-wrap items-center gap-2 text-slate-500 dark:text-slate-400">
+        @foreach (var (label, href, i) in Items.Select((x, i) => (x.Label, x.Href, i)))
+        {
+            @if (i > 0)
+            {
+                <li aria-hidden="true" class="text-slate-300 dark:text-slate-600">/</li>
+            }
+            <li class="inline-flex items-center gap-2">
+                @if (string.IsNullOrEmpty(href) || i == Items.Count - 1)
+                {
+                    <span class="font-medium text-slate-900 dark:text-slate-100" aria-current="@(i == Items.Count - 1 ? "page" : null)">@label</span>
+                }
+                else
+                {
+                    <a class="link-accent font-medium text-slate-600 dark:text-slate-300" href="@href">@label</a>
+                }
+            </li>
+        }
+    </ol>
+</nav>
+
+@code {
+    [Parameter] public IReadOnlyList<BreadcrumbItem> Items { get; set; } = Array.Empty<BreadcrumbItem>();
+
+    public readonly record struct BreadcrumbItem(string Label, string? Href);
+}

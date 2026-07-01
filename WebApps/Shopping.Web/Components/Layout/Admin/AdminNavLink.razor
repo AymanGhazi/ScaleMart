@@ -1,0 +1,101 @@
+@inject NavigationManager Nav
+@implements IDisposable
+
+<a href="@Href"
+   class="@Cls"
+   aria-current="@AriaCurrent"
+   title="@(Collapsed ? Label : null)">
+    <Icon Name="@IconName" class="h-5 w-5 shrink-0" aria-hidden="true" />
+    @if (!Collapsed)
+    {
+        <span class="truncate">@Label</span>
+    }
+</a>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Href { get; set; } = "/";
+
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public string IconName { get; set; } = "circle";
+
+    [Parameter]
+    public bool Collapsed { get; set; }
+
+    private static string Norm(string? raw)
+    {
+        raw ??= "";
+        raw = "/" + raw.Trim().Trim('/');
+        if (raw == "//") return "/";
+        return raw.ToLowerInvariant();
+    }
+
+    private string CurrentPathNorm =>
+        Norm(new Uri(Nav.Uri).AbsolutePath);
+
+    private bool IsActive
+    {
+        get
+        {
+            var hrefNorm = Norm(Href);
+            var cur = CurrentPathNorm;
+
+            if (hrefNorm == "/")
+                return cur == "/" || cur.Length == 0;
+
+            // Dashboard (/admin): exact-only for better UX separation from deeper admin routes.
+            if (hrefNorm == "/admin")
+                return cur == "/admin";
+
+            // SKU grid: /admin/products only — not /new or /edit (those have their own nav entries).
+            if (hrefNorm == "/admin/products")
+            {
+                if (cur == "/admin/products")
+                    return true;
+                if (!cur.StartsWith("/admin/products/", StringComparison.Ordinal))
+                    return false;
+                if (cur.StartsWith("/admin/products/new", StringComparison.Ordinal))
+                    return false;
+                if (cur.StartsWith("/admin/products/edit", StringComparison.Ordinal))
+                    return false;
+                return true;
+            }
+
+            if (hrefNorm == "/admin/products/new")
+                return cur == "/admin/products/new"
+                    || cur.StartsWith("/admin/products/new/", StringComparison.Ordinal);
+
+            if (hrefNorm == "/admin/discounts")
+                return cur == "/admin/discounts"
+                    || cur.StartsWith("/admin/discounts/", StringComparison.Ordinal);
+
+            return cur == hrefNorm || cur.StartsWith(hrefNorm + "/", StringComparison.Ordinal);
+        }
+    }
+
+    private string? AriaCurrent => IsActive ? "page" : null;
+
+    private string Cls =>
+        string.Join(' ', new[]
+        {
+            "group flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition outline-none focus-visible:ring-4 focus-visible:ring-primary-600/30",
+            Collapsed ? "justify-center px-2" : "justify-start",
+            IsActive
+                ? "bg-primary-600/10 text-primary-800 shadow-sm ring-1 ring-primary-600/25 dark:bg-primary-500/10 dark:text-primary-200 dark:ring-primary-400/35"
+                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white",
+        }.Where(static s => !string.IsNullOrWhiteSpace(s)));
+
+    // Parent layout's StateHasChanged doesn't propagate to children without parameter changes,
+    // so each link subscribes to LocationChanged and re-renders itself.
+    protected override void OnInitialized() =>
+        Nav.LocationChanged += OnLocationChanged;
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) =>
+        InvokeAsync(StateHasChanged);
+
+    public void Dispose() =>
+        Nav.LocationChanged -= OnLocationChanged;
+}

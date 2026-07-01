@@ -1,0 +1,253 @@
+@page "/product/{ProductId:guid}"
+@attribute [AllowAnonymous]
+@inject ICatalogService CatalogService
+@inject IBasketService BasketService
+@inject NavigationManager Navigation
+@inject CurrentUser CurrentUser
+@inject ILogger<ProductDetail> Logger
+@inject DiscountGrpcCouponService DiscountService
+@inject IStringLocalizer<Strings> Loc
+
+<PageTitle>@(product?.Name ?? Loc["ProductDetail_FallbackName"])</PageTitle>
+
+@if (product is null)
+{
+    <div class="app-container px-4 py-16 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-center gap-4 text-center">
+            <Skeleton Variant="line" ExtraClass="h-10 w-48 rounded-2xl"/>
+            <Skeleton Variant="line" ExtraClass="h-64 w-full max-w-xl rounded-3xl"/>
+        </div>
+    </div>
+}
+else
+{
+    <section class="app-container space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+        <Breadcrumbs Items="@BreadItems"/>
+
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,28rem)_1fr] xl:gap-12">
+            <div class="space-y-4">
+                <button type="button"
+                        class="group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-100 text-left shadow-sm dark:border-slate-700 dark:bg-slate-800"
+                        @onclick="@(() => _lightboxOpen = true)">
+                    <img src="@ImgSrc"
+                         alt="@product.Name"
+                         class="aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.02]"/>
+                    <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+                        @Loc["ProductDetail_GalleryOverlay"]
+                    </span>
+                </button>
+                <div class="flex gap-3">
+                    <Badge Variant="info">@Loc["ProductDetail_BadgeSkuLane"]</Badge>
+                    <Badge Variant="neutral">@string.Join(", ", product.Category)</Badge>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-6 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-card dark:border-slate-700/80 dark:bg-slate-900">
+                <div>
+                    <h1 class="text-4xl font-semibold tracking-tight text-slate-900 dark:text-white">@product.Name</h1>
+                    <div class="mt-4 flex flex-wrap items-center gap-3">
+                        <ProductPriceTag ListPrice="@product.Price"
+                                         Discount="@_productCoupon"
+                                         WholeAmounts="false"
+                                         EmphasisClass="text-3xl font-bold text-primary-700 dark:text-primary-300"/>
+                        <span class="text-sm text-muted-custom">@Loc["ProductDetail_LogisticsNote"]</span>
+                    </div>
+                </div>
+
+                @if (CurrentUser.IsInRole(Roles.Admin))
+                {
+                    <p class="text-sm text-muted-custom">@Loc["ProductDetail_AdminNote"]</p>
+                    <Button Variant="primary" Type="button" Size="lg" Block="true" Href="@($"/admin/products/edit/{ProductId}")">
+                        <Icon Name="pencil" class="h-5 w-5"/> @Loc["ProductDetail_EditProduct"]
+                    </Button>
+                }
+                else
+                {
+                    <div class="space-y-5">
+                        <div>
+                            <label class="text-xs font-semibold uppercase tracking-wide text-muted-custom" for="color">@Loc["ProductDetail_LabelFinish"]</label>
+                            <select id="color"
+                                    class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-inner outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/30 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                                    @bind="color">
+                                <option value="Black">@Loc["ProductDetail_Color_Black"]</option>
+                                <option value="Blue">@Loc["ProductDetail_Color_Blue"]</option>
+                                <option value="Red">@Loc["ProductDetail_Color_Red"]</option>
+                                <option value="Green">@Loc["ProductDetail_Color_Green"]</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-semibold uppercase tracking-wide text-muted-custom">@Loc["ProductDetail_LabelQuantity"]</label>
+                            <div class="mt-2 inline-flex items-center rounded-2xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-950/60">
+                                <button type="button"
+                                        class="inline-flex size-10 items-center justify-center rounded-xl text-slate-700 transition hover:bg-white dark:text-slate-100 dark:hover:bg-slate-800"
+                                        @onclick="@(() => ChangeQty(-1))"
+                                        aria-label="@Loc["ProductDetail_AriaDecreaseQty"]">
+                                    <Icon Name="minus" class="h-4 w-4"/>
+                                </button>
+                                <span class="min-w-[3rem] text-center text-lg font-semibold text-slate-900 dark:text-white">@quantity</span>
+                                <button type="button"
+                                        class="inline-flex size-10 items-center justify-center rounded-xl text-slate-700 transition hover:bg-white dark:text-slate-100 dark:hover:bg-slate-800"
+                                        @onclick="@(() => ChangeQty(1))"
+                                        aria-label="@Loc["ProductDetail_AriaIncreaseQty"]">
+                                    <Icon Name="plus" class="h-4 w-4"/>
+                                </button>
+                            </div>
+                        </div>
+
+                        <Button Variant="success" Size="lg" Block="true" Type="button" OnClick="AddToCartAsync" Loading="@_adding">
+                            @if (!_adding)
+                            {
+                                <Icon Name="shopping-cart" class="h-5 w-5"/>
+                            }
+                            @(_adding ? Loc["ProductDetail_Adding"] : Loc["ProductDetail_AddToCart"])
+                        </Button>
+                    </div>
+                }
+
+                <div class="grid gap-4 sm:grid-cols-3">
+                    <div class="rounded-2xl border border-slate-200/70 p-4 text-center text-sm dark:border-slate-700">
+                        <Icon Name="truck" class="mx-auto h-8 w-8 text-primary-600"/> 
+                        <p class="mt-2 font-semibold text-slate-900 dark:text-white">@Loc["ProductDetail_FastLanesTitle"]</p>
+                        <p class="text-muted-custom">@Loc["ProductDetail_FastLanesBody"]</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200/70 p-4 text-center text-sm dark:border-slate-700">
+                        <Icon Name="credit-card" class="mx-auto h-8 w-8 text-emerald-500"/>
+                        <p class="mt-2 font-semibold text-slate-900 dark:text-white">@Loc["ProductDetail_SecureRailsTitle"]</p>
+                        <p class="text-muted-custom">@Loc["ProductDetail_SecureRailsBody"]</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200/70 p-4 text-center text-sm dark:border-slate-700">
+                        <Icon Name="phone" class="mx-auto h-8 w-8 text-blue-500"/>
+                        <p class="mt-2 font-semibold text-slate-900 dark:text-white">@Loc["ProductDetail_ConciergeTitle"]</p>
+                        <p class="text-muted-custom">@Loc["ProductDetail_ConciergePhone"]</p>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl bg-slate-50 p-5 text-sm text-slate-700 dark:bg-slate-800/70 dark:text-slate-300">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <div class="flex items-center gap-1 text-amber-500">
+                            @foreach (var _ in Enumerable.Range(0, 5))
+                            {
+                                <Icon Name="star" class="h-4 w-4"/>
+                            }
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wide text-muted-custom">@Loc["ProductDetail_ReviewsSummary"]</span>
+                        <button type="button" class="ms-auto text-sm font-semibold text-primary-700 hover:underline dark:text-primary-300"
+                                @onclick="@(() => _reviewFocus = !_reviewFocus)" id="reviews">
+                            @Loc["ProductDetail_JumpReviews"]
+                        </button>
+                    </div>
+                    <button type="button"
+                            class="mt-4 inline-flex items-center gap-2 text-primary-700 transition hover:text-primary-900 dark:text-primary-300">
+                        <Icon Name="external-link" class="h-4 w-4"/> @Loc["ProductDetail_Datasheet"]
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <Tabs>
+            <Tab Id="desc" Title="@Loc["ProductDetail_TabDescription"]">
+                <p class="text-base leading-relaxed text-slate-700 dark:text-slate-200">@product.Description</p>
+            </Tab>
+            <Tab Id="ship" Title="@Loc["ProductDetail_TabShipping"]">
+                <p class="text-slate-600 dark:text-slate-300">@Loc["ProductDetail_ShippingBody"]</p>
+            </Tab>
+            <Tab Id="reviews" Title="@Loc["ProductDetail_TabReviews"]">
+                <div id="reviews-panel" class="space-y-4">
+                    <p class="text-sm font-semibold text-slate-900 dark:text-white">@Loc["ProductDetail_ReviewsGuestHighlights"]</p>
+                    <blockquote class="rounded-3xl border border-slate-200/80 bg-white p-5 text-sm text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+                        @Loc["ProductDetail_ReviewsQuote"]
+                    </blockquote>
+                    @if (_reviewFocus)
+                    {
+                        <p class="text-xs text-primary-700 dark:text-primary-300">@Loc["ProductDetail_ReviewsDeepLink"]</p>
+                    }
+                </div>
+            </Tab>
+        </Tabs>
+    </section>
+}
+
+<Modal @bind-IsOpen="_lightboxOpen" Title="@(product?.Name ?? Loc["ProductDetail_ModalGallery"])" Size="lg">
+    @if (product is not null)
+    {
+        <img src="@ImgSrc" alt="@product.Name" class="mx-auto max-h-[70vh] w-full rounded-2xl object-contain"/>
+    }
+</Modal>
+
+@code {
+    [Parameter]
+    public Guid ProductId { get; set; }
+
+    private ProductModel? product;
+    private string color = "Black";
+    private int quantity = 1;
+    private bool _lightboxOpen;
+    private bool _reviewFocus;
+    private bool _adding;
+
+    private ProductDiscount _productCoupon = new(false, 0, "", 0);
+
+    private string ImgSrc => product is null ? "" : $"images/product/{product.ImageFile.Replace("-", "x")}";
+
+    private IReadOnlyList<Breadcrumbs.BreadcrumbItem> BreadItems =>
+        product is null
+            ? [new(Loc["Breadcrumb_Home"], "/"), new(Loc["Nav_Products"], "/products"), new(Loc["ProductDetail_BreadcrumbLoading"], null)]
+            : [new(Loc["Breadcrumb_Home"], "/"), new(Loc["Nav_Products"], "/products"), new(product.Name, null)];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var response = await CatalogService.GetProduct(ProductId);
+        product = response.Product;
+        _productCoupon = product is null
+            ? new ProductDiscount(false, 0, "", 0)
+            : await DiscountService.GetDiscountAsync(product.Name);
+    }
+
+    private void ChangeQty(int delta) =>
+        quantity = Math.Clamp(quantity + delta, 1, 100);
+
+    private async Task AddToCartAsync()
+    {
+        if (product is null || _adding) return;
+
+        if (CurrentUser.IsInRole(Roles.Admin))
+            return;
+
+        if (!CurrentUser.IsAuthenticated || string.IsNullOrWhiteSpace(CurrentUser.UserName))
+        {
+            Navigation.NavigateTo($"/login?returnUrl={Uri.EscapeDataString(Navigation.Uri)}", forceLoad: true);
+            return;
+        }
+
+        _adding = true;
+        StateHasChanged();
+
+        try
+        {
+            Logger.LogInformation("Add to cart from detail");
+
+            var productResponse = await CatalogService.GetProduct(ProductId);
+            var basket = await BasketService.LoadUserBasket(CurrentUser.UserName);
+            basket.Items ??= [];
+
+            var list = productResponse.Product.Price;
+            basket.Items.Add(new ShoppingCartItemModel
+            {
+                ProductId = ProductId,
+                ProductName = productResponse.Product.Name,
+                CatalogUnitPrice = list,
+                Price = list,
+                Quantity = quantity,
+                Color = color,
+            });
+
+            await BasketService.StoreBasket(new StoreBasketRequest(basket));
+            Navigation.NavigateTo("/cart");
+        }
+        finally
+        {
+            _adding = false;
+        }
+    }
+}

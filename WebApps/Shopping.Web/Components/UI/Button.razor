@@ -1,0 +1,68 @@
+@* Primary action control — renders <a> when Href set, otherwise <button>. *@
+
+@if (!string.IsNullOrEmpty(Href))
+{
+    <a href="@Href" class="@RootClass">
+        @if (Loading)
+        {
+            <span class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent opacity-80" aria-hidden="true"></span>
+        }
+        @ChildContent
+    </a>
+}
+else
+{
+    <button type="@Type" class="@RootClass" disabled="@(Disabled || Loading)" title="@Title" @onclick="OnClickInvoke">
+        @if (Loading)
+        {
+            <span class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent opacity-80" aria-hidden="true"></span>
+        }
+        @ChildContent
+    </button>
+}
+
+@code {
+    [Parameter] public string Variant { get; set; } = "primary";
+    [Parameter] public string Size { get; set; } = "md";
+    [Parameter] public bool Block { get; set; }
+    [Parameter] public bool Loading { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public string? Href { get; set; }
+    [Parameter] public string Type { get; set; } = "button";
+    [Parameter] public string? Title { get; set; }
+    /// <summary>Extra Tailwind / utility classes appended to the button.</summary>
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string RootClass => string.Join(' ', new[]
+    {
+        "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition duration-200",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950",
+        "disabled:pointer-events-none disabled:opacity-50",
+        Block ? "w-full" : "",
+        Size switch
+        {
+            "sm" => "px-3 py-1.5 text-sm",
+            "lg" => "px-6 py-3 text-base",
+            _ => "px-4 py-2.5 text-sm",
+        },
+        Variant switch
+        {
+            "secondary" => "bg-slate-900 text-white shadow-sm hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white",
+            "ghost" => "bg-transparent text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800",
+            "danger" => "bg-red-600 text-white shadow-sm hover:bg-red-700",
+            "success" => "bg-green-600 text-white shadow-sm hover:bg-green-700",
+            "outline" => "border border-slate-200 bg-transparent text-slate-800 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800",
+            "link" => "bg-transparent px-1 py-1 text-primary-600 underline-offset-4 hover:underline dark:text-primary-400",
+            _ => "bg-primary-600 text-white shadow-sm hover:bg-primary-700",
+        },
+        Class ?? "",
+    }.Where(static s => !string.IsNullOrEmpty(s)));
+
+    private async Task OnClickInvoke(MouseEventArgs e)
+    {
+        if (!OnClick.HasDelegate || Disabled || Loading) return;
+        await OnClick.InvokeAsync(e);
+    }
+}

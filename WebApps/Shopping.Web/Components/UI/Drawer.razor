@@ -1,0 +1,38 @@
+@if (IsOpen)
+{
+    <div class="fixed inset-0 z-[1300]">
+        <button type="button" class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" aria-label="Close panel" @onclick="CloseAsync"></button>
+        <aside class="@PanelClass" role="dialog" aria-modal="true" aria-label="@AriaLabel">
+            @ChildContent
+        </aside>
+    </div>
+}
+
+@code {
+    [Parameter] public bool IsOpen { get; set; }
+    [Parameter] public EventCallback<bool> IsOpenChanged { get; set; }
+    [Parameter] public string Side { get; set; } = "end"; /* start end */
+    [Parameter] public string? AriaLabel { get; set; } = "Panel";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string PanelClass
+    {
+        get
+        {
+            var start = Side == "start";
+            return string.Join(' ', new[]
+            {
+                "absolute top-0 h-full w-[min(100%,20rem)] max-w-full border-slate-200/80 bg-white shadow-float dark:border-slate-700/80 dark:bg-slate-900",
+                start
+                    ? "start-0 border-e transition-transform duration-200 ease-out"
+                    : "end-0 border-s transition-transform duration-200 ease-out",
+            });
+        }
+    }
+
+    private async Task CloseAsync()
+    {
+        if (IsOpenChanged.HasDelegate)
+            await IsOpenChanged.InvokeAsync(false);
+    }
+}

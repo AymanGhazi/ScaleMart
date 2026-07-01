@@ -1,0 +1,132 @@
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Strings> Loc
+
+<div class="relative">
+    <AuthorizeView>
+        <Authorized Context="auth">
+            @{
+                var display = auth.User.Identity?.Name ?? "Account";
+                var initials = Initials(display);
+            }
+            <button type="button"
+                    class="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-2 py-1.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
+                    aria-haspopup="true"
+                    aria-expanded="@(_menuOpen ? "true" : "false")"
+                    aria-label="@Loc["Login_AccountMenu"]"
+                    @onclick="@(() => _menuOpen = !_menuOpen)"
+                    @onclick:stopPropagation="true">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary-600 to-primary-800 text-xs font-bold text-white">
+                    @initials
+                </span>
+                <span class="hidden max-w-[9rem] truncate sm:inline">@display</span>
+                <Icon Name="chevron-down" class="h-4 w-4 text-slate-400 dark:text-slate-500"/>
+            </button>
+
+            @if (_menuOpen)
+            {
+                <button type="button"
+                        tabindex="-1"
+                        class="fixed inset-0 z-[1190]"
+                        aria-label="@Loc["Login_DismissMenu"]"
+                        @onclick="@(() => _menuOpen = false)"></button>
+
+                <div class="absolute end-0 z-[1210] mt-3 w-[min(100vw-2rem,20rem)] overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-3 shadow-float dark:border-slate-700/80 dark:bg-slate-950"
+                     @onclick:stopPropagation="true">
+                    @{
+                        var email = auth.User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value
+                                    ?? auth.User.FindFirst("email")?.Value;
+                        var roles = auth.User.FindAll(System.Security.Claims.ClaimTypes.Role)
+                            .Select(c => c.Value)
+                            .Where(v => v is Roles.Customer or Roles.Admin)
+                            .Distinct(StringComparer.Ordinal)
+                            .ToArray();
+                    }
+                    @if (!string.IsNullOrEmpty(email))
+                    {
+                        <p class="mb-2 truncate text-xs font-medium text-slate-500 dark:text-slate-400" title="@email">@email</p>
+                    }
+
+                    @if (roles.Length > 0)
+                    {
+                        <div class="mb-3 flex flex-wrap gap-2">
+                            @foreach (var r in roles)
+                            {
+                                <Badge>@r</Badge>
+                            }
+                        </div>
+                    }
+
+                    <div class="flex flex-col gap-1">
+                        @if (auth.User.IsInRole(Roles.Admin))
+                        {
+                            <a class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-900"
+                               href="/admin"
+                               @onclick="@CloseMenuNow">
+                                <Icon Name="layout-dashboard" class="h-4 w-4"/> @Loc["Login_AdminConsole"]
+                            </a>
+                        }
+                        <a class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-900"
+                           href="/profile"
+                           @onclick="@CloseMenuNow">
+                            <Icon Name="user" class="h-4 w-4"/> @Loc["Login_Profile"]
+                        </a>
+                        <a class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-900"
+                           href="/orders"
+                           @onclick="@CloseMenuNow">
+                            <Icon Name="package" class="h-4 w-4"/> @(auth.User.IsInRole(Roles.Admin) ? Loc["Login_AllOrders"] : Loc["Login_MyOrders"])
+                        </a>
+
+                        @if (!auth.User.IsInRole(Roles.Admin))
+                        {
+                            <a class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-900"
+                               href="/cart"
+                               @onclick="@CloseMenuNow">
+                                <Icon Name="shopping-cart" class="h-4 w-4"/> @Loc["Nav_Cart"]
+                            </a>
+                        }
+
+                        <a class="mt-2 flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30"
+                           href="/logout"
+                           @onclick="@CloseMenuNow">
+                            <Icon Name="log-out" class="h-4 w-4"/> @Loc["Login_Logout"]
+                        </a>
+                    </div>
+                </div>
+            }
+        </Authorized>
+        <NotAuthorized>
+            <div class="flex items-center gap-2">
+                <Button Variant="outline" Size="sm" Type="button" Href="@LoginUrl">@Loc["Login_SignIn"]</Button>
+                <Button Variant="primary" Size="sm" Type="button" Href="/register">@Loc["Login_Register"]</Button>
+            </div>
+        </NotAuthorized>
+        <Authorizing>
+            <div class="inline-flex min-w-[5rem] items-center justify-center">
+                <span class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-primary-600 border-t-transparent"></span>
+            </div>
+        </Authorizing>
+    </AuthorizeView>
+</div>
+
+@code {
+    private bool _menuOpen;
+
+    private static string Initials(string s)
+    {
+        s ??= "?";
+        var parts = s.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (parts.Length == 0) return "?";
+        if (parts.Length == 1) return SafeInitial(parts[0][0]);
+
+        var a = SafeInitial(parts[0][0]);
+        var b = SafeInitial(parts[^1][0]);
+        return $"{a}{b}";
+    }
+
+    private static string SafeInitial(char ch) =>
+        char.IsLetterOrDigit(ch) ? ch.ToString().ToUpperInvariant() : "?";
+
+    private string LoginUrl => $"/login?returnUrl={Uri.EscapeDataString(Navigation.Uri)}";
+
+    private void CloseMenuNow() => _menuOpen = false;
+}

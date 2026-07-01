@@ -1,0 +1,21 @@
+@page "/access-denied"
+@attribute [AllowAnonymous]
+@inject IStringLocalizer<Strings> Loc
+
+<PageTitle>@Loc["AccessDenied_PageTitle"]</PageTitle>
+
+<section class="app-container flex min-h-[60vh] flex-col items-center justify-center px-4 py-16 text-center sm:px-6">
+    <div class="max-w-xl space-y-6">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-red-500/10 text-red-600 dark:text-red-300">
+            <Icon Name="x-circle" class="h-10 w-10"/>
+        </div>
+        <div>
+            <h1 class="text-4xl font-semibold text-slate-900 dark:text-white">@Loc["AccessDenied_Headline"]</h1>
+            <p class="mt-3 text-lg text-muted-custom">@Loc["AccessDenied_Body"]</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+            <Button Variant="primary" Type="button" Href="/login?returnUrl=%2F">@Loc["Login_SignIn"]</Button>
+            <Button Variant="outline" Type="button" Href="/">@Loc["Breadcrumb_Home"]</Button>
+        </div>
+    </div>
+</section>

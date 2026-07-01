@@ -1,0 +1,26 @@
+@page "/Error"
+@attribute [AllowAnonymous]
+@inject IStringLocalizer<Strings> Loc
+
+<PageTitle>@Loc["Error_PageTitle"]</PageTitle>
+
+<section class="app-container px-4 py-16 sm:px-6 lg:px-8">
+    <div class="rounded-3xl border border-red-200/70 bg-red-50/70 p-10 dark:border-red-900/60 dark:bg-red-950/30">
+        <div class="flex items-start gap-4">
+            <Icon Name="alert-triangle" class="h-10 w-10 shrink-0 text-red-600 dark:text-red-300"/>
+            <div>
+                <h1 class="text-3xl font-semibold text-red-900 dark:text-red-100">@Loc["Error_Headline"]</h1>
+                <p class="mt-3 text-red-950/90 dark:text-red-50/90">@Loc["Error_Body"]</p>
+            </div>
+        </div>
+        <div class="mt-8 rounded-2xl bg-white/80 p-6 text-sm text-slate-800 shadow-inner dark:bg-slate-900/70 dark:text-slate-200">
+            <h2 class="text-base font-semibold text-slate-900 dark:text-white">@Loc["Error_DevTitle"]</h2>
+            <p class="mt-2 leading-relaxed text-muted-custom">
+                @Loc["Error_DevBody"]
+            </p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+            <Button Variant="outline" Type="button" Href="/">@Loc["Error_ReturnHome"]</Button>
+        </div>
+    </div>
+</section>

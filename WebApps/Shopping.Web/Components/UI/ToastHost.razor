@@ -1,0 +1,94 @@
+@inject ToastService Toasts
+@implements IDisposable
+
+<div class="pointer-events-none fixed start-4 top-20 z-[2000] flex max-w-sm flex-col gap-2 sm:start-auto sm:end-6" aria-live="polite" aria-relevant="additions">
+    @foreach (var t in _items)
+    {
+        <div class="pointer-events-auto flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-white/95 p-4 text-sm shadow-card backdrop-blur dark:border-slate-700 dark:bg-slate-900/95"
+             role="status">
+            @switch (t.Severity)
+            {
+                case ToastSeverity.Success:
+                    <Icon Name="check-circle" class="mt-0.5 h-5 w-5 shrink-0 text-green-600 dark:text-green-400" aria-hidden="true" />
+                    break;
+                case ToastSeverity.Warning:
+                    <Icon Name="alert-triangle" class="mt-0.5 h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
+                    break;
+                case ToastSeverity.Danger:
+                    <Icon Name="x-circle" class="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />
+                    break;
+                default:
+                    <Icon Name="info" class="mt-0.5 h-5 w-5 shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
+                    break;
+            }
+            <p class="flex-1 text-slate-800 dark:text-slate-100">@t.Message</p>
+            <button type="button" class="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                    aria-label="Dismiss"
+                    @onclick="() => Dismiss(t.Id)">
+                <Icon Name="x" class="h-4 w-4" />
+            </button>
+        </div>
+    }
+</div>
+
+@code {
+    private readonly List<ToastItem> _items = new();
+    private readonly Dictionary<Guid, CancellationTokenSource> _timers = new();
+
+    protected override void OnInitialized()
+    {
+        Toasts.ToastRequested += OnToast;
+    }
+
+    private void OnToast(string message, ToastSeverity severity)
+    {
+        _ = InvokeAsync(() =>
+        {
+            var id = Guid.NewGuid();
+            _items.Add(new ToastItem(id, message, severity));
+            var cts = new CancellationTokenSource();
+            _timers[id] = cts;
+            _ = DismissAfterAsync(id, TimeSpan.FromSeconds(4.5), cts.Token);
+            StateHasChanged();
+        });
+    }
+
+    private async Task DismissAfterAsync(Guid id, TimeSpan delay, CancellationToken ct)
+    {
+        try
+        {
+            await Task.Delay(delay, ct);
+            if (!ct.IsCancellationRequested)
+                Dismiss(id);
+        }
+        catch (TaskCanceledException)
+        {
+            /* ignore */
+        }
+    }
+
+    private void Dismiss(Guid id)
+    {
+        if (_timers.Remove(id, out var cts))
+        {
+            try { cts.Cancel(); } catch { /* ignore */ }
+            cts.Dispose();
+        }
+
+        _items.RemoveAll(x => x.Id == id);
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        Toasts.ToastRequested -= OnToast;
+        foreach (var c in _timers.Values)
+        {
+            try { c.Cancel(); } catch { /* ignore */ }
+            c.Dispose();
+        }
+        _timers.Clear();
+    }
+
+    private sealed record ToastItem(Guid Id, string Message, ToastSeverity Severity);
+}

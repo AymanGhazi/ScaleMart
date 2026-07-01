@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence><xsd:attribute name="name" use="required" type="xsd:string" /></xsd:complexType></xsd:element>
+          <xsd:element name="assembly"><xsd:complexType><xsd:attribute name="alias" type="xsd:string" /><xsd:attribute name="name" type="xsd:string" /></xsd:complexType></xsd:element>
+          <xsd:element name="data"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /><xsd:element name="comment" type="xsd:string" minOccurs="0" /></xsd:sequence><xsd:attribute name="name" type="xsd:string" use="required" /><xsd:attribute name="type" type="xsd:string" /><xsd:attribute name="mimetype" type="xsd:string" /><xsd:attribute ref="xml:space" /></xsd:complexType></xsd:element>
+          <xsd:element name="resheader"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence><xsd:attribute name="name" type="xsd:string" use="required" /></xsd:complexType></xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Extensions, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Extensions, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51</value></resheader>
+  <data name="App_Name" xml:space="preserve"><value>ScaleMart</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Nav_Products" xml:space="preserve"><value>Products</value></data>
+  <data name="Nav_Cart" xml:space="preserve"><value>Cart</value></data>
+  <data name="Nav_Orders" xml:space="preserve"><value>Orders</value></data>
+  <data name="Nav_Contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="Nav_NewProduct" xml:space="preserve"><value>New product</value></data>
+  <data name="Nav_Discounts" xml:space="preserve"><value>Discounts</value></data>
+  <data name="Nav_Admin" xml:space="preserve"><value>Admin</value></data>
+  <data name="Nav_Primary" xml:space="preserve"><value>Primary</value></data>
+  <data name="Nav_MobilePrimary" xml:space="preserve"><value>Mobile primary navigation</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>Search products…</value></data>
+  <data name="Search_AriaLabel" xml:space="preserve"><value>Search products</value></data>
+  <data name="Search_EnterKbd" xml:space="preserve"><value>Enter</value></data>
+  <data name="Menu_OpenMobile" xml:space="preserve"><value>Open menu</value></data>
+  <data name="Menu_TitleMobile" xml:space="preserve"><value>Menu</value></data>
+  <data name="Menu_CloseMobile" xml:space="preserve"><value>Close menu</value></data>
+  <data name="Cart_AriaShoppingCart" xml:space="preserve"><value>Shopping cart</value></data>
+  <data name="Lang_Switch" xml:space="preserve"><value>Choose language</value></data>
+  <data name="Lang_EnglishShort" xml:space="preserve"><value>English</value></data>
+  <data name="Lang_ArabicShort" xml:space="preserve"><value>العربية</value></data>
+  <data name="Login_SignIn" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Login_Register" xml:space="preserve"><value>Register</value></data>
+  <data name="Login_AccountMenu" xml:space="preserve"><value>Account menu</value></data>
+  <data name="Login_DismissMenu" xml:space="preserve"><value>Dismiss account menu</value></data>
+  <data name="Login_Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="Login_MyOrders" xml:space="preserve"><value>My orders</value></data>
+  <data name="Login_AllOrders" xml:space="preserve"><value>All orders</value></data>
+  <data name="Login_Logout" xml:space="preserve"><value>Logout</value></data>
+  <data name="Footer_Shop" xml:space="preserve"><value>Shop</value></data>
+  <data name="Footer_AllProducts" xml:space="preserve"><value>All products</value></data>
+  <data name="Footer_Privacy" xml:space="preserve"><value>Privacy</value></data>
+  <data name="Footer_Company" xml:space="preserve"><value>Company</value></data>
+  <data name="Footer_Help" xml:space="preserve"><value>Help</value></data>
+  <data name="Footer_Support" xml:space="preserve"><value>Support</value></data>
+  <data name="Footer_ReturnsRefunds" xml:space="preserve"><value>Returns &amp; refunds</value></data>
+  <data name="Footer_Newsletter" xml:space="preserve"><value>Newsletter</value></data>
+  <data name="Footer_NewsletterDesc" xml:space="preserve"><value>Product updates, launches, and seasonal drops — no spam.</value></data>
+  <data name="Footer_EmailPlaceholder" xml:space="preserve"><value>you@company.com</value></data>
+  <data name="Footer_Subscribe" xml:space="preserve"><value>Subscribe</value></data>
+  <data name="Footer_NewsletterNote" xml:space="preserve"><value>Newsletter is a UI placeholder — connect your email provider when ready.</value></data>
+  <data name="Footer_EmailHiddenLabel" xml:space="preserve"><value>Email</value></data>
+  <data name="Footer_Copyright" xml:space="preserve"><value>© {0} ScaleMart. All rights reserved.</value></data>
+  <data name="Footer_TwitterAria" xml:space="preserve"><value>Twitter (placeholder)</value></data>
+  <data name="Footer_GithubAria" xml:space="preserve"><value>GitHub (placeholder)</value></data>
+  <data name="Footer_LinkedinAria" xml:space="preserve"><value>LinkedIn (placeholder)</value></data>
+  <data name="Home_PageTitle" xml:space="preserve"><value>Home</value></data>
+  <data name="Home_Kicker" xml:space="preserve"><value>ScaleMart · Marketplace flagship</value></data>
+  <data name="Home_Headline" xml:space="preserve"><value>ScaleMart — Curated storefront with instant checkout</value></data>
+  <data name="Home_Subtitle" xml:space="preserve"><value>Welcome to ScaleMart. Spotlight hero releases, glide through highlights, then dive into freshest inventory rails.</value></data>
+  <data name="Home_ExploreCatalog" xml:space="preserve"><value>Explore catalog</value></data>
+  <data name="Home_TalkConcierge" xml:space="preserve"><value>Talk to concierge</value></data>
+  <data name="Home_FeaturedDrop" xml:space="preserve"><value>Featured drop</value></data>
+  <data name="Home_SeasonLaunch" xml:space="preserve"><value>Season launch</value></data>
+  <data name="Home_SlidesBadge" xml:space="preserve"><value>{0} slides</value></data>
+  <data name="Home_HighlightSlide" xml:space="preserve"><value>Highlight {0}</value></data>
+  <data name="Home_Carousel" xml:space="preserve"><value>Carousel</value></data>
+  <data name="Home_ElevateVisuals" xml:space="preserve"><value>Elevate merchandising visuals</value></data>
+  <data name="Home_PrevSlide" xml:space="preserve"><value>Previous slide</value></data>
+  <data name="Home_NextSlide" xml:space="preserve"><value>Next slide</value></data>
+  <data name="Home_SlideN" xml:space="preserve"><value>Slide {0}</value></data>
+  <data name="Home_TopSku" xml:space="preserve"><value>Top SKU</value></data>
+  <data name="Home_Spotlight" xml:space="preserve"><value>Spotlight</value></data>
+  <data name="Home_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Home_BrowseAll" xml:space="preserve"><value>Browse all</value></data>
+  <data name="Home_LastProductsRail" xml:space="preserve"><value>Last products</value></data>
+  <data name="Home_BestProductsRail" xml:space="preserve"><value>Best products</value></data>
+  <data name="Home_RailsKicker" xml:space="preserve"><value>Rails</value></data>
+  <data name="Home_VelocityKicker" xml:space="preserve"><value>Velocity</value></data>
+  <data name="Home_ViewGrid" xml:space="preserve"><value>View grid</value></data>
+  <data name="Home_KeepShopping" xml:space="preserve"><value>Keep shopping</value></data>
+  <data name="Home_PromoKicker" xml:space="preserve"><value>Promotions</value></data>
+  <data name="Home_PromoTitle" xml:space="preserve"><value>Extra off at checkout</value></data>
+  <data name="Home_PromoSubtitle" xml:space="preserve"><value>Use a code in your cart before you pay.</value></data>
+  <data name="Home_PromoPercent" xml:space="preserve"><value>{0}% off cart</value></data>
+  <data name="Home_PromoCheckout" xml:space="preserve"><value>Open cart</value></data>
+  <data name="Admin_PanelTitle" xml:space="preserve"><value>Admin panel</value></data>
+  <data name="Admin_PageRoot" xml:space="preserve"><value>Admin</value></data>
+  <data name="Admin_SidebarNav" xml:space="preserve"><value>Admin navigation</value></data>
+  <data name="Admin_SectionOverview" xml:space="preserve"><value>Overview</value></data>
+  <data name="Admin_SectionCatalog" xml:space="preserve"><value>Catalog</value></data>
+  <data name="Admin_SectionFulfillment" xml:space="preserve"><value>Fulfillment</value></data>
+  <data name="Admin_SectionStorefront" xml:space="preserve"><value>Storefront</value></data>
+  <data name="Admin_ViewStore" xml:space="preserve"><value>View store</value></data>
+  <data name="Admin_BrowseProducts" xml:space="preserve"><value>Browse products</value></data>
+  <data name="Admin_Collapse" xml:space="preserve"><value>Collapse</value></data>
+  <data name="Admin_ExpandAria" xml:space="preserve"><value>Expand sidebar</value></data>
+  <data name="Admin_CollapseAria" xml:space="preserve"><value>Collapse sidebar</value></data>
+  <data name="Admin_CommerceMobile" xml:space="preserve"><value>Commerce admin</value></data>
+  <data name="Admin_OperatingView" xml:space="preserve"><value>Operating view</value></data>
+  <data name="Admin_QuickSearchPlaceholder" xml:space="preserve"><value>Quick search …</value></data>
+  <data name="Admin_NotificationsAria" xml:space="preserve"><value>Notifications (coming soon)</value></data>
+  <data name="Admin_OpenMenuAria" xml:space="preserve"><value>Open admin menu</value></data>
+  <data name="Admin_DrawerTitle" xml:space="preserve"><value>Navigate</value></data>
+  <data name="Admin_CloseDrawerAria" xml:space="preserve"><value>Close menu</value></data>
+  <data name="Admin_DrawerAria" xml:space="preserve"><value>Admin navigation drawer</value></data>
+  <data name="Admin_PageDashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Admin_PageProducts" xml:space="preserve"><value>Products</value></data>
+  <data name="Admin_PageEditProduct" xml:space="preserve"><value>Edit product</value></data>
+  <data name="Login_AdminConsole" xml:space="preserve"><value>Admin console</value></data>
+  <data name="Admin_Dashboard_PageTitle" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Admin_Dashboard_Kicker" xml:space="preserve"><value>Executive overview</value></data>
+  <data name="Admin_Dashboard_Headline" xml:space="preserve"><value>Commerce control center</value></data>
+  <data name="Admin_Dashboard_Subtitle" xml:space="preserve"><value>Monitor catalog scale, cash performance, and fulfillment health.</value></data>
+  <data name="Admin_Dashboard_StatSkusLabel" xml:space="preserve"><value>Catalog SKUs</value></data>
+  <data name="Admin_Dashboard_StatSkusHint" xml:space="preserve"><value>Total live products</value></data>
+  <data name="Admin_Dashboard_StatOrdersLabel" xml:space="preserve"><value>Orders synced</value></data>
+  <data name="Admin_Dashboard_StatOrdersHint" xml:space="preserve"><value>Latest paging batch (≤ 1,000 orders)</value></data>
+  <data name="Admin_Dashboard_StatGmvLabel" xml:space="preserve"><value>GMV footprint</value></data>
+  <data name="Admin_Dashboard_StatGmvHint" xml:space="preserve"><value>Totals copied from synced orders slice</value></data>
+  <data name="Admin_Dashboard_StatPromosLabel" xml:space="preserve"><value>SKU promos live</value></data>
+  <data name="Admin_Dashboard_StatPromosHint" xml:space="preserve"><value>gRPC bulk scan on first catalog page-set</value></data>
+  <data name="Admin_Dashboard_MomentumTitle" xml:space="preserve"><value>Momentum rails</value></data>
+  <data name="Admin_Dashboard_MomentumSubtitle" xml:space="preserve"><value>Synthetic 7-day split pending ordering timelines.</value></data>
+  <data name="Admin_Dashboard_PipelineTitle" xml:space="preserve"><value>Highest value pipeline</value></data>
+  <data name="Admin_Dashboard_PipelineSubtitle" xml:space="preserve"><value>Auto ranked for triage</value></data>
+  <data name="Admin_Dashboard_ViewAllOrders" xml:space="preserve"><value>View all</value></data>
+  <data name="Admin_Dashboard_EmptyLedger" xml:space="preserve"><value>Ordering returned an empty ledger.</value></data>
+  <data name="Admin_Dashboard_CatalogDeskTitle" xml:space="preserve"><value>Catalog desk</value></data>
+  <data name="Admin_Dashboard_CatalogDeskBody" xml:space="preserve"><value>Polish merchandising, photography, and attributes before peak traffic.</value></data>
+  <data name="Admin_Dashboard_CatalogDeskCta" xml:space="preserve"><value>Open SKU grid</value></data>
+  <data name="Admin_Dashboard_IncentivesTitle" xml:space="preserve"><value>Incentives</value></data>
+  <data name="Admin_Dashboard_IncentivesBody" xml:space="preserve"><value>Stack percentage offers with guardrails on margin.</value></data>
+  <data name="Admin_Dashboard_IncentivesCta" xml:space="preserve"><value>Tune promos</value></data>
+  <data name="Admin_NewProduct_PageTitle" xml:space="preserve"><value>New product</value></data>
+  <data name="Admin_NewProduct_Kicker" xml:space="preserve"><value>Catalog studio</value></data>
+  <data name="Admin_NewProduct_Headline" xml:space="preserve"><value>Add product</value></data>
+  <data name="Admin_NewProduct_DiscountsDesk" xml:space="preserve"><value>Discounts desk</value></data>
+  <data name="Admin_NewProduct_Subtitle" xml:space="preserve"><value>Create SKU metadata, optionally seed a gRPC-backed discount lane.</value></data>
+  <data name="Admin_NewProduct_SectionDetails" xml:space="preserve"><value>Product details</value></data>
+  <data name="Admin_NewProduct_LabelName" xml:space="preserve"><value>Name</value></data>
+  <data name="Admin_NewProduct_PlaceholderName" xml:space="preserve"><value>e.g. iPhone X</value></data>
+  <data name="Admin_NewProduct_LabelCategories" xml:space="preserve"><value>Categories</value></data>
+  <data name="Admin_NewProduct_PlaceholderCategories" xml:space="preserve"><value>Comma separated, e.g. smartphones, mobile</value></data>
+  <data name="Admin_NewProduct_HintCategories" xml:space="preserve"><value>Comma separated · at least one required.</value></data>
+  <data name="Admin_NewProduct_LabelPrice" xml:space="preserve"><value>Price (EGP)</value></data>
+  <data name="Admin_NewProduct_LabelImage" xml:space="preserve"><value>Image upload</value></data>
+  <data name="Admin_NewProduct_ImageHint" xml:space="preserve"><value>PNG/JPEG/WebP/GIF · max {0} MB.</value></data>
+  <data name="Admin_NewProduct_SavedAsPrefix" xml:space="preserve"><value>Saved as</value></data>
+  <data name="Admin_NewProduct_PreviewAlt" xml:space="preserve"><value>Image preview</value></data>
+  <data name="Admin_NewProduct_LabelDescription" xml:space="preserve"><value>Description</value></data>
+  <data name="Admin_NewProduct_SectionDiscount" xml:space="preserve"><value>Discount (optional)</value></data>
+  <data name="Admin_NewProduct_ApplyOnSave" xml:space="preserve"><value>Apply on save</value></data>
+  <data name="Admin_NewProduct_LabelDiscountLabel" xml:space="preserve"><value>Label</value></data>
+  <data name="Admin_NewProduct_PlaceholderDiscountLabel" xml:space="preserve"><value>Reason / label</value></data>
+  <data name="Admin_NewProduct_LabelDiscountAmount" xml:space="preserve"><value>Amount (%)</value></data>
+  <data name="Admin_NewProduct_DiscountLinkedLead" xml:space="preserve"><value>Linked by product name; tweak later on</value></data>
+  <data name="Admin_NewProduct_DiscountHintOff" xml:space="preserve"><value>Enable the switch to co-create GRPC-backed incentives.</value></data>
+  <data name="Admin_NewProduct_BtnCreate" xml:space="preserve"><value>Create product</value></data>
+  <data name="Admin_NewProduct_BtnSaving" xml:space="preserve"><value>Saving…</value></data>
+  <data name="Admin_NewProduct_BtnCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Admin_NewProduct_BackToGrid" xml:space="preserve"><value>Back to grid</value></data>
+  <data name="Admin_NewProduct_ErrCategories" xml:space="preserve"><value>At least one category is required.</value></data>
+  <data name="Admin_NewProduct_ErrImage" xml:space="preserve"><value>Please upload a product image.</value></data>
+  <data name="Admin_NewProduct_ErrCreate" xml:space="preserve"><value>Could not create product: {0}</value></data>
+  <data name="Admin_NewProduct_SuccessWithDiscount" xml:space="preserve"><value>Product created and discount applied — {0}</value></data>
+  <data name="Admin_NewProduct_SuccessDiscountFail" xml:space="preserve"><value>Product created, but discount failed: {0}</value></data>
+  <data name="Admin_NewProduct_SuccessCreated" xml:space="preserve"><value>Product '{0}' created.</value></data>
+  <data name="Admin_Discounts_PageTitle" xml:space="preserve"><value>Discounts</value></data>
+  <data name="Admin_Discounts_Headline" xml:space="preserve"><value>Product discounts</value></data>
+  <data name="Admin_Discounts_Subtitle" xml:space="preserve"><value>Tune percentage incentives per SKU—batch save all or commit individual rows.</value></data>
+  <data name="Admin_Discounts_NewProductBtn" xml:space="preserve"><value>New product</value></data>
+  <data name="Breadcrumb_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Common_BreadcrumbAria" xml:space="preserve"><value>Breadcrumb</value></data>
+  <data name="Contact_PageTitle" xml:space="preserve"><value>Contact</value></data>
+  <data name="Contact_Kicker" xml:space="preserve"><value>Concierge</value></data>
+  <data name="Contact_Headline" xml:space="preserve"><value>Connect with the merchandising studio</value></data>
+  <data name="Contact_Subtitle" xml:space="preserve"><value>Route questions through your preferred mail client — nothing leaves the browser without explicit send.</value></data>
+  <data name="Contact_Compose" xml:space="preserve"><value>Compose</value></data>
+  <data name="Contact_StudioTitle" xml:space="preserve"><value>Studio address</value></data>
+  <data name="Contact_Address_Line1" xml:space="preserve"><value>3 rue des Champs Elysées</value></data>
+  <data name="Contact_Address_Line2" xml:space="preserve"><value>75008 Paris · France</value></data>
+  <data name="Contact_Email_Line" xml:space="preserve"><value>email@example.com</value></data>
+  <data name="Contact_Phone_Line" xml:space="preserve"><value>+33 12 56 11 51 84</value></data>
+  <data name="Contact_Label_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Contact_Label_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Contact_Label_Message" xml:space="preserve"><value>Message</value></data>
+  <data name="Contact_Placeholder_Name" xml:space="preserve"><value>Your name</value></data>
+  <data name="Contact_Placeholder_Email" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="Contact_Helper_EmailPrivacy" xml:space="preserve"><value>We never auto-share this field.</value></data>
+  <data name="Contact_Button_OpenMail" xml:space="preserve"><value>Open mail app</value></data>
+  <data name="Contact_Button_BackHome" xml:space="preserve"><value>Back home</value></data>
+  <data name="Contact_ClientSendNote" xml:space="preserve"><value>Confirmed send happens only inside your client.</value></data>
+  <data name="Contact_MailOpened_Lead" xml:space="preserve"><value>Your email app should open with this message ready.</value></data>
+  <data name="Contact_MailOpened_BeforeMailLink" xml:space="preserve"><value>If nothing opened, email</value></data>
+  <data name="Contact_Config_NoRecipient" xml:space="preserve"><value>Contact recipient is not configured. Set Contact:RecipientEmail in appsettings (or user secrets / environment).</value></data>
+  <data name="Contact_Subject_DefaultPrefix" xml:space="preserve"><value>Website contact</value></data>
+  <data name="Catalog_Title" xml:space="preserve"><value>Catalog</value></data>
+  <data name="Catalog_Title_Search" xml:space="preserve"><value>Search results</value></data>
+  <data name="Catalog_DocumentTitle_Search" xml:space="preserve"><value>Search: {0}</value></data>
+  <data name="Catalog_StatusLine" xml:space="preserve"><value>{0} · {1} items · page {2} of {3}</value></data>
+  <data name="Catalog_QueryBadge" xml:space="preserve"><value>Query: {0}</value></data>
+  <data name="Catalog_CategoryBadge" xml:space="preserve"><value>Category: {0}</value></data>
+  <data name="Catalog_ClearCategory" xml:space="preserve"><value>Clear category</value></data>
+  <data name="Catalog_Filters" xml:space="preserve"><value>Filters</value></data>
+  <data name="Catalog_SortLabel" xml:space="preserve"><value>Sort</value></data>
+  <data name="Catalog_Sort_Featured" xml:space="preserve"><value>Featured</value></data>
+  <data name="Catalog_Sort_Name" xml:space="preserve"><value>Name (A–Z)</value></data>
+  <data name="Catalog_Sort_PriceAsc" xml:space="preserve"><value>Price low → high</value></data>
+  <data name="Catalog_Sort_PriceDesc" xml:space="preserve"><value>Price high → low</value></data>
+  <data name="Catalog_SidebarHeading" xml:space="preserve"><value>Categories</value></data>
+  <data name="Catalog_Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Catalog_SearchFailed" xml:space="preserve"><value>Search could not be completed. Try again or browse categories.</value></data>
+  <data name="Catalog_SearchNoMatch" xml:space="preserve"><value>No products matched "{0}".</value></data>
+  <data name="Catalog_SearchPageSummary" xml:space="preserve"><value>{0} result(s) on this page for "{1}".</value></data>
+  <data name="Catalog_Empty_Title" xml:space="preserve"><value>Nothing to show</value></data>
+  <data name="Catalog_Empty_Description" xml:space="preserve"><value>Adjust filters or try another search query.</value></data>
+  <data name="Catalog_Empty_Reset" xml:space="preserve"><value>Reset to all</value></data>
+  <data name="Catalog_LastOnPage" xml:space="preserve"><value>Last on page</value></data>
+  <data name="Catalog_ViewProduct" xml:space="preserve"><value>View</value></data>
+  <data name="Catalog_PaginationAria" xml:space="preserve"><value>Product list pagination</value></data>
+  <data name="Catalog_PaginationStatus" xml:space="preserve"><value>Page {0} of {1} · {2:N0} items</value></data>
+  <data name="Catalog_CloseAria" xml:space="preserve"><value>Close</value></data>
+  <data name="Profile_PageTitle" xml:space="preserve"><value>My Profile</value></data>
+  <data name="Profile_Kicker" xml:space="preserve"><value>Account</value></data>
+  <data name="Profile_Headline" xml:space="preserve"><value>Your profile</value></data>
+  <data name="Profile_MemberSince" xml:space="preserve"><value>Member since {0}</value></data>
+  <data name="Profile_Disabled" xml:space="preserve"><value>Account disabled</value></data>
+  <data name="Profile_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Profile_FirstName" xml:space="preserve"><value>First name</value></data>
+  <data name="Profile_LastName" xml:space="preserve"><value>Last name</value></data>
+  <data name="Profile_Roles" xml:space="preserve"><value>Roles</value></data>
+  <data name="Profile_LoadError_Title" xml:space="preserve"><value>Could not load profile</value></data>
+  <data name="Profile_ResetPassword_Title" xml:space="preserve"><value>Password</value></data>
+  <data name="Profile_ResetPassword_Description" xml:space="preserve"><value>We will send you an email with a secure link to set a new password.</value></data>
+  <data name="Profile_ResetPassword_Button" xml:space="preserve"><value>Send reset link</value></data>
+  <data name="Profile_ResetPassword_Sending" xml:space="preserve"><value>Sending…</value></data>
+  <data name="Profile_ResetPassword_Sent" xml:space="preserve"><value>Email sent — check your inbox.</value></data>
+  <data name="Profile_ResetPassword_Retry" xml:space="preserve"><value>Try again</value></data>
+  <data name="Profile_ResetPassword_ErrorPrefix" xml:space="preserve"><value>Could not send reset email</value></data>
+  <data name="Profile_ResetPassword_ErrorGeneric" xml:space="preserve"><value>An unexpected error occurred. Please try again later.</value></data>
+  <data name="Profile_ResetPassword_MockNote" xml:space="preserve"><value>Preview only — your IdP does not send reset mail here; the button simulates the flow.</value></data>
+  <data name="Profile_ResetPassword_SentMock" xml:space="preserve"><value>Preview complete — no email was sent.</value></data>
+  <data name="Profile_ChangePassword_Intro" xml:space="preserve"><value>Enter a new password. It is saved in your identity provider; you stay signed in on this device.</value></data>
+  <data name="Profile_ChangePassword_NewLabel" xml:space="preserve"><value>New password</value></data>
+  <data name="Profile_ChangePassword_ConfirmLabel" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="Profile_ChangePassword_Submit" xml:space="preserve"><value>Update password</value></data>
+  <data name="Profile_ChangePassword_Success" xml:space="preserve"><value>Your password was updated.</value></data>
+  <data name="Profile_AdminSignal_Title" xml:space="preserve"><value>Admin signal</value></data>
+  <data name="Profile_AdminSignal_Body" xml:space="preserve"><value>You are signed in with an Admin role.</value></data>
+  <data name="Orders_PageTitle" xml:space="preserve"><value>Orders</value></data>
+  <data name="Orders_PageTitleAdmin" xml:space="preserve"><value>Orders (admin)</value></data>
+  <data name="Orders_SubtitleAdmin" xml:space="preserve"><value>Enterprise order desk with expandable line items.</value></data>
+  <data name="Orders_SubtitleCustomer" xml:space="preserve"><value>Track statuses, summaries, and line items anytime.</value></data>
+  <data name="Orders_CountBadge" xml:space="preserve"><value>{0} orders</value></data>
+  <data name="Orders_FilterTableAria" xml:space="preserve"><value>Filter orders table</value></data>
+  <data name="Orders_StatusFilterAria" xml:space="preserve"><value>Filter by status</value></data>
+  <data name="Orders_SearchPlaceholder" xml:space="preserve"><value>Search id, buyer, email, order name…</value></data>
+  <data name="Orders_StatusAll" xml:space="preserve"><value>All statuses</value></data>
+  <data name="Orders_ColCustomer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Orders_OrderNameLabel" xml:space="preserve"><value>Order name</value></data>
+  <data name="Orders_OrderNoLabel" xml:space="preserve"><value>Order number</value></data>
+  <data name="Orders_ColOrder" xml:space="preserve"><value>Order</value></data>
+  <data name="Orders_ColBuyer" xml:space="preserve"><value>Buyer</value></data>
+  <data name="Orders_ColEmail" xml:space="preserve"><value>Email</value></data>
+  <data name="Orders_ColShipping" xml:space="preserve"><value>Shipping</value></data>
+  <data name="Orders_ColStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="Orders_ColTotal" xml:space="preserve"><value>Total</value></data>
+  <data name="Orders_ColActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Orders_View" xml:space="preserve"><value>View</value></data>
+  <data name="Orders_LineItemsSummary" xml:space="preserve"><value>Line items ({0})</value></data>
+  <data name="Orders_LineProductId" xml:space="preserve"><value>Product ID</value></data>
+  <data name="Orders_ProductNameUnknown" xml:space="preserve"><value>Product name unavailable</value></data>
+  <data name="Orders_ColProduct" xml:space="preserve"><value>Product</value></data>
+  <data name="Orders_ColQty" xml:space="preserve"><value>Qty</value></data>
+  <data name="Orders_ColPrice" xml:space="preserve"><value>Price</value></data>
+  <data name="Orders_ColLine" xml:space="preserve"><value>Line</value></data>
+  <data name="Orders_ColUnit" xml:space="preserve"><value>Unit</value></data>
+  <data name="Orders_EmptyTitle" xml:space="preserve"><value>No orders yet</value></data>
+  <data name="Orders_EmptyDescAdmin" xml:space="preserve"><value>Orders will populate once customers checkout.</value></data>
+  <data name="Orders_EmptyDescCustomer" xml:space="preserve"><value>Your completed purchases appear here.</value></data>
+  <data name="Orders_BrowseProducts" xml:space="preserve"><value>Browse products</value></data>
+  <data name="Orders_HideLineItems" xml:space="preserve"><value>Hide line items</value></data>
+  <data name="Orders_ShowLineItems" xml:space="preserve"><value>View line items</value></data>
+  <data name="Orders_QtyLabel" xml:space="preserve"><value>Qty {0}</value></data>
+  <data name="Orders_EachSuffix" xml:space="preserve"><value>ea</value></data>
+  <data name="Orders_ModalTitle" xml:space="preserve"><value>Order {0}</value></data>
+  <data name="Orders_FieldOrderId" xml:space="preserve"><value>Order id</value></data>
+  <data name="Orders_FieldCustomerId" xml:space="preserve"><value>Customer id</value></data>
+  <data name="Orders_FieldStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="Orders_FieldTotal" xml:space="preserve"><value>Total</value></data>
+  <data name="Orders_SectionShipping" xml:space="preserve"><value>Shipping</value></data>
+  <data name="Orders_SectionBilling" xml:space="preserve"><value>Billing</value></data>
+  <data name="Orders_NoLineItems" xml:space="preserve"><value>No line items.</value></data>
+  <data name="Orders_ErrorAccountId" xml:space="preserve"><value>Your account id could not be resolved; try signing out and back in.</value></data>
+  <data name="Orders_ErrorLoadAdmin" xml:space="preserve"><value>Could not load all orders: {0}</value></data>
+  <data name="Orders_ErrorLoadCustomer" xml:space="preserve"><value>Could not load your orders: {0}</value></data>
+  <data name="Orders_Status_Draft" xml:space="preserve"><value>Draft</value></data>
+  <data name="Orders_Status_Pending" xml:space="preserve"><value>Pending</value></data>
+  <data name="Orders_Status_Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="Orders_Status_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Orders_SaveStatus" xml:space="preserve"><value>Update status</value></data>
+  <data name="Orders_StatusUpdateFailed" xml:space="preserve"><value>The server rejected the update.</value></data>
+  <data name="Orders_StatusUpdateError" xml:space="preserve"><value>Could not update status. Please try again.</value></data>
+  <data name="Checkout_PageTitle" xml:space="preserve"><value>Checkout</value></data>
+  <data name="Checkout_Headline" xml:space="preserve"><value>Secure checkout</value></data>
+  <data name="Checkout_Subtitle" xml:space="preserve"><value>Fulfillment-ready forms backed by resilient basket sync.</value></data>
+  <data name="Checkout_LinesBadge" xml:space="preserve"><value>{0} line(s)</value></data>
+  <data name="Checkout_Crumb" xml:space="preserve"><value>Checkout</value></data>
+  <data name="Checkout_Billing" xml:space="preserve"><value>Billing</value></data>
+  <data name="Checkout_FirstName" xml:space="preserve"><value>First name</value></data>
+  <data name="Checkout_LastName" xml:space="preserve"><value>Last name</value></data>
+  <data name="Checkout_Username" xml:space="preserve"><value>Username</value></data>
+  <data name="Checkout_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Checkout_Street" xml:space="preserve"><value>Street</value></data>
+  <data name="Checkout_Country" xml:space="preserve"><value>Country</value></data>
+  <data name="Checkout_CountryChoose" xml:space="preserve"><value>Choose...</value></data>
+  <data name="Checkout_CountryUS" xml:space="preserve"><value>United States</value></data>
+  <data name="Checkout_State" xml:space="preserve"><value>State</value></data>
+  <data name="Checkout_StateCalifornia" xml:space="preserve"><value>California</value></data>
+  <data name="Checkout_ZIP" xml:space="preserve"><value>ZIP</value></data>
+  <data name="Checkout_Payment" xml:space="preserve"><value>Payment</value></data>
+  <data name="Checkout_CreditCard" xml:space="preserve"><value>Credit card</value></data>
+  <data name="Checkout_CreditCard_Sub" xml:space="preserve"><value>Corporate preferred rail</value></data>
+  <data name="Checkout_DebitCard" xml:space="preserve"><value>Debit card</value></data>
+  <data name="Checkout_DebitCard_Sub" xml:space="preserve"><value>Direct wallet debits</value></data>
+  <data name="Checkout_Paypal" xml:space="preserve"><value>Paypal</value></data>
+  <data name="Checkout_Paypal_Sub" xml:space="preserve"><value>Express wallet path</value></data>
+  <data name="Checkout_CardName" xml:space="preserve"><value>Card name</value></data>
+  <data name="Checkout_CardNumber" xml:space="preserve"><value>Card number</value></data>
+  <data name="Checkout_Expiry" xml:space="preserve"><value>Expiry</value></data>
+  <data name="Checkout_ExpiryPlaceholder" xml:space="preserve"><value>MM/YY</value></data>
+  <data name="Checkout_ExpiryHint" xml:space="preserve"><value>Format: two-digit month (01–12), slash, two-digit year.</value></data>
+  <data name="Checkout_CVV" xml:space="preserve"><value>CVV</value></data>
+  <data name="Checkout_BackToBag" xml:space="preserve"><value>Back to bag</value></data>
+  <data name="Checkout_PlaceOrder" xml:space="preserve"><value>Place order</value></data>
+  <data name="Checkout_OrderPulse" xml:space="preserve"><value>Order pulse</value></data>
+  <data name="Checkout_StickySummary" xml:space="preserve"><value>Sticky summary</value></data>
+  <data name="Checkout_Qty" xml:space="preserve"><value>Qty {0}</value></data>
+  <data name="Checkout_Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Checkout_PromoToken" xml:space="preserve"><value>Promotional token</value></data>
+  <data name="Checkout_PromoPlaceholder" xml:space="preserve"><value>Enter promotion code</value></data>
+  <data name="Checkout_PromoApply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Checkout_PromoApplied" xml:space="preserve"><value>Applied: {0}</value></data>
+  <data name="Checkout_PromoRemove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Checkout_PromoInvalid" xml:space="preserve"><value>That promotion code is not valid.</value></data>
+  <data name="Checkout_PromoNote" xml:space="preserve"><value>Product-level discounts come from Discounts gRPC. Cart promo codes are stored with the Discount service (including auto-generated codes per product discount) and stack as an extra percent off.</value></data>
+  <data name="Checkout_CheckoutButton" xml:space="preserve"><value>Checkout · {0}</value></data>
+  <data name="Checkout_EditBag" xml:space="preserve"><value>Edit bag contents</value></data>
+  <data name="Checkout_PciNote" xml:space="preserve"><value>PCI posture: payloads route through guarded basket contracts.</value></data>
+  <data name="ProductDiscount_SavePct" xml:space="preserve"><value>{0}% off</value></data>
+  <data name="ProductDiscount_UseCode" xml:space="preserve"><value>Use code {0}</value></data>
+  <data name="Register_PageTitle" xml:space="preserve"><value>Create account</value></data>
+  <data name="Register_Headline" xml:space="preserve"><value>Create your account</value></data>
+  <data name="Register_Subtitle" xml:space="preserve"><value>After registering you will be redirected to sign-in to set a secure password.</value></data>
+  <data name="Register_Label_Username" xml:space="preserve"><value>Username</value></data>
+  <data name="Register_Label_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Register_Label_FirstName" xml:space="preserve"><value>First name</value></data>
+  <data name="Register_Label_LastName" xml:space="preserve"><value>Last name</value></data>
+  <data name="Register_Label_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Register_PasswordHint" xml:space="preserve"><value>Min 8 chars, upper, lower, digit.</value></data>
+  <data name="Register_Label_ConfirmPassword" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="Register_Button" xml:space="preserve"><value>Create account</value></data>
+  <data name="Register_FooterLead" xml:space="preserve"><value>Already onboard?</value></data>
+  <data name="Register_SuccessRedirect" xml:space="preserve"><value>Account created. Redirecting to sign-in…</value></data>
+  <data name="Register_ErrorFailed" xml:space="preserve"><value>Registration failed. Please check your details and try again.</value></data>
+  <data name="Register_ErrorUnavailable" xml:space="preserve"><value>Registration is temporarily unavailable. Please try again later.</value></data>
+  <data name="Register_Validation_UsernamePattern" xml:space="preserve"><value>Use letters, digits, '.', '_' or '-' only.</value></data>
+  <data name="Register_Validation_PasswordComplexity" xml:space="preserve"><value>Password must include upper, lower and a digit.</value></data>
+  <data name="Register_Validation_PasswordMismatch" xml:space="preserve"><value>Passwords do not match.</value></data>
+  <data name="Register_Validation_NameCombined" xml:space="preserve"><value>First and last name combined must not exceed {0} characters (same limit as the ordering customer name).</value></data>
+  <data name="Register_Validation_Required" xml:space="preserve"><value>This field is required.</value></data>
+  <data name="Register_Validation_StringLength" xml:space="preserve"><value>Length must be between {0} and {1}.</value></data>
+  <data name="Register_Validation_MaxLength" xml:space="preserve"><value>Must not exceed {0} characters.</value></data>
+  <data name="Register_Validation_PasswordMin" xml:space="preserve"><value>Must be at least {0} characters.</value></data>
+  <data name="Register_Validation_Email" xml:space="preserve"><value>Enter a valid email address.</value></data>
+  <data name="Cart_PageTitle" xml:space="preserve"><value>Cart</value></data>
+  <data name="Cart_Breadcrumb" xml:space="preserve"><value>Cart</value></data>
+  <data name="Cart_Headline" xml:space="preserve"><value>Bag</value></data>
+  <data name="Cart_Subtitle" xml:space="preserve"><value>Review selections before heading to fulfillment.</value></data>
+  <data name="Cart_ContinueBrowsing" xml:space="preserve"><value>Continue browsing</value></data>
+  <data name="Cart_EmptyTitle" xml:space="preserve"><value>Nothing in your bag yet</value></data>
+  <data name="Cart_EmptyDesc" xml:space="preserve"><value>Save interesting SKUs during sessions—they'll stay warm here.</value></data>
+  <data name="Cart_ColorSku" xml:space="preserve"><value>{0} · SKU ready</value></data>
+  <data name="Cart_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Cart_Totals" xml:space="preserve"><value>Totals</value></data>
+  <data name="Cart_Merchandise" xml:space="preserve"><value>Merchandise</value></data>
+  <data name="Cart_EstimatedDuties" xml:space="preserve"><value>Estimated duties</value></data>
+  <data name="Cart_DutiesWaived" xml:space="preserve"><value>Waived digitally</value></data>
+  <data name="Cart_GrandTotal" xml:space="preserve"><value>Grand total</value></data>
+  <data name="Cart_ProceedCheckout" xml:space="preserve"><value>Proceed to checkout</value></data>
+  <data name="Cart_KeepDiscovering" xml:space="preserve"><value>Keep discovering</value></data>
+  <data name="Cart_PolicyNote" xml:space="preserve"><value>Policy snapshot: carts persist per identity session. Clearing cookies without signing out may orphan optimistic rows.</value></data>
+  <data name="ProductDetail_FallbackName" xml:space="preserve"><value>Product</value></data>
+  <data name="ProductDetail_GalleryOverlay" xml:space="preserve"><value>Tap for gallery</value></data>
+  <data name="ProductDetail_BadgeSkuLane" xml:space="preserve"><value>SKU lane</value></data>
+  <data name="ProductDetail_LogisticsNote" xml:space="preserve"><value>Inclusive of digital logistics fees</value></data>
+  <data name="ProductDetail_AdminNote" xml:space="preserve"><value>Store admins orchestrate SKU changes from the backstage console instead of storefront checkout flows.</value></data>
+  <data name="ProductDetail_EditProduct" xml:space="preserve"><value>Edit product</value></data>
+  <data name="ProductDetail_LabelFinish" xml:space="preserve"><value>Finish</value></data>
+  <data name="ProductDetail_Color_Black" xml:space="preserve"><value>Black</value></data>
+  <data name="ProductDetail_Color_Blue" xml:space="preserve"><value>Blue</value></data>
+  <data name="ProductDetail_Color_Red" xml:space="preserve"><value>Red</value></data>
+  <data name="ProductDetail_Color_Green" xml:space="preserve"><value>Green</value></data>
+  <data name="ProductDetail_LabelQuantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="ProductDetail_AriaDecreaseQty" xml:space="preserve"><value>Decrease quantity</value></data>
+  <data name="ProductDetail_AriaIncreaseQty" xml:space="preserve"><value>Increase quantity</value></data>
+  <data name="ProductDetail_Adding" xml:space="preserve"><value>Adding to cart…</value></data>
+  <data name="ProductDetail_AddToCart" xml:space="preserve"><value>Add to cart</value></data>
+  <data name="ProductDetail_FastLanesTitle" xml:space="preserve"><value>Fast lanes</value></data>
+  <data name="ProductDetail_FastLanesBody" xml:space="preserve"><value>Nationwide parcels</value></data>
+  <data name="ProductDetail_SecureRailsTitle" xml:space="preserve"><value>Secure rails</value></data>
+  <data name="ProductDetail_SecureRailsBody" xml:space="preserve"><value>Encrypted checkout</value></data>
+  <data name="ProductDetail_ConciergeTitle" xml:space="preserve"><value>Concierge</value></data>
+  <data name="ProductDetail_ConciergePhone" xml:space="preserve"><value>+33 1 22 54 65 60</value></data>
+  <data name="ProductDetail_ReviewsSummary" xml:space="preserve"><value>3 reviews · 4 / 5</value></data>
+  <data name="ProductDetail_JumpReviews" xml:space="preserve"><value>Jump to reviews tab</value></data>
+  <data name="ProductDetail_Datasheet" xml:space="preserve"><value>Pretend datasheet</value></data>
+  <data name="ProductDetail_TabDescription" xml:space="preserve"><value>Description</value></data>
+  <data name="ProductDetail_TabShipping" xml:space="preserve"><value>Shipping</value></data>
+  <data name="ProductDetail_TabReviews" xml:space="preserve"><value>Reviews</value></data>
+  <data name="ProductDetail_ShippingBody" xml:space="preserve"><value>Eco-forward packaging ships within two business cycles. Carrier-neutral tracking unlocks automatically after fulfilment emits.</value></data>
+  <data name="ProductDetail_ReviewsGuestHighlights" xml:space="preserve"><value>Guest highlights</value></data>
+  <data name="ProductDetail_ReviewsQuote" xml:space="preserve"><value>“Stunning finish. Even our ops bot left a heartfelt react.” — verified buyer unit 42</value></data>
+  <data name="ProductDetail_ReviewsDeepLink" xml:space="preserve"><value>Deep-linked from storefront signals.</value></data>
+  <data name="ProductDetail_ModalGallery" xml:space="preserve"><value>Gallery</value></data>
+  <data name="ProductDetail_BreadcrumbLoading" xml:space="preserve"><value>…</value></data>
+  <data name="Privacy_PageTitle" xml:space="preserve"><value>Privacy Policy</value></data>
+  <data name="Privacy_Headline" xml:space="preserve"><value>Privacy policy</value></data>
+  <data name="Privacy_Lead" xml:space="preserve"><value>This placeholder outlines cadence for data residency, telemetry, and customer rights narratives. Replace with counsel-approved language before exposing production traffic.</value></data>
+  <data name="Privacy_Bullet1" xml:space="preserve"><value>Operational logs retain minimal identifiers aligned with SOC2 rehearsals.</value></data>
+  <data name="Privacy_Bullet2a" xml:space="preserve"><value>Theme + direction preference stay inside </value></data>
+  <data name="Privacy_Bullet2b" xml:space="preserve"><value> only.</value></data>
+  <data name="Privacy_Bullet3" xml:space="preserve"><value>Basket payloads persist behind authenticated gateways.</value></data>
+  <data name="Error_PageTitle" xml:space="preserve"><value>Error</value></data>
+  <data name="Error_Headline" xml:space="preserve"><value>Something went sideways</value></data>
+  <data name="Error_Body" xml:space="preserve"><value>Our circuit hit an unexpected snag while assembling this view.</value></data>
+  <data name="Error_DevTitle" xml:space="preserve"><value>Development diagnostics</value></data>
+  <data name="Error_DevBody" xml:space="preserve"><value>The Development environment surfaces granular errors. Toggle carefully in hosted environments — plaintext exceptions may leak internals.</value></data>
+  <data name="Error_ReturnHome" xml:space="preserve"><value>Return home</value></data>
+  <data name="AccessDenied_PageTitle" xml:space="preserve"><value>Access denied</value></data>
+  <data name="AccessDenied_Headline" xml:space="preserve"><value>Access denied</value></data>
+  <data name="AccessDenied_Body" xml:space="preserve"><value>Policy rail blocked this expedition.</value></data>
+  <data name="Confirmation_PageTitle" xml:space="preserve"><value>Confirmation</value></data>
+  <data name="Confirmation_Headline" xml:space="preserve"><value>You are all set</value></data>
+  <data name="Confirmation_OrderSuccess" xml:space="preserve"><value>Your order submitted successfully.</value></data>
+  <data name="Confirmation_ContactSuccess" xml:space="preserve"><value>Your email was sent.</value></data>
+  <data name="Confirmation_FooterNote" xml:space="preserve"><value>Need adjustments? Call 501-222-2222 or open chat in the corner.</value></data>
+  <data name="Confirmation_BackHome" xml:space="preserve"><value>Back home</value></data>
+  <data name="Confirmation_KeepShopping" xml:space="preserve"><value>Keep shopping</value></data>
+  <data name="Admin_EditProduct_PageTitle" xml:space="preserve"><value>Edit product (admin)</value></data>
+  <data name="Admin_EditProduct_Kicker" xml:space="preserve"><value>Catalog edits</value></data>
+  <data name="Admin_EditProduct_Headline" xml:space="preserve"><value>Edit product</value></data>
+  <data name="Admin_EditProduct_Subtitle" xml:space="preserve"><value>Adjust merchandising payloads; optional GRPC discount refresh per save cycle.</value></data>
+  <data name="Admin_EditProduct_DiscountDesk" xml:space="preserve"><value>Discount desk</value></data>
+  <data name="Admin_EditProduct_BackGrid" xml:space="preserve"><value>Back to SKU grid</value></data>
+  <data name="Admin_EditProduct_ImageHint" xml:space="preserve"><value>Replace optional · PNG/JPEG/WebP/GIF · max {0} MB.</value></data>
+  <data name="Admin_EditProduct_UsingFile" xml:space="preserve"><value>Using</value></data>
+  <data name="Admin_EditProduct_CurrentDiscount" xml:space="preserve"><value>Current: {0}%</value></data>
+  <data name="Admin_EditProduct_CodeLabel" xml:space="preserve"><value>Code: {0}</value></data>
+  <data name="Admin_EditProduct_NoDiscount" xml:space="preserve"><value>No discount</value></data>
+  <data name="Admin_EditProduct_ApplyOnSave" xml:space="preserve"><value>Apply on save</value></data>
+  <data name="Admin_EditProduct_DiscountPrefill" xml:space="preserve"><value>Fields pre-filled from the existing discount — edit and save to overwrite.</value></data>
+  <data name="Admin_EditProduct_DiscountLinked" xml:space="preserve"><value>Linked by name — revisit anytime on </value></data>
+  <data name="Admin_EditProduct_DiscountsLink" xml:space="preserve"><value>Discounts</value></data>
+  <data name="Admin_EditProduct_ExistingStays" xml:space="preserve"><value>Existing discount {0}{1} will stay unchanged. Toggle Apply on save to overwrite.</value></data>
+  <data name="Admin_EditProduct_DiscountIdle" xml:space="preserve"><value>Discount lane idle—toggle to hydrate GRPC incentives.</value></data>
+  <data name="Admin_EditProduct_Saving" xml:space="preserve"><value>Saving…</value></data>
+  <data name="Admin_EditProduct_SaveChanges" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Admin_EditProduct_ViewStorefront" xml:space="preserve"><value>View storefront</value></data>
+  <data name="Admin_EditProduct_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Admin_EditProduct_ErrLoad" xml:space="preserve"><value>Could not load product: {0}</value></data>
+  <data name="Admin_EditProduct_ErrCategories" xml:space="preserve"><value>At least one category is required.</value></data>
+  <data name="Admin_EditProduct_ErrImage" xml:space="preserve"><value>Product image is required (upload a file or keep the existing image loaded above).</value></data>
+  <data name="Admin_EditProduct_ErrNotAccepted" xml:space="preserve"><value>The catalog service did not accept this update.</value></data>
+  <data name="Admin_EditProduct_SuccessDiscount" xml:space="preserve"><value>Product updated and discount applied — {0}</value></data>
+  <data name="Admin_EditProduct_SuccessDiscountFail" xml:space="preserve"><value>Product updated, but discount failed: {0}</value></data>
+  <data name="Admin_EditProduct_SuccessSaved" xml:space="preserve"><value>Product '{0}' saved.</value></data>
+  <data name="Admin_EditProduct_ErrUpdate" xml:space="preserve"><value>Could not update product: {0}</value></data>
+  <data name="Admin_Products_PageTitle" xml:space="preserve"><value>Products · Admin</value></data>
+  <data name="Admin_Products_Kicker" xml:space="preserve"><value>Catalog grid</value></data>
+  <data name="Admin_Products_Headline" xml:space="preserve"><value>Live SKUs</value></data>
+  <data name="Admin_Products_Subtitle" xml:space="preserve"><value>{0} catalogue rows synced from gateway paging.</value></data>
+  <data name="Admin_Products_SubtitleLoading" xml:space="preserve"><value>… catalogue rows synced from gateway paging.</value></data>
+  <data name="Admin_Products_DiscountsDesk" xml:space="preserve"><value>Discounts desk</value></data>
+  <data name="Admin_Products_NewProduct" xml:space="preserve"><value>New product</value></data>
+  <data name="Admin_Products_EmptyTitle" xml:space="preserve"><value>No catalogue rows returned</value></data>
+  <data name="Admin_Products_EmptyDesc" xml:space="preserve"><value>Double-check integrations or bootstrap a SKU via the drafting flow.</value></data>
+  <data name="Admin_Products_CreateSku" xml:space="preserve"><value>Create SKU</value></data>
+  <data name="Admin_Products_ColSku" xml:space="preserve"><value>SKU</value></data>
+  <data name="Admin_Products_ColCategories" xml:space="preserve"><value>Categories</value></data>
+  <data name="Admin_Products_ColPrice" xml:space="preserve"><value>Price</value></data>
+  <data name="Admin_Products_ColActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Admin_Products_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Admin_Products_PaginationAria" xml:space="preserve"><value>Admin product pagination</value></data>
+  <data name="Admin_Products_PageStatus" xml:space="preserve"><value>Page {0} of {1}</value></data>
+  <data name="Chat_SupportTitle" xml:space="preserve"><value>Sales support</value></data>
+  <data name="Chat_SubtitleCollapsed" xml:space="preserve"><value>Tap to chat — we're here to help</value></data>
+  <data name="Chat_SubtitleExpanded" xml:space="preserve"><value>Ask us anything about our store</value></data>
+  <data name="Chat_Online" xml:space="preserve"><value>Online</value></data>
+  <data name="Chat_Welcome" xml:space="preserve"><value>Welcome! How can we help you today?</value></data>
+  <data name="Chat_Placeholder" xml:space="preserve"><value>Ask about our products…</value></data>
+  <data name="Chat_MessageAria" xml:space="preserve"><value>Message</value></data>
+  <data name="Chat_TipEnter" xml:space="preserve"><value>Tip: press Enter to send</value></data>
+  <data name="Chat_Typing" xml:space="preserve"><value>Typing…</value></data>
+  <data name="Chat_Unavailable" xml:space="preserve"><value>Sorry — sales support is unavailable right now. Please try again.</value></data>
+  <data name="Chat_NoResponse" xml:space="preserve"><value>No response.</value></data>
+</root>

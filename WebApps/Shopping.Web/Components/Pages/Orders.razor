@@ -1,0 +1,5 @@
+@page "/orders"
+@attribute [Authorize(Policy = KeycloakPolicies.RequireCustomerOrAdmin)]
+@inject IStringLocalizer<Strings> Loc
+<PageTitle>@Loc["Orders_PageTitle"]</PageTitle>
+<OrdersShell/>

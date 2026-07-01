@@ -1,0 +1,316 @@
+@page "/profile"
+@attribute [Authorize]
+@using System.ComponentModel.DataAnnotations
+@using System.Globalization
+@using System.Text.Json
+@using Microsoft.Extensions.Configuration
+@using Shopping.Web.Models
+@using Shopping.Web.Models.Management
+@inject CurrentUser CurrentUser
+@inject IManagementService ManagementService
+@inject IStringLocalizer<Strings> Loc
+@inject ILogger<UserProfile> Logger
+@inject IConfiguration Configuration
+
+<PageTitle>@Loc["Profile_PageTitle"]</PageTitle>
+
+<section class="app-container space-y-8 px-4 py-10 sm:px-6 lg:px-8">
+
+    <!-- ── Page header ─────────────────────────────────────────────────────── -->
+    <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-primary-700 dark:text-primary-300">
+            @Loc["Profile_Kicker"]
+        </p>
+        <h1 class="mt-3 text-3xl font-semibold text-slate-900 dark:text-white">@Loc["Profile_Headline"]</h1>
+    </div>
+
+    @if (_loading)
+    {
+        <!-- skeleton -->
+        <div class="space-y-4">
+            <div class="h-32 animate-pulse rounded-3xl bg-slate-200 dark:bg-slate-800"></div>
+            <div class="h-20 animate-pulse rounded-3xl bg-slate-200 dark:bg-slate-800"></div>
+            <div class="h-20 animate-pulse rounded-3xl bg-slate-200 dark:bg-slate-800"></div>
+        </div>
+    }
+    else if (_profile is not null)
+    {
+        <!-- ── Avatar + name card ───────────────────────────────────────────── -->
+        <div class="flex flex-col gap-6 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:flex-row sm:items-center">
+            <span class="inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary-600 to-primary-800 text-2xl font-bold text-white shadow-md">
+                @_profile.Initials
+            </span>
+            <div class="min-w-0 flex-1">
+                <p class="truncate text-2xl font-semibold text-slate-900 dark:text-white">@_profile.FullName</p>
+                <p class="mt-0.5 truncate text-sm text-muted-custom">@@@_profile.Username</p>
+                @if (_profile.CreatedAt.HasValue)
+                {
+                    <p class="mt-1 text-xs text-muted-custom">
+                        @string.Format(CultureInfo.CurrentCulture, Loc["Profile_MemberSince"], _profile.CreatedAt.Value.LocalDateTime.ToString("d MMMM yyyy", CultureInfo.CurrentCulture))
+                    </p>
+                }
+            </div>
+            @if (!_profile.Enabled)
+            {
+                <Badge Variant="warning">@Loc["Profile_Disabled"]</Badge>
+            }
+        </div>
+
+        <!-- ── Info grid ────────────────────────────────────────────────────── -->
+        <div class="grid gap-4 sm:grid-cols-2">
+            <InfoRow Icon="mail" Label="@Loc["Profile_Email"]" Value="@_profile.Email" Ltr="true"/>
+            @if (!string.IsNullOrWhiteSpace(_profile.FirstName))
+            {
+                <InfoRow Icon="user" Label="@Loc["Profile_FirstName"]" Value="@(_profile.FirstName ?? "")"/>
+            }
+            @if (!string.IsNullOrWhiteSpace(_profile.LastName))
+            {
+                <InfoRow Icon="user" Label="@Loc["Profile_LastName"]" Value="@(_profile.LastName ?? "")"/>
+            }
+        </div>
+
+        <!-- ── Roles ────────────────────────────────────────────────────────── -->
+        @if (VisibleRoles.Count > 0)
+        {
+            <div>
+                <p class="mb-3 text-sm font-semibold text-slate-900 dark:text-white">@Loc["Profile_Roles"]</p>
+                <div class="flex flex-wrap gap-2">
+                    @foreach (var r in VisibleRoles)
+                    {
+                        <Badge Variant="@(r == Roles.Admin ? "warning" : "info")">@r</Badge>
+                    }
+                </div>
+            </div>
+        }
+
+        <!-- ── Password (Mock = delayed preview; Keycloak = Admin reset-password via API) ─── -->
+        <div class="rounded-3xl border border-slate-200/80 bg-slate-50 p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900/80">
+            <p class="font-semibold text-slate-900 dark:text-white">@Loc["Profile_ResetPassword_Title"]</p>
+            @if (_passwordResetIsMock)
+            {
+                <p class="mt-1 text-sm text-muted-custom">@Loc["Profile_ResetPassword_Description"]</p>
+                <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">@Loc["Profile_ResetPassword_MockNote"]</p>
+            }
+            else
+            {
+                <p class="mt-1 text-sm text-muted-custom">@Loc["Profile_ChangePassword_Intro"]</p>
+            }
+
+            @if (_resetState == ResetState.Success)
+            {
+                <div class="mt-4 flex items-center gap-2 rounded-2xl border border-emerald-200/80 bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-800 dark:border-emerald-800/50 dark:bg-emerald-950/30 dark:text-emerald-200">
+                    <Icon Name="check-circle" class="h-5 w-5 shrink-0"/>
+                    <span>@(_lastSuccessWasMock ? Loc["Profile_ResetPassword_SentMock"] : Loc["Profile_ChangePassword_Success"])</span>
+                </div>
+            }
+            else if (_resetState == ResetState.Error)
+            {
+                <div class="mt-4 space-y-2">
+                    <div class="flex items-center gap-2 rounded-2xl border border-red-200/80 bg-red-50 px-4 py-2.5 text-sm text-red-800 dark:border-red-800/50 dark:bg-red-950/30 dark:text-red-200">
+                        <Icon Name="alert-circle" class="h-5 w-5 shrink-0"/>
+                        <span>@_resetError</span>
+                    </div>
+                    <Button Variant="outline" Size="sm" Type="button" OnClick="ClearPasswordErrorAsync">
+                        @Loc["Profile_ResetPassword_Retry"]
+                    </Button>
+                </div>
+            }
+            else
+            {
+                <EditForm Model="_passwordModel" OnValidSubmit="SubmitPasswordChangeAsync" FormName="profile-password" class="mt-4 max-w-md space-y-4">
+                    <DataAnnotationsValidator/>
+                    <ValidationSummary class="rounded-2xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-100"/>
+
+                    <div>
+                        <label class="@Lbl">@Loc["Profile_ChangePassword_NewLabel"]</label>
+                        <InputText type="password" class="@Ctrl" @bind-Value="_passwordModel.NewPassword" autocomplete="new-password"/>
+                        <ValidationMessage For="@(() => _passwordModel.NewPassword)" class="mt-1 text-xs text-red-600"/>
+                    </div>
+                    <div>
+                        <label class="@Lbl">@Loc["Profile_ChangePassword_ConfirmLabel"]</label>
+                        <InputText type="password" class="@Ctrl" @bind-Value="_passwordModel.ConfirmPassword" autocomplete="new-password"/>
+                        <ValidationMessage For="@(() => _passwordModel.ConfirmPassword)" class="mt-1 text-xs text-red-600"/>
+                    </div>
+
+                    <Button Variant="outline" Size="sm" Type="submit" Disabled="@(_resetState == ResetState.Sending)" Class="w-full sm:w-auto">
+                        @if (_resetState == ResetState.Sending)
+                        {
+                            <span class="inline-flex items-center gap-2">
+                                <span class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
+                                @Loc["Profile_ResetPassword_Sending"]
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="inline-flex items-center gap-2">
+                                <Icon Name="key" class="h-4 w-4"/>
+                                @Loc["Profile_ChangePassword_Submit"]
+                            </span>
+                        }
+                    </Button>
+                </EditForm>
+            }
+        </div>
+
+        <!-- ── Admin panel ──────────────────────────────────────────────────── -->
+        <AuthorizeView Policy="@KeycloakPolicies.RequireAdmin">
+            <Authorized>
+                <div class="rounded-3xl border border-amber-200/70 bg-amber-50/80 p-6 text-sm text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-50">
+                    <p class="flex items-center gap-2 font-semibold">
+                        <Icon Name="shield-check" class="h-5 w-5"/> @Loc["Profile_AdminSignal_Title"]
+                    </p>
+                    <p class="mt-2 opacity-90">@Loc["Profile_AdminSignal_Body"]</p>
+                </div>
+            </Authorized>
+        </AuthorizeView>
+    }
+</section>
+
+@code {
+    private const string Ctrl =
+        "mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-50";
+
+    private const string Lbl = "text-xs font-semibold uppercase tracking-wide text-muted-custom";
+
+    private UserProfileDto? _profile;
+    private bool _loading = true;
+    private string? _resetError;
+    private ResetState _resetState = ResetState.Idle;
+    /// <summary>When true, password submit only simulates delay (no Management API).</summary>
+    private bool _passwordResetIsMock = true;
+    private bool _lastSuccessWasMock;
+
+    private readonly ChangePasswordFormModel _passwordModel = new();
+
+    private IReadOnlyList<string> VisibleRoles => _profile?.Roles
+        .Where(r => r is Roles.Customer or Roles.Admin)
+        .ToList() ?? [];
+
+    private enum ResetState { Idle, Sending, Success, Error }
+
+    protected override async Task OnInitializedAsync()
+    {
+        _loading = true;
+        try
+        {
+            _profile = await ManagementService.GetMyProfileAsync();
+        }
+        catch (Refit.ApiException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)
+        {
+            _profile = new UserProfileDto(
+                CurrentUser.UserId,
+                CurrentUser.UserName,
+                CurrentUser.Email,
+                null, null, true, null,
+                CurrentUser.Roles);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning(ex, "Could not load profile from management API; falling back to claims.");
+            _profile = new UserProfileDto(
+                CurrentUser.UserId,
+                CurrentUser.UserName,
+                CurrentUser.Email,
+                null, null, true, null,
+                CurrentUser.Roles);
+        }
+        finally
+        {
+            _loading = false;
+        }
+
+        _passwordResetIsMock = !string.Equals(
+            Configuration["Profile:PasswordReset"],
+            "Keycloak",
+            StringComparison.OrdinalIgnoreCase);
+    }
+
+    private Task ClearPasswordErrorAsync()
+    {
+        _resetState = ResetState.Idle;
+        _resetError = null;
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+    private async Task SubmitPasswordChangeAsync()
+    {
+        _resetState = ResetState.Sending;
+        _resetError = null;
+        StateHasChanged();
+
+        try
+        {
+            if (_passwordResetIsMock)
+            {
+                await Task.Delay(1500).ConfigureAwait(true);
+                _lastSuccessWasMock = true;
+                _resetState = ResetState.Success;
+                _passwordModel.Clear();
+                return;
+            }
+
+            _lastSuccessWasMock = false;
+            await ManagementService.SetPasswordAsync(
+                new ChangePasswordRequest(_passwordModel.NewPassword, _passwordModel.ConfirmPassword));
+
+            _passwordModel.Clear();
+            _resetState = ResetState.Success;
+        }
+        catch (Refit.ApiException ex)
+        {
+            Logger.LogWarning(ex, "Password update request failed.");
+            _resetError = FormatPasswordApiError(ex);
+            _resetState = ResetState.Error;
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Unexpected error updating password.");
+            _resetError = Loc["Profile_ResetPassword_ErrorGeneric"];
+            _resetState = ResetState.Error;
+        }
+
+        StateHasChanged();
+    }
+
+    private string FormatPasswordApiError(Refit.ApiException ex)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(ex.Content)) { }
+            else if (ex.Content.Contains("\"title\"", StringComparison.Ordinal))
+            {
+                using var doc = JsonDocument.Parse(ex.Content);
+                if (doc.RootElement.TryGetProperty("title", out var t))
+                {
+                    var msg = t.GetString();
+                    if (!string.IsNullOrWhiteSpace(msg))
+                        return msg;
+                }
+            }
+        }
+        catch
+        {
+            // fall through
+        }
+
+        return $"{Loc["Profile_ResetPassword_ErrorPrefix"]} ({(int)ex.StatusCode})";
+    }
+
+    private sealed class ChangePasswordFormModel
+    {
+        [Required, MinLength(8)]
+        [RegularExpression("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).+$",
+            ErrorMessage = "Password must include upper, lower and a digit.")]
+        public string NewPassword { get; set; } = "";
+
+        [Required, Compare(nameof(NewPassword), ErrorMessage = "Passwords do not match.")]
+        public string ConfirmPassword { get; set; } = "";
+
+        public void Clear()
+        {
+            NewPassword = "";
+            ConfirmPassword = "";
+        }
+    }
+}

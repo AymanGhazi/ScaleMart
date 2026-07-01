@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence><xsd:attribute name="name" use="required" type="xsd:string" /></xsd:complexType></xsd:element>
+          <xsd:element name="assembly"><xsd:complexType><xsd:attribute name="alias" type="xsd:string" /><xsd:attribute name="name" type="xsd:string" /></xsd:complexType></xsd:element>
+          <xsd:element name="data"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /><xsd:element name="comment" type="xsd:string" minOccurs="0" /></xsd:sequence><xsd:attribute name="name" type="xsd:string" use="required" /><xsd:attribute name="type" type="xsd:string" /><xsd:attribute name="mimetype" type="xsd:string" /><xsd:attribute ref="xml:space" /></xsd:complexType></xsd:element>
+          <xsd:element name="resheader"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence><xsd:attribute name="name" type="xsd:string" use="required" /></xsd:complexType></xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Extensions, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Extensions, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51</value></resheader>
+  <data name="App_Name" xml:space="preserve"><value>ScaleMart</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="Nav_Products" xml:space="preserve"><value>المنتجات</value></data>
+  <data name="Nav_Cart" xml:space="preserve"><value>سلة التسوق</value></data>
+  <data name="Nav_Orders" xml:space="preserve"><value>الطلبات</value></data>
+  <data name="Nav_Contact" xml:space="preserve"><value>اتصل بنا</value></data>
+  <data name="Nav_NewProduct" xml:space="preserve"><value>منتج جديد</value></data>
+  <data name="Nav_Discounts" xml:space="preserve"><value>الخصومات</value></data>
+  <data name="Nav_Admin" xml:space="preserve"><value>الإدارة</value></data>
+  <data name="Nav_Primary" xml:space="preserve"><value>التنقل الرئيسي</value></data>
+  <data name="Nav_MobilePrimary" xml:space="preserve"><value>التنقل الأساسي على الجوال</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>ابحث عن منتجات…</value></data>
+  <data name="Search_AriaLabel" xml:space="preserve"><value>بحث المنتجات</value></data>
+  <data name="Search_EnterKbd" xml:space="preserve"><value>إدخال</value></data>
+  <data name="Menu_OpenMobile" xml:space="preserve"><value>فتح القائمة</value></data>
+  <data name="Menu_TitleMobile" xml:space="preserve"><value>القائمة</value></data>
+  <data name="Menu_CloseMobile" xml:space="preserve"><value>إغلاق القائمة</value></data>
+  <data name="Cart_AriaShoppingCart" xml:space="preserve"><value>سلة التسوق</value></data>
+  <data name="Lang_Switch" xml:space="preserve"><value>اختيار اللغة</value></data>
+  <data name="Lang_EnglishShort" xml:space="preserve"><value>English</value></data>
+  <data name="Lang_ArabicShort" xml:space="preserve"><value>العربية</value></data>
+  <data name="Login_SignIn" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Login_Register" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Login_AccountMenu" xml:space="preserve"><value>قائمة الحساب</value></data>
+  <data name="Login_DismissMenu" xml:space="preserve"><value>إغلاق قائمة الحساب</value></data>
+  <data name="Login_Profile" xml:space="preserve"><value>الملف الشخصي</value></data>
+  <data name="Login_MyOrders" xml:space="preserve"><value>طلباتي</value></data>
+  <data name="Login_AllOrders" xml:space="preserve"><value>كل الطلبات</value></data>
+  <data name="Login_Logout" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Footer_Shop" xml:space="preserve"><value>المتجر</value></data>
+  <data name="Footer_AllProducts" xml:space="preserve"><value>جميع المنتجات</value></data>
+  <data name="Footer_Privacy" xml:space="preserve"><value>الخصوصية</value></data>
+  <data name="Footer_Company" xml:space="preserve"><value>الشركة</value></data>
+  <data name="Footer_Help" xml:space="preserve"><value>مساعدة</value></data>
+  <data name="Footer_Support" xml:space="preserve"><value>الدعم</value></data>
+  <data name="Footer_ReturnsRefunds" xml:space="preserve"><value>الإرجاع والاسترداد</value></data>
+  <data name="Footer_Newsletter" xml:space="preserve"><value>النشرة الإخبارية</value></data>
+  <data name="Footer_NewsletterDesc" xml:space="preserve"><value>تحديثات المنتجات والإطلاق والعروض الموسمية — بدون إزعاج.</value></data>
+  <data name="Footer_EmailPlaceholder" xml:space="preserve"><value>you@company.com</value></data>
+  <data name="Footer_Subscribe" xml:space="preserve"><value>اشترك</value></data>
+  <data name="Footer_NewsletterNote" xml:space="preserve"><value>النشرة واجهة تجريبية — اربط موزع البريد لاحقًا.</value></data>
+  <data name="Footer_EmailHiddenLabel" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Footer_Copyright" xml:space="preserve"><value>© {0} ScaleMart. جميع الحقوق محفوظة.</value></data>
+  <data name="Footer_TwitterAria" xml:space="preserve"><value>تويتر (Placeholder)</value></data>
+  <data name="Footer_GithubAria" xml:space="preserve"><value>GitHub (Placeholder)</value></data>
+  <data name="Footer_LinkedinAria" xml:space="preserve"><value>LinkedIn (Placeholder)</value></data>
+  <data name="Home_PageTitle" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="Home_Kicker" xml:space="preserve"><value>متجر رائد</value></data>
+  <data name="Home_Headline" xml:space="preserve"><value>متجر مختار مع دفع فوري سلس</value></data>
+  <data name="Home_Subtitle" xml:space="preserve"><value>عروض بارزة، تنقل سلس، ثم اكتشف أحدث ما في المخزون.</value></data>
+  <data name="Home_ExploreCatalog" xml:space="preserve"><value>استكشف الكتالوج</value></data>
+  <data name="Home_TalkConcierge" xml:space="preserve"><value>تحدث مع فريق المبيعات</value></data>
+  <data name="Home_FeaturedDrop" xml:space="preserve"><value>إصدار مميز</value></data>
+  <data name="Home_SeasonLaunch" xml:space="preserve"><value>إطلاق الموسم</value></data>
+  <data name="Home_SlidesBadge" xml:space="preserve"><value>{0} شرائح</value></data>
+  <data name="Home_HighlightSlide" xml:space="preserve"><value>لمحة {0}</value></data>
+  <data name="Home_Carousel" xml:space="preserve"><value>عرض دوار</value></data>
+  <data name="Home_ElevateVisuals" xml:space="preserve"><value>ارتقِ بصريات عرض منتجاتك</value></data>
+  <data name="Home_PrevSlide" xml:space="preserve"><value>الشريحة السابقة</value></data>
+  <data name="Home_NextSlide" xml:space="preserve"><value>الشريحة التالية</value></data>
+  <data name="Home_SlideN" xml:space="preserve"><value>شريحة {0}</value></data>
+  <data name="Home_TopSku" xml:space="preserve"><value>أعلى صنف</value></data>
+  <data name="Home_Spotlight" xml:space="preserve"><value>تسليط الضوء</value></data>
+  <data name="Home_Details" xml:space="preserve"><value>التفاصيل</value></data>
+  <data name="Home_BrowseAll" xml:space="preserve"><value>عرض الكل</value></data>
+  <data name="Home_LastProductsRail" xml:space="preserve"><value>أحدث المنتجات</value></data>
+  <data name="Home_BestProductsRail" xml:space="preserve"><value>أفضل المنتجات</value></data>
+  <data name="Home_RailsKicker" xml:space="preserve"><value>أقسام</value></data>
+  <data name="Home_VelocityKicker" xml:space="preserve"><value>الحركة</value></data>
+  <data name="Home_ViewGrid" xml:space="preserve"><value>عرض الشبكة</value></data>
+  <data name="Home_KeepShopping" xml:space="preserve"><value>متابعة التسوق</value></data>
+  <data name="Home_PromoKicker" xml:space="preserve"><value>عروض</value></data>
+  <data name="Home_PromoTitle" xml:space="preserve"><value>خصم إضافي عند الدفع</value></data>
+  <data name="Home_PromoSubtitle" xml:space="preserve"><value>استخدم أحد الأكواد في السلة قبل إتمام الطلب.</value></data>
+  <data name="Home_PromoPercent" xml:space="preserve"><value>خصم {0}% على السلة</value></data>
+  <data name="Home_PromoCheckout" xml:space="preserve"><value>فتح السلة</value></data>
+  <data name="Admin_PanelTitle" xml:space="preserve"><value>لوحة الإدارة</value></data>
+  <data name="Admin_PageRoot" xml:space="preserve"><value>الإدارة</value></data>
+  <data name="Admin_SidebarNav" xml:space="preserve"><value>التنقل في الإدارة</value></data>
+  <data name="Admin_SectionOverview" xml:space="preserve"><value>نظرة عامة</value></data>
+  <data name="Admin_SectionCatalog" xml:space="preserve"><value>الكتالوج</value></data>
+  <data name="Admin_SectionFulfillment" xml:space="preserve"><value>التنفيذ</value></data>
+  <data name="Admin_SectionStorefront" xml:space="preserve"><value>المتجر الأمامي</value></data>
+  <data name="Admin_ViewStore" xml:space="preserve"><value>عرض المتجر</value></data>
+  <data name="Admin_BrowseProducts" xml:space="preserve"><value>تصفح المنتجات</value></data>
+  <data name="Admin_Collapse" xml:space="preserve"><value>طيّ</value></data>
+  <data name="Admin_ExpandAria" xml:space="preserve"><value>توسيع الشريط الجانبي</value></data>
+  <data name="Admin_CollapseAria" xml:space="preserve"><value>طي الشريط الجانبي</value></data>
+  <data name="Admin_CommerceMobile" xml:space="preserve"><value>إدارة التجارة</value></data>
+  <data name="Admin_OperatingView" xml:space="preserve"><value>واجهة التشغيل</value></data>
+  <data name="Admin_QuickSearchPlaceholder" xml:space="preserve"><value>بحث سريع …</value></data>
+  <data name="Admin_NotificationsAria" xml:space="preserve"><value>الإشعارات (قريبًا)</value></data>
+  <data name="Admin_OpenMenuAria" xml:space="preserve"><value>فتح قائمة الإدارة</value></data>
+  <data name="Admin_DrawerTitle" xml:space="preserve"><value>التنقل</value></data>
+  <data name="Admin_CloseDrawerAria" xml:space="preserve"><value>إغلاق القائمة</value></data>
+  <data name="Admin_DrawerAria" xml:space="preserve"><value>درج تنقل الإدارة</value></data>
+  <data name="Admin_PageDashboard" xml:space="preserve"><value>لوحة التحكم</value></data>
+  <data name="Admin_PageProducts" xml:space="preserve"><value>المنتجات</value></data>
+  <data name="Admin_PageEditProduct" xml:space="preserve"><value>تعديل المنتج</value></data>
+  <data name="Login_AdminConsole" xml:space="preserve"><value>لوحة التحكم الإدارية</value></data>
+  <data name="Admin_Dashboard_PageTitle" xml:space="preserve"><value>لوحة التحكم</value></data>
+  <data name="Admin_Dashboard_Kicker" xml:space="preserve"><value>نظرة تنفيذية</value></data>
+  <data name="Admin_Dashboard_Headline" xml:space="preserve"><value>مركز التحكم بالتجارة</value></data>
+  <data name="Admin_Dashboard_Subtitle" xml:space="preserve"><value>راقب حجم الكتالوج والأداء المالي وسلامة التنفيذ.</value></data>
+  <data name="Admin_Dashboard_StatSkusLabel" xml:space="preserve"><value>وحدات SKU في الكتالوج</value></data>
+  <data name="Admin_Dashboard_StatSkusHint" xml:space="preserve"><value>إجمالي المنتجات النشطة</value></data>
+  <data name="Admin_Dashboard_StatOrdersLabel" xml:space="preserve"><value>الطلبات المتزامنة</value></data>
+  <data name="Admin_Dashboard_StatOrdersHint" xml:space="preserve"><value>آخر دفعة ترقيم (حتى 1000 طلب)</value></data>
+  <data name="Admin_Dashboard_StatGmvLabel" xml:space="preserve"><value>حجم المبيعات التقديري</value></data>
+  <data name="Admin_Dashboard_StatGmvHint" xml:space="preserve"><value>إجماليات مأخوذة من شريحة الطلبات المتزامنة</value></data>
+  <data name="Admin_Dashboard_StatPromosLabel" xml:space="preserve"><value>عروض SKU النشطة</value></data>
+  <data name="Admin_Dashboard_StatPromosHint" xml:space="preserve"><value>مسح gRPC لأول مجموعة صفحات من الكتالوج</value></data>
+  <data name="Admin_Dashboard_MomentumTitle" xml:space="preserve"><value>مسارات الزخم</value></data>
+  <data name="Admin_Dashboard_MomentumSubtitle" xml:space="preserve"><value>تقسيم 7 أيام تركيبي بانتظار جداول الطلبات.</value></data>
+  <data name="Admin_Dashboard_PipelineTitle" xml:space="preserve"><value>أعلى قيمة في مسار المبيعات</value></data>
+  <data name="Admin_Dashboard_PipelineSubtitle" xml:space="preserve"><value>ترتيب تلقائي للمتابعة</value></data>
+  <data name="Admin_Dashboard_ViewAllOrders" xml:space="preserve"><value>عرض الكل</value></data>
+  <data name="Admin_Dashboard_EmptyLedger" xml:space="preserve"><value>لم تُرجع خدمة الطلبات أي سجلات.</value></data>
+  <data name="Admin_Dashboard_CatalogDeskTitle" xml:space="preserve"><value>مكتب الكتالوج</value></data>
+  <data name="Admin_Dashboard_CatalogDeskBody" xml:space="preserve"><value>حسّن العرض والصور والخصائص قبل الذروة.</value></data>
+  <data name="Admin_Dashboard_CatalogDeskCta" xml:space="preserve"><value>فتح شبكة SKU</value></data>
+  <data name="Admin_Dashboard_IncentivesTitle" xml:space="preserve"><value>الحوافز</value></data>
+  <data name="Admin_Dashboard_IncentivesBody" xml:space="preserve"><value>أكد العروض النسبية مع حدود آمنة للهامش.</value></data>
+  <data name="Admin_Dashboard_IncentivesCta" xml:space="preserve"><value>ضبط العروض</value></data>
+  <data name="Admin_NewProduct_PageTitle" xml:space="preserve"><value>منتج جديد</value></data>
+  <data name="Admin_NewProduct_Kicker" xml:space="preserve"><value>استوديو الكتالوج</value></data>
+  <data name="Admin_NewProduct_Headline" xml:space="preserve"><value>إضافة منتج</value></data>
+  <data name="Admin_NewProduct_DiscountsDesk" xml:space="preserve"><value>مكتب الخصومات</value></data>
+  <data name="Admin_NewProduct_Subtitle" xml:space="preserve"><value>أنشئ بيانات SKU مع إمكانية تهيئة مسار خصم عبر gRPC.</value></data>
+  <data name="Admin_NewProduct_SectionDetails" xml:space="preserve"><value>تفاصيل المنتج</value></data>
+  <data name="Admin_NewProduct_LabelName" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Admin_NewProduct_PlaceholderName" xml:space="preserve"><value>مثال: iPhone X</value></data>
+  <data name="Admin_NewProduct_LabelCategories" xml:space="preserve"><value>الفئات</value></data>
+  <data name="Admin_NewProduct_PlaceholderCategories" xml:space="preserve"><value>مفصولة بفواصل، مثال: هواتف، محمول</value></data>
+  <data name="Admin_NewProduct_HintCategories" xml:space="preserve"><value>افصل بفواصل · مطلوب فئة واحدة على الأقل.</value></data>
+  <data name="Admin_NewProduct_LabelPrice" xml:space="preserve"><value>السعر (ج.م)</value></data>
+  <data name="Admin_NewProduct_LabelImage" xml:space="preserve"><value>رفع الصورة</value></data>
+  <data name="Admin_NewProduct_ImageHint" xml:space="preserve"><value>PNG/JPEG/WebP/GIF · بحد أقصى {0} ميجابايت.</value></data>
+  <data name="Admin_NewProduct_SavedAsPrefix" xml:space="preserve"><value>تم الحفظ باسم</value></data>
+  <data name="Admin_NewProduct_PreviewAlt" xml:space="preserve"><value>معاينة الصورة</value></data>
+  <data name="Admin_NewProduct_LabelDescription" xml:space="preserve"><value>الوصف</value></data>
+  <data name="Admin_NewProduct_SectionDiscount" xml:space="preserve"><value>الخصم (اختياري)</value></data>
+  <data name="Admin_NewProduct_ApplyOnSave" xml:space="preserve"><value>تطبيق عند الحفظ</value></data>
+  <data name="Admin_NewProduct_LabelDiscountLabel" xml:space="preserve"><value>التسمية</value></data>
+  <data name="Admin_NewProduct_PlaceholderDiscountLabel" xml:space="preserve"><value>سبب / تسمية</value></data>
+  <data name="Admin_NewProduct_LabelDiscountAmount" xml:space="preserve"><value>النسبة (%)</value></data>
+  <data name="Admin_NewProduct_DiscountLinkedLead" xml:space="preserve"><value>الربط يتم باسم المنتج؛ عدّل لاحقًا من</value></data>
+  <data name="Admin_NewProduct_DiscountHintOff" xml:space="preserve"><value>فعّل المفتاح لإنشاء حوافز عبر gRPC مع الحفظ.</value></data>
+  <data name="Admin_NewProduct_BtnCreate" xml:space="preserve"><value>إنشاء المنتج</value></data>
+  <data name="Admin_NewProduct_BtnSaving" xml:space="preserve"><value>جارٍ الحفظ…</value></data>
+  <data name="Admin_NewProduct_BtnCancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Admin_NewProduct_BackToGrid" xml:space="preserve"><value>العودة إلى الجدول</value></data>
+  <data name="Admin_NewProduct_ErrCategories" xml:space="preserve"><value>مطلوب فئة واحدة على الأقل.</value></data>
+  <data name="Admin_NewProduct_ErrImage" xml:space="preserve"><value>يُرجى رفع صورة للمنتج.</value></data>
+  <data name="Admin_NewProduct_ErrCreate" xml:space="preserve"><value>تعذّر إنشاء المنتج: {0}</value></data>
+  <data name="Admin_NewProduct_SuccessWithDiscount" xml:space="preserve"><value>تم إنشاء المنتج وتطبيق الخصم — {0}</value></data>
+  <data name="Admin_NewProduct_SuccessDiscountFail" xml:space="preserve"><value>تم إنشاء المنتج، لكن فشل الخصم: {0}</value></data>
+  <data name="Admin_NewProduct_SuccessCreated" xml:space="preserve"><value>تم إنشاء المنتج «{0}».</value></data>
+  <data name="Admin_Discounts_PageTitle" xml:space="preserve"><value>الخصومات</value></data>
+  <data name="Admin_Discounts_Headline" xml:space="preserve"><value>خصومات المنتجات</value></data>
+  <data name="Admin_Discounts_Subtitle" xml:space="preserve"><value>اضبط نسب الخصم لكل SKU—احفظ الكل دفعة واحدة أو سجّل كل صف على حدة.</value></data>
+  <data name="Admin_Discounts_NewProductBtn" xml:space="preserve"><value>منتج جديد</value></data>
+  <data name="Breadcrumb_Home" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="Common_BreadcrumbAria" xml:space="preserve"><value>مسار التنقل</value></data>
+  <data name="Contact_PageTitle" xml:space="preserve"><value>اتصل بنا</value></data>
+  <data name="Contact_Kicker" xml:space="preserve"><value>كونسييرج</value></data>
+  <data name="Contact_Headline" xml:space="preserve"><value>تواصل مع استوديو العرض</value></data>
+  <data name="Contact_Subtitle" xml:space="preserve"><value>وجّه أسئلتك عبر عميل البريد الذي تفضّله — لا تغادر المتصفّح قبل الإرسال الصريح.</value></data>
+  <data name="Contact_Compose" xml:space="preserve"><value>تحرير الرسالة</value></data>
+  <data name="Contact_StudioTitle" xml:space="preserve"><value>عنوان الاستوديو</value></data>
+  <data name="Contact_Address_Line1" xml:space="preserve"><value>3 rue des Champs Elysées</value></data>
+  <data name="Contact_Address_Line2" xml:space="preserve"><value>75008 باريس · فرنسا</value></data>
+  <data name="Contact_Email_Line" xml:space="preserve"><value>email@example.com</value></data>
+  <data name="Contact_Phone_Line" xml:space="preserve"><value>+33 12 56 11 51 84</value></data>
+  <data name="Contact_Label_Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Contact_Label_Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Contact_Label_Message" xml:space="preserve"><value>الرسالة</value></data>
+  <data name="Contact_Placeholder_Name" xml:space="preserve"><value>اسمك</value></data>
+  <data name="Contact_Placeholder_Email" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="Contact_Helper_EmailPrivacy" xml:space="preserve"><value>لا نشارك هذا الحقل تلقائياً مع أحد.</value></data>
+  <data name="Contact_Button_OpenMail" xml:space="preserve"><value>فتح تطبيق البريد</value></data>
+  <data name="Contact_Button_BackHome" xml:space="preserve"><value>العودة للرئيسية</value></data>
+  <data name="Contact_ClientSendNote" xml:space="preserve"><value>يحدث الإرسال المؤكّد فقط داخل عميل البريد لديك.</value></data>
+  <data name="Contact_MailOpened_Lead" xml:space="preserve"><value>من المفترض أن يُفتح تطبيق البريد مع هذه الرسالة جاهزة.</value></data>
+  <data name="Contact_MailOpened_BeforeMailLink" xml:space="preserve"><value>إذا لم يُفتح شيء، أرسل بريداً إلى</value></data>
+  <data name="Contact_Config_NoRecipient" xml:space="preserve"><value>لم يُضبط مستلم جهة اتصال. عيّن Contact:RecipientEmail في الإعدادات (أو User Secrets أو البيئة).</value></data>
+  <data name="Contact_Subject_DefaultPrefix" xml:space="preserve"><value>اتصال من الموقع</value></data>
+  <data name="Catalog_Title" xml:space="preserve"><value>الكتالوج</value></data>
+  <data name="Catalog_Title_Search" xml:space="preserve"><value>نتائج البحث</value></data>
+  <data name="Catalog_DocumentTitle_Search" xml:space="preserve"><value>بحث: {0}</value></data>
+  <data name="Catalog_StatusLine" xml:space="preserve"><value>{0} · {1} صنف · صفحة {2} من {3}</value></data>
+  <data name="Catalog_QueryBadge" xml:space="preserve"><value>الاستعلام: {0}</value></data>
+  <data name="Catalog_CategoryBadge" xml:space="preserve"><value>التصنيف: {0}</value></data>
+  <data name="Catalog_ClearCategory" xml:space="preserve"><value>إزالة التصنيف</value></data>
+  <data name="Catalog_Filters" xml:space="preserve"><value>عوامل التصفية</value></data>
+  <data name="Catalog_SortLabel" xml:space="preserve"><value>الفرز</value></data>
+  <data name="Catalog_Sort_Featured" xml:space="preserve"><value>مميّزة</value></data>
+  <data name="Catalog_Sort_Name" xml:space="preserve"><value>الاسم (أ→ي)</value></data>
+  <data name="Catalog_Sort_PriceAsc" xml:space="preserve"><value>السعر من الأقل للأعلى</value></data>
+  <data name="Catalog_Sort_PriceDesc" xml:space="preserve"><value>السعر من الأعلى للأقل</value></data>
+  <data name="Catalog_SidebarHeading" xml:space="preserve"><value>التصنيفات</value></data>
+  <data name="Catalog_Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="Catalog_SearchFailed" xml:space="preserve"><value>تعذّر إكمال البحث. أعد المحاولة أو تصفّح التصنيفات.</value></data>
+  <data name="Catalog_SearchNoMatch" xml:space="preserve"><value>لا توجد منتجات مطابقة لـ "{0}".</value></data>
+  <data name="Catalog_SearchPageSummary" xml:space="preserve"><value>{0} نتيجة على هذه الصفحة لـ "{1}".</value></data>
+  <data name="Catalog_Empty_Title" xml:space="preserve"><value>لا يوجد ما لعرضه</value></data>
+  <data name="Catalog_Empty_Description" xml:space="preserve"><value>عدّل عوامل التصفية أو جرّب استعلام بحث آخر.</value></data>
+  <data name="Catalog_Empty_Reset" xml:space="preserve"><value>إعادة التعيين للكل</value></data>
+  <data name="Catalog_LastOnPage" xml:space="preserve"><value>آخر صنف في الصفحة</value></data>
+  <data name="Catalog_ViewProduct" xml:space="preserve"><value>عرض</value></data>
+  <data name="Catalog_PaginationAria" xml:space="preserve"><value>ترقيم صفحات قائمة المنتجات</value></data>
+  <data name="Catalog_PaginationStatus" xml:space="preserve"><value>صفحة {0} من {1} · {2:N0} صنف</value></data>
+  <data name="Catalog_CloseAria" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="Profile_PageTitle" xml:space="preserve"><value>ملفي الشخصي</value></data>
+  <data name="Profile_Kicker" xml:space="preserve"><value>الحساب</value></data>
+  <data name="Profile_Headline" xml:space="preserve"><value>ملفك الشخصي</value></data>
+  <data name="Profile_MemberSince" xml:space="preserve"><value>عضو منذ {0}</value></data>
+  <data name="Profile_Disabled" xml:space="preserve"><value>الحساب معطّل</value></data>
+  <data name="Profile_Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Profile_FirstName" xml:space="preserve"><value>الاسم الأول</value></data>
+  <data name="Profile_LastName" xml:space="preserve"><value>اسم العائلة</value></data>
+  <data name="Profile_Roles" xml:space="preserve"><value>الأدوار</value></data>
+  <data name="Profile_LoadError_Title" xml:space="preserve"><value>تعذّر تحميل الملف الشخصي</value></data>
+  <data name="Profile_ResetPassword_Title" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Profile_ResetPassword_Description" xml:space="preserve"><value>سنرسل إليك بريداً إلكترونياً يحتوي على رابط آمن لتعيين كلمة مرور جديدة.</value></data>
+  <data name="Profile_ResetPassword_Button" xml:space="preserve"><value>إرسال رابط إعادة التعيين</value></data>
+  <data name="Profile_ResetPassword_Sending" xml:space="preserve"><value>جارٍ الإرسال…</value></data>
+  <data name="Profile_ResetPassword_Sent" xml:space="preserve"><value>تم إرسال البريد — تحقق من صندوق الوارد.</value></data>
+  <data name="Profile_ResetPassword_Retry" xml:space="preserve"><value>أعد المحاولة</value></data>
+  <data name="Profile_ResetPassword_ErrorPrefix" xml:space="preserve"><value>تعذّر إرسال بريد إعادة التعيين</value></data>
+  <data name="Profile_ResetPassword_ErrorGeneric" xml:space="preserve"><value>حدث خطأ غير متوقع. يرجى المحاولة لاحقاً.</value></data>
+  <data name="Profile_ResetPassword_MockNote" xml:space="preserve"><value>عرض فقط — خادم الهوية هنا لا يرسل بريد إعادة تعيين؛ الزر يمحاكي الخطوات.</value></data>
+  <data name="Profile_ResetPassword_SentMock" xml:space="preserve"><value>اكتملت المحاكاة — لم يُرسل أي بريد.</value></data>
+  <data name="Profile_ChangePassword_Intro" xml:space="preserve"><value>أدخل كلمة مرور جديدة. تُحفظ في مزود الهوية وتبقى جلستك نشطة على هذا الجهاز.</value></data>
+  <data name="Profile_ChangePassword_NewLabel" xml:space="preserve"><value>كلمة مرور جديدة</value></data>
+  <data name="Profile_ChangePassword_ConfirmLabel" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="Profile_ChangePassword_Submit" xml:space="preserve"><value>تحديث كلمة المرور</value></data>
+  <data name="Profile_ChangePassword_Success" xml:space="preserve"><value>تم تحديث كلمة المرور.</value></data>
+  <data name="Profile_AdminSignal_Title" xml:space="preserve"><value>إشارة المشرف</value></data>
+  <data name="Profile_AdminSignal_Body" xml:space="preserve"><value>أنت مسجّل الدخول بدور المشرف.</value></data>
+  <data name="Orders_PageTitle" xml:space="preserve"><value>الطلبات</value></data>
+  <data name="Orders_PageTitleAdmin" xml:space="preserve"><value>الطلبات (إدارة)</value></data>
+  <data name="Orders_SubtitleAdmin" xml:space="preserve"><value>لوحة طلبات مع بنود تفصيلية قابلة للتوسعة.</value></data>
+  <data name="Orders_SubtitleCustomer" xml:space="preserve"><value>تتبّع الحالات والملخصات وبنود الطلب في أي وقت.</value></data>
+  <data name="Orders_CountBadge" xml:space="preserve"><value>{0} طلبًا</value></data>
+  <data name="Orders_FilterTableAria" xml:space="preserve"><value>تصفية جدول الطلبات</value></data>
+  <data name="Orders_StatusFilterAria" xml:space="preserve"><value>التصفية حسب الحالة</value></data>
+  <data name="Orders_SearchPlaceholder" xml:space="preserve"><value>ابحث في المعرّف أو المشتري أو البريد أو اسم الطلب…</value></data>
+  <data name="Orders_StatusAll" xml:space="preserve"><value>كل الحالات</value></data>
+  <data name="Orders_ColCustomer" xml:space="preserve"><value>العميل</value></data>
+  <data name="Orders_OrderNameLabel" xml:space="preserve"><value>اسم الطلب</value></data>
+  <data name="Orders_OrderNoLabel" xml:space="preserve"><value>رقم الطلب</value></data>
+  <data name="Orders_ColOrder" xml:space="preserve"><value>الطلب</value></data>
+  <data name="Orders_ColBuyer" xml:space="preserve"><value>المشتري</value></data>
+  <data name="Orders_ColEmail" xml:space="preserve"><value>البريد</value></data>
+  <data name="Orders_ColShipping" xml:space="preserve"><value>الشحن</value></data>
+  <data name="Orders_ColStatus" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Orders_ColTotal" xml:space="preserve"><value>الإجمالي</value></data>
+  <data name="Orders_ColActions" xml:space="preserve"><value>إجراءات</value></data>
+  <data name="Orders_View" xml:space="preserve"><value>عرض</value></data>
+  <data name="Orders_LineItemsSummary" xml:space="preserve"><value>بنود الطلب ({0})</value></data>
+  <data name="Orders_LineProductId" xml:space="preserve"><value>معرّف المنتج</value></data>
+  <data name="Orders_ProductNameUnknown" xml:space="preserve"><value>تعذّر جلب اسم المنتج</value></data>
+  <data name="Orders_ColProduct" xml:space="preserve"><value>المنتج</value></data>
+  <data name="Orders_ColQty" xml:space="preserve"><value>الكمية</value></data>
+  <data name="Orders_ColPrice" xml:space="preserve"><value>السعر</value></data>
+  <data name="Orders_ColLine" xml:space="preserve"><value>السطر</value></data>
+  <data name="Orders_ColUnit" xml:space="preserve"><value>الوحدة</value></data>
+  <data name="Orders_EmptyTitle" xml:space="preserve"><value>لا طلبات بعد</value></data>
+  <data name="Orders_EmptyDescAdmin" xml:space="preserve"><value>ستظهر الطلبات عند إتمام العملاء للدفع.</value></data>
+  <data name="Orders_EmptyDescCustomer" xml:space="preserve"><value>تظهر مشترياتك المكتملة هنا.</value></data>
+  <data name="Orders_BrowseProducts" xml:space="preserve"><value>تصفح المنتجات</value></data>
+  <data name="Orders_HideLineItems" xml:space="preserve"><value>إخفاء البنود</value></data>
+  <data name="Orders_ShowLineItems" xml:space="preserve"><value>عرض البنود</value></data>
+  <data name="Orders_QtyLabel" xml:space="preserve"><value>الكمية {0}</value></data>
+  <data name="Orders_EachSuffix" xml:space="preserve"><value>للوحدة</value></data>
+  <data name="Orders_ModalTitle" xml:space="preserve"><value>طلب {0}</value></data>
+  <data name="Orders_FieldOrderId" xml:space="preserve"><value>معرّف الطلب</value></data>
+  <data name="Orders_FieldCustomerId" xml:space="preserve"><value>معرّف العميل</value></data>
+  <data name="Orders_FieldStatus" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Orders_FieldTotal" xml:space="preserve"><value>الإجمالي</value></data>
+  <data name="Orders_SectionShipping" xml:space="preserve"><value>الشحن</value></data>
+  <data name="Orders_SectionBilling" xml:space="preserve"><value>الفوترة</value></data>
+  <data name="Orders_NoLineItems" xml:space="preserve"><value>لا توجد بنود لهذا الطلب.</value></data>
+  <data name="Orders_ErrorAccountId" xml:space="preserve"><value>تعذّر تحديد معرّف حسابك؛ جرّب تسجيل الخروج ثم الدخول مجددًا.</value></data>
+  <data name="Orders_ErrorLoadAdmin" xml:space="preserve"><value>تعذّر تحميل كل الطلبات: {0}</value></data>
+  <data name="Orders_ErrorLoadCustomer" xml:space="preserve"><value>تعذّر تحميل طلباتك: {0}</value></data>
+  <data name="Orders_Status_Draft" xml:space="preserve"><value>مسودة</value></data>
+  <data name="Orders_Status_Pending" xml:space="preserve"><value>قيد الانتظار</value></data>
+  <data name="Orders_Status_Completed" xml:space="preserve"><value>مكتمل</value></data>
+  <data name="Orders_Status_Cancelled" xml:space="preserve"><value>ملغى</value></data>
+  <data name="Orders_SaveStatus" xml:space="preserve"><value>تحديث الحالة</value></data>
+  <data name="Orders_StatusUpdateFailed" xml:space="preserve"><value>رفض الخادم التحديث.</value></data>
+  <data name="Orders_StatusUpdateError" xml:space="preserve"><value>تعذّر تحديث الحالة. حاول مرة أخرى.</value></data>
+  <data name="Checkout_PageTitle" xml:space="preserve"><value>الدفع</value></data>
+  <data name="Checkout_Headline" xml:space="preserve"><value>دفع آمن</value></data>
+  <data name="Checkout_Subtitle" xml:space="preserve"><value>نماذج جاهزة للشحن مدعومة بمزامنة سلة موثوقة.</value></data>
+  <data name="Checkout_LinesBadge" xml:space="preserve"><value>{0} عنصر</value></data>
+  <data name="Checkout_Crumb" xml:space="preserve"><value>الدفع</value></data>
+  <data name="Checkout_Billing" xml:space="preserve"><value>بيانات الفوترة</value></data>
+  <data name="Checkout_FirstName" xml:space="preserve"><value>الاسم الأول</value></data>
+  <data name="Checkout_LastName" xml:space="preserve"><value>اسم العائلة</value></data>
+  <data name="Checkout_Username" xml:space="preserve"><value>اسم المستخدم</value></data>
+  <data name="Checkout_Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Checkout_Street" xml:space="preserve"><value>الشارع</value></data>
+  <data name="Checkout_Country" xml:space="preserve"><value>الدولة</value></data>
+  <data name="Checkout_CountryChoose" xml:space="preserve"><value>اختر...</value></data>
+  <data name="Checkout_CountryUS" xml:space="preserve"><value>الولايات المتحدة</value></data>
+  <data name="Checkout_State" xml:space="preserve"><value>المنطقة</value></data>
+  <data name="Checkout_StateCalifornia" xml:space="preserve"><value>كاليفورنيا</value></data>
+  <data name="Checkout_ZIP" xml:space="preserve"><value>الرمز البريدي</value></data>
+  <data name="Checkout_Payment" xml:space="preserve"><value>طريقة الدفع</value></data>
+  <data name="Checkout_CreditCard" xml:space="preserve"><value>بطاقة ائتمان</value></data>
+  <data name="Checkout_CreditCard_Sub" xml:space="preserve"><value>الخيار المفضل للشركات</value></data>
+  <data name="Checkout_DebitCard" xml:space="preserve"><value>بطاقة مدين</value></data>
+  <data name="Checkout_DebitCard_Sub" xml:space="preserve"><value>خصم مباشر من المحفظة</value></data>
+  <data name="Checkout_Paypal" xml:space="preserve"><value>باي بال</value></data>
+  <data name="Checkout_Paypal_Sub" xml:space="preserve"><value>الدفع عبر المحفظة الإلكترونية</value></data>
+  <data name="Checkout_CardName" xml:space="preserve"><value>اسم حامل البطاقة</value></data>
+  <data name="Checkout_CardNumber" xml:space="preserve"><value>رقم البطاقة</value></data>
+  <data name="Checkout_Expiry" xml:space="preserve"><value>تاريخ الانتهاء</value></data>
+  <data name="Checkout_ExpiryPlaceholder" xml:space="preserve"><value>MM/YY</value></data>
+  <data name="Checkout_ExpiryHint" xml:space="preserve"><value>الصيغة: شهر برقمين (01–12)، ثم /، ثم السنة برقمين.</value></data>
+  <data name="Checkout_CVV" xml:space="preserve"><value>رمز الأمان</value></data>
+  <data name="Checkout_BackToBag" xml:space="preserve"><value>العودة للحقيبة</value></data>
+  <data name="Checkout_PlaceOrder" xml:space="preserve"><value>تأكيد الطلب</value></data>
+  <data name="Checkout_OrderPulse" xml:space="preserve"><value>ملخص الطلب</value></data>
+  <data name="Checkout_StickySummary" xml:space="preserve"><value>ملخص ثابت</value></data>
+  <data name="Checkout_Qty" xml:space="preserve"><value>الكمية: {0}</value></data>
+  <data name="Checkout_Total" xml:space="preserve"><value>الإجمالي</value></data>
+  <data name="Checkout_PromoToken" xml:space="preserve"><value>رمز العرض الترويجي</value></data>
+  <data name="Checkout_PromoPlaceholder" xml:space="preserve"><value>أدخل رمز العرض</value></data>
+  <data name="Checkout_PromoApply" xml:space="preserve"><value>تطبيق</value></data>
+  <data name="Checkout_PromoApplied" xml:space="preserve"><value>مفعّل: {0}</value></data>
+  <data name="Checkout_PromoRemove" xml:space="preserve"><value>إزالة</value></data>
+  <data name="Checkout_PromoInvalid" xml:space="preserve"><value>رمز العرض غير صالح.</value></data>
+  <data name="Checkout_PromoNote" xml:space="preserve"><value>خصومات المنتجات عبر Discounts gRPC. رموز حقيبة التسوق محفوظة في خدمة الخصم (بما فيها الرموز المُولَّدة مع كل خصم منتج) وتُطبَّق كنسبة خصم إضافية.</value></data>
+  <data name="Checkout_CheckoutButton" xml:space="preserve"><value>إتمام الدفع · {0}</value></data>
+  <data name="Checkout_EditBag" xml:space="preserve"><value>تعديل محتوى الحقيبة</value></data>
+  <data name="Checkout_PciNote" xml:space="preserve"><value>معيار PCI: تمر البيانات عبر عقود سلة محمية.</value></data>
+  <data name="ProductDiscount_SavePct" xml:space="preserve"><value>خصم ‏{0}٪</value></data>
+  <data name="ProductDiscount_UseCode" xml:space="preserve"><value>استخدم كود {0}</value></data>
+  <data name="Register_PageTitle" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Register_Headline" xml:space="preserve"><value>أنشئ حسابك</value></data>
+  <data name="Register_Subtitle" xml:space="preserve"><value>بعد التسجيل ستُعاد توجيهك لتسجيل الدخول لتعيين كلمة مرور آمنة.</value></data>
+  <data name="Register_Label_Username" xml:space="preserve"><value>اسم المستخدم</value></data>
+  <data name="Register_Label_Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Register_Label_FirstName" xml:space="preserve"><value>الاسم الأول</value></data>
+  <data name="Register_Label_LastName" xml:space="preserve"><value>اسم العائلة</value></data>
+  <data name="Register_Label_Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Register_PasswordHint" xml:space="preserve"><value>8 أحرف على الأقل، حرف كبير وصغير ورقم.</value></data>
+  <data name="Register_Label_ConfirmPassword" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="Register_Button" xml:space="preserve"><value>إنشاء الحساب</value></data>
+  <data name="Register_FooterLead" xml:space="preserve"><value>لديك حساب بالفعل؟</value></data>
+  <data name="Register_SuccessRedirect" xml:space="preserve"><value>تم إنشاء الحساب. جارٍ التوجيه لتسجيل الدخول…</value></data>
+  <data name="Register_ErrorFailed" xml:space="preserve"><value>فشل التسجيل. تحقق من البيانات وحاول مرة أخرى.</value></data>
+  <data name="Register_ErrorUnavailable" xml:space="preserve"><value>التسجيل غير متاح مؤقتًا. حاول لاحقًا.</value></data>
+  <data name="Register_Validation_UsernamePattern" xml:space="preserve"><value>استخدم أحرفًا وأرقامًا أو '.' أو '_' أو '-' فقط.</value></data>
+  <data name="Register_Validation_PasswordComplexity" xml:space="preserve"><value>يجب أن تتضمن كلمة المرور حرفًا كبيرًا وصغيرًا ورقمًا.</value></data>
+  <data name="Register_Validation_PasswordMismatch" xml:space="preserve"><value>كلمتا المرور غير متطابقتين.</value></data>
+  <data name="Register_Validation_NameCombined" xml:space="preserve"><value>يجب ألا يتجاوز الاسم الأول واسم العائلة معًا {0} حرفًا (نفس حد اسم العميل في الطلب).</value></data>
+  <data name="Register_Validation_Required" xml:space="preserve"><value>هذا الحقل مطلوب.</value></data>
+  <data name="Register_Validation_StringLength" xml:space="preserve"><value>يجب أن يتراوح الطول بين {0} و{1}.</value></data>
+  <data name="Register_Validation_MaxLength" xml:space="preserve"><value>يجب ألا يتجاوز {0} حرفًا.</value></data>
+  <data name="Register_Validation_PasswordMin" xml:space="preserve"><value>يجب أن تكون {0} أحرفًا على الأقل.</value></data>
+  <data name="Register_Validation_Email" xml:space="preserve"><value>أدخل بريدًا إلكترونيًا صالحًا.</value></data>
+  <data name="Cart_PageTitle" xml:space="preserve"><value>سلة التسوق</value></data>
+  <data name="Cart_Breadcrumb" xml:space="preserve"><value>السلة</value></data>
+  <data name="Cart_Headline" xml:space="preserve"><value>حقيبتك</value></data>
+  <data name="Cart_Subtitle" xml:space="preserve"><value>راجع اختياراتك قبل متابعة إتمام الطلب.</value></data>
+  <data name="Cart_ContinueBrowsing" xml:space="preserve"><value>متابعة التصفح</value></data>
+  <data name="Cart_EmptyTitle" xml:space="preserve"><value>حقيبتك فارغة</value></data>
+  <data name="Cart_EmptyDesc" xml:space="preserve"><value>احفظ المنتجات المثيرة أثناء الجلسة—ستبقى هنا.</value></data>
+  <data name="Cart_ColorSku" xml:space="preserve"><value>{0} · جاهز للتسليم</value></data>
+  <data name="Cart_Remove" xml:space="preserve"><value>إزالة</value></data>
+  <data name="Cart_Totals" xml:space="preserve"><value>الإجماليات</value></data>
+  <data name="Cart_Merchandise" xml:space="preserve"><value>البضائع</value></data>
+  <data name="Cart_EstimatedDuties" xml:space="preserve"><value>رسوم تقديرية</value></data>
+  <data name="Cart_DutiesWaived" xml:space="preserve"><value>معفاة رقميًا</value></data>
+  <data name="Cart_GrandTotal" xml:space="preserve"><value>الإجمالي الكلي</value></data>
+  <data name="Cart_ProceedCheckout" xml:space="preserve"><value>المتابعة إلى الدفع</value></data>
+  <data name="Cart_KeepDiscovering" xml:space="preserve"><value>اكتشف المزيد</value></data>
+  <data name="Cart_PolicyNote" xml:space="preserve"><value>ملخص: السلات مرتبطة بجلسة الهوية. مسح ملفات تعريف الارتباط دون تسجيل الخروج قد يترك بيانات معلقة.</value></data>
+  <data name="ProductDetail_FallbackName" xml:space="preserve"><value>منتج</value></data>
+  <data name="ProductDetail_GalleryOverlay" xml:space="preserve"><value>اضغط لمعرض الصور</value></data>
+  <data name="ProductDetail_BadgeSkuLane" xml:space="preserve"><value>مسار SKU</value></data>
+  <data name="ProductDetail_LogisticsNote" xml:space="preserve"><value>شامل رسوم لوجستية رقمية</value></data>
+  <data name="ProductDetail_AdminNote" xml:space="preserve"><value>يُدير المشرفون تعديلات SKU من لوحة الإدارة وليس من مسار المتجر.</value></data>
+  <data name="ProductDetail_EditProduct" xml:space="preserve"><value>تعديل المنتج</value></data>
+  <data name="ProductDetail_LabelFinish" xml:space="preserve"><value>اللمسة النهائية</value></data>
+  <data name="ProductDetail_Color_Black" xml:space="preserve"><value>أسود</value></data>
+  <data name="ProductDetail_Color_Blue" xml:space="preserve"><value>أزرق</value></data>
+  <data name="ProductDetail_Color_Red" xml:space="preserve"><value>أحمر</value></data>
+  <data name="ProductDetail_Color_Green" xml:space="preserve"><value>أخضر</value></data>
+  <data name="ProductDetail_LabelQuantity" xml:space="preserve"><value>الكمية</value></data>
+  <data name="ProductDetail_AriaDecreaseQty" xml:space="preserve"><value>تقليل الكمية</value></data>
+  <data name="ProductDetail_AriaIncreaseQty" xml:space="preserve"><value>زيادة الكمية</value></data>
+  <data name="ProductDetail_Adding" xml:space="preserve"><value>جارٍ الإضافة إلى السلة…</value></data>
+  <data name="ProductDetail_AddToCart" xml:space="preserve"><value>أضف إلى السلة</value></data>
+  <data name="ProductDetail_FastLanesTitle" xml:space="preserve"><value>مسارات سريعة</value></data>
+  <data name="ProductDetail_FastLanesBody" xml:space="preserve"><value>شحن على مستوى البلاد</value></data>
+  <data name="ProductDetail_SecureRailsTitle" xml:space="preserve"><value>قنوات آمنة</value></data>
+  <data name="ProductDetail_SecureRailsBody" xml:space="preserve"><value>دفع مشفر</value></data>
+  <data name="ProductDetail_ConciergeTitle" xml:space="preserve"><value>الدعم</value></data>
+  <data name="ProductDetail_ConciergePhone" xml:space="preserve"><value>+33 1 22 54 65 60</value></data>
+  <data name="ProductDetail_ReviewsSummary" xml:space="preserve"><value>3 مراجعات · 4 / 5</value></data>
+  <data name="ProductDetail_JumpReviews" xml:space="preserve"><value>الانتقال لتبويب المراجعات</value></data>
+  <data name="ProductDetail_Datasheet" xml:space="preserve"><value>ورقة بيانات تجريبية</value></data>
+  <data name="ProductDetail_TabDescription" xml:space="preserve"><value>الوصف</value></data>
+  <data name="ProductDetail_TabShipping" xml:space="preserve"><value>الشحن</value></data>
+  <data name="ProductDetail_TabReviews" xml:space="preserve"><value>المراجعات</value></data>
+  <data name="ProductDetail_ShippingBody" xml:space="preserve"><value>تعبئة صديقة للبيئة خلال دورتي عمل. يُفعّل تتبع الشحن تلقائيًا بعد الإرسال.</value></data>
+  <data name="ProductDetail_ReviewsGuestHighlights" xml:space="preserve"><value>أبرز الآراء</value></data>
+  <data name="ProductDetail_ReviewsQuote" xml:space="preserve"><value>«لمعان رائع. حتى بوت العمليات علق بإعجاب.» — مشترٍ موثّق 42</value></data>
+  <data name="ProductDetail_ReviewsDeepLink" xml:space="preserve"><value>ارتباط من إشارات المتجر.</value></data>
+  <data name="ProductDetail_ModalGallery" xml:space="preserve"><value>المعرض</value></data>
+  <data name="ProductDetail_BreadcrumbLoading" xml:space="preserve"><value>…</value></data>
+  <data name="Privacy_PageTitle" xml:space="preserve"><value>سياسة الخصوصية</value></data>
+  <data name="Privacy_Headline" xml:space="preserve"><value>سياسة الخصوصية</value></data>
+  <data name="Privacy_Lead" xml:space="preserve"><value>هذا نص مبدئي لإقامة البيانات والقياس وحقوق العملاء. استبدله بنص معتمد قانونيًا قبل الإنتاج.</value></data>
+  <data name="Privacy_Bullet1" xml:space="preserve"><value>السجلات التشغيلية تحتفظ بأقل معرفات متوافقة مع تدريبات SOC2.</value></data>
+  <data name="Privacy_Bullet2a" xml:space="preserve"><value>تفضيلات السمة والاتجاه تبقى داخل </value></data>
+  <data name="Privacy_Bullet2b" xml:space="preserve"><value> في المتصفح فقط.</value></data>
+  <data name="Privacy_Bullet3" xml:space="preserve"><value>بيانات السلة تبقى خلف بوابات مصادقة.</value></data>
+  <data name="Error_PageTitle" xml:space="preserve"><value>خطأ</value></data>
+  <data name="Error_Headline" xml:space="preserve"><value>حدث خلل</value></data>
+  <data name="Error_Body" xml:space="preserve"><value>واجهت الدائرة عطلاً أثناء تجهيز هذه الصفحة.</value></data>
+  <data name="Error_DevTitle" xml:space="preserve"><value>تشخيص التطوير</value></data>
+  <data name="Error_DevBody" xml:space="preserve"><value>بيئة التطوير تعرض تفاصيل الأخطاء. كن حذرًا في الاستضافة — قد تُسرّب الاستثناءات معلومات داخلية.</value></data>
+  <data name="Error_ReturnHome" xml:space="preserve"><value>العودة للرئيسية</value></data>
+  <data name="AccessDenied_PageTitle" xml:space="preserve"><value>الوصول مرفوض</value></data>
+  <data name="AccessDenied_Headline" xml:space="preserve"><value>الوصول مرفوض</value></data>
+  <data name="AccessDenied_Body" xml:space="preserve"><value>سياسة الصلاحيات منعت هذا الطلب.</value></data>
+  <data name="Confirmation_PageTitle" xml:space="preserve"><value>تأكيد</value></data>
+  <data name="Confirmation_Headline" xml:space="preserve"><value>تم بنجاح</value></data>
+  <data name="Confirmation_OrderSuccess" xml:space="preserve"><value>تم إرسال طلبك بنجاح.</value></data>
+  <data name="Confirmation_ContactSuccess" xml:space="preserve"><value>تم إرسال بريدك.</value></data>
+  <data name="Confirmation_FooterNote" xml:space="preserve"><value>تحتاج تعديلًا؟ اتصل 501-222-2222 أو افتح الدردشة.</value></data>
+  <data name="Confirmation_BackHome" xml:space="preserve"><value>العودة للرئيسية</value></data>
+  <data name="Confirmation_KeepShopping" xml:space="preserve"><value>متابعة التسوق</value></data>
+  <data name="Admin_EditProduct_PageTitle" xml:space="preserve"><value>تعديل منتج (إدارة)</value></data>
+  <data name="Admin_EditProduct_Kicker" xml:space="preserve"><value>تعديلات الكتالوج</value></data>
+  <data name="Admin_EditProduct_Headline" xml:space="preserve"><value>تعديل المنتج</value></data>
+  <data name="Admin_EditProduct_Subtitle" xml:space="preserve"><value>اضبط بيانات العرض؛ يمكن تحديث خصم gRPC عند الحفظ.</value></data>
+  <data name="Admin_EditProduct_DiscountDesk" xml:space="preserve"><value>مكتب الخصومات</value></data>
+  <data name="Admin_EditProduct_BackGrid" xml:space="preserve"><value>العودة لشبكة SKU</value></data>
+  <data name="Admin_EditProduct_ImageHint" xml:space="preserve"><value>الاستبدال اختياري · PNG/JPEG/WebP/GIF · بحد أقصى {0} ميجابايت.</value></data>
+  <data name="Admin_EditProduct_UsingFile" xml:space="preserve"><value>يُستخدم</value></data>
+  <data name="Admin_EditProduct_CurrentDiscount" xml:space="preserve"><value>الحالي: {0}٪</value></data>
+  <data name="Admin_EditProduct_CodeLabel" xml:space="preserve"><value>الرمز: {0}</value></data>
+  <data name="Admin_EditProduct_NoDiscount" xml:space="preserve"><value>لا يوجد خصم</value></data>
+  <data name="Admin_EditProduct_ApplyOnSave" xml:space="preserve"><value>تطبيق عند الحفظ</value></data>
+  <data name="Admin_EditProduct_DiscountPrefill" xml:space="preserve"><value>حقول معبأة من الخصم الحالي — عدّل واحفظ للاستبدال.</value></data>
+  <data name="Admin_EditProduct_DiscountLinked" xml:space="preserve"><value>الربط بالاسم — راجع صفحة </value></data>
+  <data name="Admin_EditProduct_DiscountsLink" xml:space="preserve"><value>الخصومات</value></data>
+  <data name="Admin_EditProduct_ExistingStays" xml:space="preserve"><value>الخصم الحالي {0}{1} سيبقى دون تغيير. فعّل «تطبيق عند الحفظ» للاستبدال.</value></data>
+  <data name="Admin_EditProduct_DiscountIdle" xml:space="preserve"><value>مسار الخصم خامد—فعّل لملء حوافز gRPC.</value></data>
+  <data name="Admin_EditProduct_Saving" xml:space="preserve"><value>جارٍ الحفظ…</value></data>
+  <data name="Admin_EditProduct_SaveChanges" xml:space="preserve"><value>حفظ التغييرات</value></data>
+  <data name="Admin_EditProduct_ViewStorefront" xml:space="preserve"><value>عرض المتجر</value></data>
+  <data name="Admin_EditProduct_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Admin_EditProduct_ErrLoad" xml:space="preserve"><value>تعذّر تحميل المنتج: {0}</value></data>
+  <data name="Admin_EditProduct_ErrCategories" xml:space="preserve"><value>مطلوب تصنيف واحد على الأقل.</value></data>
+  <data name="Admin_EditProduct_ErrImage" xml:space="preserve"><value>صورة المنتج مطلوبة (ارفع ملفًا أو احتفظ بالصورة الظاهرة).</value></data>
+  <data name="Admin_EditProduct_ErrNotAccepted" xml:space="preserve"><value>رفضت خدمة الكتالوج هذا التحديث.</value></data>
+  <data name="Admin_EditProduct_SuccessDiscount" xml:space="preserve"><value>تم التحديث وتطبيق الخصم — {0}</value></data>
+  <data name="Admin_EditProduct_SuccessDiscountFail" xml:space="preserve"><value>تم التحديث لكن فشل الخصم: {0}</value></data>
+  <data name="Admin_EditProduct_SuccessSaved" xml:space="preserve"><value>تم حفظ المنتج «{0}».</value></data>
+  <data name="Admin_EditProduct_ErrUpdate" xml:space="preserve"><value>تعذّر تحديث المنتج: {0}</value></data>
+  <data name="Admin_Products_PageTitle" xml:space="preserve"><value>المنتجات · إدارة</value></data>
+  <data name="Admin_Products_Kicker" xml:space="preserve"><value>شبكة الكتالوج</value></data>
+  <data name="Admin_Products_Headline" xml:space="preserve"><value>وحدات SKU النشطة</value></data>
+  <data name="Admin_Products_Subtitle" xml:space="preserve"><value>{0} صفًا متزامنًا من الترقيم عبر البوابة.</value></data>
+  <data name="Admin_Products_SubtitleLoading" xml:space="preserve"><value>… صفًا متزامنًا من الترقيم عبر البوابة.</value></data>
+  <data name="Admin_Products_DiscountsDesk" xml:space="preserve"><value>مكتب الخصومات</value></data>
+  <data name="Admin_Products_NewProduct" xml:space="preserve"><value>منتج جديد</value></data>
+  <data name="Admin_Products_EmptyTitle" xml:space="preserve"><value>لا توجد صفوف في الكتالوج</value></data>
+  <data name="Admin_Products_EmptyDesc" xml:space="preserve"><value>تحقق من التكامل أو أنشئ SKU عبر مسار الإنشاء.</value></data>
+  <data name="Admin_Products_CreateSku" xml:space="preserve"><value>إنشاء SKU</value></data>
+  <data name="Admin_Products_ColSku" xml:space="preserve"><value>SKU</value></data>
+  <data name="Admin_Products_ColCategories" xml:space="preserve"><value>التصنيفات</value></data>
+  <data name="Admin_Products_ColPrice" xml:space="preserve"><value>السعر</value></data>
+  <data name="Admin_Products_ColActions" xml:space="preserve"><value>إجراءات</value></data>
+  <data name="Admin_Products_Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Admin_Products_PaginationAria" xml:space="preserve"><value>ترقيم صفحات منتجات الإدارة</value></data>
+  <data name="Admin_Products_PageStatus" xml:space="preserve"><value>صفحة {0} من {1}</value></data>
+  <data name="Chat_SupportTitle" xml:space="preserve"><value>دعم المبيعات</value></data>
+  <data name="Chat_SubtitleCollapsed" xml:space="preserve"><value>اضغط للدردشة — سعداء بمساعدتك</value></data>
+  <data name="Chat_SubtitleExpanded" xml:space="preserve"><value>اسألنا عن متجرنا أو منتجاتنا</value></data>
+  <data name="Chat_Online" xml:space="preserve"><value>متصل</value></data>
+  <data name="Chat_Welcome" xml:space="preserve"><value>مرحبًا! كيف يمكننا مساعدتك اليوم؟</value></data>
+  <data name="Chat_Placeholder" xml:space="preserve"><value>اسأل عن منتجاتنا…</value></data>
+  <data name="Chat_MessageAria" xml:space="preserve"><value>الرسالة</value></data>
+  <data name="Chat_TipEnter" xml:space="preserve"><value>نصيحة: اضغط Enter للإرسال</value></data>
+  <data name="Chat_Typing" xml:space="preserve"><value>جارٍ الكتابة…</value></data>
+  <data name="Chat_Unavailable" xml:space="preserve"><value>نأسف — دعم المبيعات غير متاح الآن. يرجى المحاولة لاحقًا.</value></data>
+  <data name="Chat_NoResponse" xml:space="preserve"><value>لا يوجد رد.</value></data>
+</root>

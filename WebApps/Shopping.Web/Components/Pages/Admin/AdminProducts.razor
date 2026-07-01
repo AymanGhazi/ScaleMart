@@ -1,0 +1,159 @@
+@page "/admin/products"
+@layout AdminLayout
+@attribute [Authorize(Policy = KeycloakPolicies.RequireAdmin)]
+@inject ICatalogService Catalog
+@inject IStringLocalizer<Strings> Loc
+
+<PageTitle>@Loc["Admin_Products_PageTitle"]</PageTitle>
+
+<section class="space-y-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-primary-700 dark:text-primary-300">@Loc["Admin_Products_Kicker"]</p>
+            <h1 class="mt-2 text-3xl font-semibold text-slate-900 dark:text-white">@Loc["Admin_Products_Headline"]</h1>
+            <p class="mt-2 text-sm text-muted-custom">@Loc["Admin_Products_Subtitle", _catalogTotal?.ToString("N0") ?? "…"]</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <Button Variant="outline" Size="sm" Type="button" Href="/admin/discounts">@Loc["Admin_Products_DiscountsDesk"]</Button>
+            <Button Variant="primary" Size="sm" Type="button" Href="/admin/products/new">
+                <Icon Name="plus" class="h-4 w-4"/> @Loc["Admin_Products_NewProduct"]
+            </Button>
+        </div>
+    </div>
+
+    @if (_busy)
+    {
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            @for (var i = 0; i < 6; i++)
+            {
+                <Skeleton Variant="line" ExtraClass="h-40 rounded-3xl"/>
+            }
+        </div>
+    }
+    else if (_rows.Count == 0)
+    {
+        <EmptyState Title="@Loc["Admin_Products_EmptyTitle"]"
+                    Description="@Loc["Admin_Products_EmptyDesc"]">
+            <Leading><Icon Name="package" class="h-10 w-10 text-primary-600"/></Leading>
+            <Actions>
+                <Button Variant="primary" Type="button" Href="/admin/products/new">@Loc["Admin_Products_CreateSku"]</Button>
+            </Actions>
+        </EmptyState>
+    }
+    else
+    {
+        <Card Pad="false" Hoverable="false">
+            <ChildContent>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800">
+                        <thead class="bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wide text-muted-custom dark:bg-slate-950/60">
+                        <tr>
+                            <th class="px-4 py-3 text-start">@Loc["Admin_Products_ColSku"]</th>
+                            <th class="px-4 py-3 text-start">@Loc["Admin_Products_ColCategories"]</th>
+                            <th class="px-4 py-3 text-end">@Loc["Admin_Products_ColPrice"]</th>
+                            <th class="px-4 py-3 text-end">@Loc["Admin_Products_ColActions"]</th>
+                        </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-slate-900">
+                        @foreach (var row in _rows)
+                        {
+                            <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
+                                <td class="px-4 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <img src="@($"images/product/{row.ImageFile}")"
+                                             alt=""
+                                             class="size-14 rounded-2xl object-cover bg-slate-100 dark:bg-slate-800"/>
+                                        <div class="min-w-0">
+                                            <p class="truncate font-semibold text-slate-900 dark:text-white">@row.Name</p>
+                                            <p class="truncate text-xs text-muted-custom">@row.Id</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4 text-sm text-slate-600 dark:text-slate-300">
+                                    @string.Join(", ", row.Category)
+                                </td>
+                                <td class="px-4 py-4 text-end font-semibold text-slate-900 dark:text-white">
+                                    @CurrencyDisplay.Format(row.Price)
+                                </td>
+                                <td class="px-4 py-4 text-end">
+                                    <Button Variant="outline" Size="sm" Type="button" Href="@($"/admin/products/edit/{row.Id}")">
+                                        @Loc["Admin_Products_Edit"]
+                                    </Button>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </ChildContent>
+        </Card>
+
+        <Pagination CurrentPage="@_page"
+                    TotalPages="@_totalPages"
+                    PageNumbers="@VisiblePages()"
+                    StatusText="@Loc["Admin_Products_PageStatus", _page, _totalPages].Value"
+                    AriaLabel="@Loc["Admin_Products_PaginationAria"].Value"
+                    HrefBuilder="@HrefForAdminPage"/>
+    }
+</section>
+
+@code {
+    [SupplyParameterFromQuery(Name = "page")]
+    public int? Page { get; set; }
+
+    private const int Size = 12;
+    private bool _busy = true;
+    private List<ProductModel> _rows = new();
+    private int _page = 1;
+    private int _totalPages = 1;
+    private long? _catalogTotal;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _busy = true;
+        _catalogTotal = null;
+        _page = Math.Max(1, Page ?? 1);
+
+        try
+        {
+            var bundle = await Catalog.GetProducts(_page, Size);
+            _rows = bundle.Products.ToList();
+            _totalPages = Math.Max(1, bundle.PageCount);
+            _catalogTotal = bundle.TotalItemCount;
+            if (_page > _totalPages)
+            {
+                _page = _totalPages;
+                bundle = await Catalog.GetProducts(_page, Size);
+                _rows = bundle.Products.ToList();
+            }
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private IEnumerable<int> VisiblePages()
+    {
+        const int max = 7;
+        if (_totalPages <= max)
+            return Enumerable.Range(1, _totalPages);
+
+        var start = Math.Max(1, _page - max / 2);
+        var end = Math.Min(_totalPages, start + max - 1);
+        start = Math.Max(1, end - max + 1);
+        return Enumerable.Range(start, end - start + 1);
+    }
+
+    private string HrefForAdminPage(int p)
+    {
+        if (p < 1 || p > _totalPages)
+            return "#";
+        return p <= 1 ? "/admin/products" : $"/admin/products?page={p}";
+    }
+}

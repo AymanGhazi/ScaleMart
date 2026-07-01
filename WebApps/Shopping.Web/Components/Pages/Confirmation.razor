@@ -1,0 +1,58 @@
+@page "/confirmation/order"
+@attribute [AllowAnonymous]
+@page "/confirmation/contact"
+@page "/Confirmation"
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Strings> Loc
+
+<PageTitle>@Loc["Confirmation_PageTitle"]</PageTitle>
+
+<section class="app-container px-4 py-16 sm:px-6 lg:px-8">
+    <Card Hoverable="false">
+        <ChildContent>
+            <div class="mx-auto max-w-lg text-center space-y-6">
+                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-200">
+                    <Icon Name="check-circle" class="h-8 w-8"/>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-semibold text-slate-900 dark:text-white">@Loc["Confirmation_Headline"]</h1>
+                    @if (!string.IsNullOrEmpty(message))
+                    {
+                        <p class="mt-4 text-lg text-slate-700 dark:text-slate-200">@message</p>
+                    }
+                </div>
+                <p class="text-sm text-muted-custom">@Loc["Confirmation_FooterNote"]</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <Button Variant="primary" Type="button" Href="/">@Loc["Confirmation_BackHome"]</Button>
+                    <Button Variant="outline" Type="button" Href="/products">@Loc["Confirmation_KeepShopping"]</Button>
+                </div>
+            </div>
+        </ChildContent>
+    </Card>
+</section>
+
+@code {
+    [SupplyParameterFromQuery(Name = "handler")]
+    public string? Handler { get; set; }
+
+    private string message = "";
+
+    protected override void OnParametersSet()
+    {
+        var uri = Navigation.ToAbsoluteUri(Navigation.Uri);
+        if (uri.AbsolutePath.Contains("/confirmation/order", StringComparison.OrdinalIgnoreCase))
+        {
+            message = Loc["Confirmation_OrderSuccess"];
+            return;
+        }
+        if (uri.AbsolutePath.Contains("/confirmation/contact", StringComparison.OrdinalIgnoreCase))
+        {
+            message = Loc["Confirmation_ContactSuccess"];
+            return;
+        }
+        if (string.Equals(Handler, "OrderSubmitted", StringComparison.OrdinalIgnoreCase))
+            message = Loc["Confirmation_OrderSuccess"];
+        else if (string.Equals(Handler, "Contact", StringComparison.OrdinalIgnoreCase))
+            message = Loc["Confirmation_ContactSuccess"];
+    }
+}

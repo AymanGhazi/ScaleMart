@@ -1,0 +1,30 @@
+@if (Items.Count > 0)
+{
+    <nav aria-label="Breadcrumb" class="truncate text-xs sm:text-sm">
+        <ol class="flex flex-wrap items-center gap-2 text-slate-500 dark:text-slate-400">
+            @for (var i = 0; i < Items.Count; i++)
+            {
+                var (label, href) = Items[i];
+
+                @if (i > 0)
+                {
+                    <li aria-hidden="true" class="text-slate-300 dark:text-slate-700">/</li>
+                }
+                <li class="min-w-0 truncate font-medium">
+                    @if (string.IsNullOrWhiteSpace(href) || i == Items.Count - 1)
+                    {
+                        <span class="truncate text-slate-900 dark:text-white" aria-current="@(i == Items.Count - 1 ? "page" : null)">@label</span>
+                    }
+                    else
+                    {
+                        <a class="link-accent truncate text-slate-600 dark:text-slate-300" href="@href">@label</a>
+                    }
+                </li>
+            }
+        </ol>
+    </nav>
+}
+
+@code {
+    [Parameter] public IReadOnlyList<(string Label, string? Href)> Items { get; set; } = Array.Empty<(string, string?)>();
+}

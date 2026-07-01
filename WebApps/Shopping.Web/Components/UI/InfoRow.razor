@@ -1,0 +1,19 @@
+@* Reusable labelled info row used on the profile page and similar cards. *@
+<div class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+    <span class="rounded-xl bg-primary-600/10 p-2.5 text-primary-700 dark:bg-primary-400/10 dark:text-primary-300">
+        <Icon Name="@Icon" class="h-5 w-5" />
+    </span>
+    <div class="min-w-0 flex-1">
+        <p class="text-[11px] font-semibold uppercase tracking-wide text-muted-custom">@Label</p>
+        <p class="mt-0.5 truncate text-sm font-medium text-slate-900 dark:text-white"
+           dir="@(Ltr ? "ltr" : null)">@Value</p>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Icon  { get; set; } = "";
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public string Value { get; set; } = "";
+    /// <summary>Force LTR direction for data that must read left-to-right (e-mail, phone…).</summary>
+    [Parameter] public bool Ltr { get; set; }
+}

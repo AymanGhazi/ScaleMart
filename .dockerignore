@@ -1,0 +1,93 @@
+# =============================================================================
+# .dockerignore — BUILD CONTEXT ROOT (src/)
+# =============================================================================
+# Used by: docker-compose.yml → basket.api, discount.grpc, ordering.api,
+#          yarpapigateway, shopping.web (build.context: . relative to compose file)
+#
+# Keep this file aligned with ../.dockerignore (repo root) except paths that only
+# exist above src/ — root-context builds read ../.dockerignore instead.
+#
+# gRPC + YARP networking (compose — not ignore rules):
+#   • Use Docker DNS names (service names) on internal ports — e.g. discount.grpc:8081 for HTTPS gRPC.
+#   • Prefer explicit Docker networks; avoid localhost inside containers for cross-service calls.
+#   • YARP clusters should match upstream scheme (http vs https) and trust dev certs only in Development.
+#
+# Redis:
+#   • Connection string uses host=distributedcache, port=6379 inside default compose network.
+#
+# =============================================================================
+
+# --- Git / VCS ----------------------------------------------------------------
+**/.git
+**/.gitattributes
+**/.gitignore
+
+# --- IDE ----------------------------------------------------------------------
+**/.vs/
+**/*.rsuser
+**/*.suo
+**/*.user
+**/*.userosscache
+**/*.sln.docstates
+**/.idea/
+**/*.DotSettings.user
+**/.vscode/
+
+# --- .NET build outputs -------------------------------------------------------
+**/bin/
+**/obj/
+**/artifacts/
+**/publish/
+**/out/
+**/TestResults/
+**/coverage/
+**/*.trx
+**/BenchmarkDotNet.Artifacts/
+**/obj/Docker/
+
+# --- Front-end / tooling caches -----------------------------------------------
+**/node_modules/
+**/.npm/
+**/.yarn/
+**/npm-debug.log*
+**/dist/
+**/build/
+**/.vite/
+
+# --- Logs / temp --------------------------------------------------------------
+**/logs/
+**/*.log
+**/tmp/
+**/temp/
+**/.DS_Store
+
+# --- Secrets ------------------------------------------------------------------
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+!**/.env.template
+**/secrets.json
+**/*.pfx
+**/*.p12
+**/.microsoft/usersecrets/
+
+# Dev HTTPS material (normally host-mounted per docker-compose.override.yml)
+**/.aspnet/https/*.pfx
+**/.aspnet/https/*.key
+
+# PostgreSQL / RabbitMQ / SQL Server volume data must live in Docker volumes or remote storage — not in Git/context.
+
+# --- Local DB / broker volume mirrors (if ever under src/) -------------------
+**/postgres-data/
+**/pgdata/
+**/rabbitmq-data/
+**/mssql-data/
+**/*.mdf
+**/*.ldf
+
+# --- CI outputs ---------------------------------------------------------------
+**/coverage-report/
+
+# --- Aspire ------------------------------------------------------------------
+**/.aspire/

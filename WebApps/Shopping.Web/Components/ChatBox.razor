@@ -1,0 +1,165 @@
+@* Inherits InteractiveServer from Routes — do not add a second @rendermode here. *@
+@inject ICatalogService CatalogService
+@inject IStringLocalizer<Strings> Loc
+
+<div class="sales-chat-widget @(expanded ? "sales-chat-expanded" : "")"
+     aria-live="polite">
+    <button type="button"
+            class="sales-chat-header"
+            aria-expanded="@expanded.ToString().ToLowerInvariant()"
+            aria-controls="sales-chat-panel"
+            aria-label="@Loc["Chat_SupportTitle"]"
+            id="sales-chat-expand-btn"
+            @onclick="ToggleAsync">
+        <span class="sales-chat-title">
+            <span class="sales-chat-status-dot" aria-hidden="true"></span>
+            <span class="truncate">@Loc["Chat_SupportTitle"]</span>
+        </span>
+        <span class="sales-chat-toggle-icon" aria-hidden="true">
+            <Icon Name="@(expanded ? "x" : "chevron-up")"
+                  Class="sales-chat-chevron pointer-events-none h-4 w-4"/>
+        </span>
+    </button>
+
+    @* Panel stays in DOM for smooth grid height transition; interactions disabled when collapsed via CSS. *@
+    <div class="sales-chat-collapse @(expanded ? "sales-chat-collapse--open" : "")"
+         id="sales-chat-panel"
+         role="region"
+         aria-hidden="@((!expanded).ToString().ToLowerInvariant())"
+         aria-labelledby="sales-chat-expand-btn">
+        <div class="sales-chat-collapse-inner">
+            <div class="sales-chat-body">
+                <div class="sales-chat-messages" tabindex="-1">
+                    @foreach (var m in messages)
+                    {
+                        <div class="sales-chat-msg @(m.Author == "user" ? "sales-chat-msg-user" : "sales-chat-msg-agent")">
+                            <div class="sales-chat-bubble">
+                                @if (m.Author == "agent")
+                                {
+                                    @((MarkupString)FormatAgentHtml(m.Text))
+                                }
+                                else
+                                {
+                                    @m.Text
+                                }
+                            </div>
+                        </div>
+                    }
+
+                    @if (sending)
+                    {
+                        <div class="sales-chat-msg sales-chat-msg-agent">
+                            <div class="sales-chat-bubble sales-chat-typing">
+                                <span class="sales-chat-typing-dot" style="animation-delay:0ms"></span>
+                                <span class="sales-chat-typing-dot" style="animation-delay:140ms"></span>
+                                <span class="sales-chat-typing-dot" style="animation-delay:280ms"></span>
+                                <span class="sr-only">@Loc["Chat_Typing"]</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <form class="sales-chat-input-row"
+                      role="search"
+                      @onsubmit="SubmitFormAsync"
+                      @onsubmit:preventDefault="true">
+                    <input type="text"
+                           class="sales-chat-input"
+                           maxlength="2000"
+                           autocomplete="off"
+                           placeholder="@Loc["Chat_Placeholder"]"
+                           aria-label="@Loc["Chat_MessageAria"]"
+                           @bind="inputText"
+                           @bind:event="oninput"
+                           @onkeydown="OnChatKeyDown"/>
+                    <button type="submit"
+                            class="sales-chat-send"
+                            disabled="@sending"
+                            aria-label="@Loc["Chat_MessageAria"]">
+                        @if (sending)
+                        {
+                            <Icon Name="loader" Class="h-4 w-4 animate-spin"/>
+                        }
+                        else
+                        {
+                            <Icon Name="send" Class="h-4 w-4"/>
+                        }
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private bool expanded;
+    private string inputText = "";
+    private bool sending;
+    private List<ChatMsg> messages = [];
+
+    protected override void OnInitialized()
+    {
+        messages.Add(new ChatMsg("agent", Loc["Chat_Welcome"].Value));
+    }
+
+    private Task ToggleAsync()
+    {
+        expanded = !expanded;
+        return Task.CompletedTask;
+    }
+
+    private async Task OnChatKeyDown(KeyboardEventArgs e)
+    {
+        if ((e.Key is "Enter" or "NumpadEnter") && !e.ShiftKey)
+            await SendAsync();
+    }
+
+    private Task SubmitFormAsync() => SendAsync();
+
+    private async Task SendAsync()
+    {
+        var text = (inputText ?? "").Trim();
+        if (string.IsNullOrEmpty(text) || sending)
+            return;
+
+        sending = true;
+        messages.Add(new ChatMsg("user", text));
+        inputText = "";
+
+        try
+        {
+            var answer = await CatalogService.GetSupportProduct(text);
+            messages.Add(new ChatMsg("agent", answer.Response ?? Loc["Chat_NoResponse"].Value));
+        }
+        catch
+        {
+            messages.Add(new ChatMsg("agent", Loc["Chat_Unavailable"].Value));
+        }
+        finally
+        {
+            sending = false;
+        }
+    }
+
+    private static string FormatAgentHtml(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+            return "";
+
+        var t = System.Net.WebUtility.HtmlEncode(text);
+        t = System.Text.RegularExpressions.Regex.Replace(t, @"(Link:\s*)(https?:\/\/\S+)", static m =>
+        {
+            var prefix = m.Groups[1].Value;
+            var url = m.Groups[2].Value;
+            return $"{prefix}<a class=\"underline\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"{url}\">{url}</a>";
+        }, System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        t = System.Text.RegularExpressions.Regex.Replace(t, @"(Link:\s*)(\/product\/[0-9a-fA-F-]{36})", static m =>
+        {
+            var prefix = m.Groups[1].Value;
+            var path = m.Groups[2].Value;
+            return $"{prefix}<a class=\"underline\" href=\"{path}\">{path}</a>";
+        });
+        return t.Replace("\n", "<br />", StringComparison.Ordinal);
+    }
+
+    private sealed record ChatMsg(string Author, string Text);
+}

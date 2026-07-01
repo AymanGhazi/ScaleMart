@@ -1,0 +1,37 @@
+@using System.Globalization
+@inject IStringLocalizer<Strings> Loc
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName"
+      dir="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <title>@Loc["App_Name"]</title>
+    <script>
+        (function () {
+            try {
+                var r = document.documentElement;
+                var stored = localStorage.getItem('theme');
+                var dark = false;
+                if (stored === 'dark') dark = true;
+                else if (stored === 'light') dark = false;
+                else dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                r.classList.toggle('dark', dark);
+                r.dataset.theme = dark ? 'dark' : 'light';
+            } catch (_) { /* ignore */ }
+        })();
+    </script>
+    <link href="css/app.css" rel="stylesheet" />
+    <HeadOutlet />
+</head>
+<body>
+    @* prerender:false avoids the SSR -> Interactive handoff window where blazor.web.js
+       dispatches an event to "renderer 1" before the SignalR circuit has registered it,
+       which produces "Uncaught Error: No interop methods are registered for renderer 1". *@
+    <Routes @rendermode="new InteractiveServerRenderMode(prerender: false)" />
+    <script src="js/theme.js"></script>
+    <script src="js/site.js"></script>
+    <script src="_framework/blazor.web.js"></script>
+</body>
+</html>

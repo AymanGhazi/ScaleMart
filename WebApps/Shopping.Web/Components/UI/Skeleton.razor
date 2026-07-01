@@ -1,0 +1,13 @@
+<div class="@RootClass animate-pulse bg-slate-200/70 dark:bg-slate-700/50" aria-hidden="true"></div>
+
+@code {
+    [Parameter] public string Variant { get; set; } = "line"; /* line circle */
+    [Parameter] public string? ExtraClass { get; set; }
+
+    private string RootClass => string.Join(' ', new[]
+    {
+        "rounded-xl",
+        Variant == "circle" ? "h-12 w-12 rounded-full" : "h-4 w-full",
+        ExtraClass,
+    }.Where(static s => !string.IsNullOrEmpty(s)));
+}

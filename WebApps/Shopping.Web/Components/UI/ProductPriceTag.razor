@@ -1,0 +1,57 @@
+@inject IStringLocalizer<Strings> Loc
+
+@if (ShowDiscountUi)
+{
+    <div class="@WrapperClass">
+        <span class="inline-flex shrink-0 rounded-lg bg-emerald-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-emerald-900 dark:bg-emerald-900/45 dark:text-emerald-50">
+            @string.Format(System.Globalization.CultureInfo.CurrentCulture, Loc["ProductDiscount_SavePct"], Discount.Amount)
+        </span>
+        <div class="flex flex-wrap items-baseline gap-2" dir="ltr">
+            <span class="text-sm text-slate-500 line-through decoration-slate-400 dark:text-slate-400">@FormatMoney(ListPrice)</span>
+            <span class="@EmphasisClass">@FormatMoney(SalePrice)</span>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(Discount.Description))
+        {
+            <p class="max-w-[14rem] text-[11px] leading-snug text-muted-custom">@Discount.Description</p>
+        }
+        @if (!string.IsNullOrWhiteSpace(Discount.BasketPromotionCode))
+        {
+            <span class="inline-flex items-center gap-1 rounded-lg border border-dashed border-primary-400/70 bg-primary-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary-800 dark:border-primary-500/60 dark:bg-primary-500/10 dark:text-primary-200"
+                  title="@Discount.BasketPromotionCode">
+                <Icon Name="percent" class="h-3 w-3"/>
+                @string.Format(System.Globalization.CultureInfo.CurrentCulture, Loc["ProductDiscount_UseCode"], Discount.BasketPromotionCode)
+            </span>
+        }
+    </div>
+}
+else
+{
+    <span dir="ltr" class="@EmphasisClass">@FormatMoney(ListPrice)</span>
+}
+
+@code {
+    [Parameter, EditorRequired] public decimal ListPrice { get; set; }
+
+    /// <summary>Grpc coupon snapshot; sentinel <c>Exists=false</c> when there is no row.</summary>
+    [Parameter] public ProductDiscount Discount { get; set; } = new(false, 0, "", 0);
+
+    [Parameter] public bool WholeAmounts { get; set; } = true;
+
+    [Parameter] public string EmphasisClass { get; set; } = "text-xl font-semibold text-slate-900 dark:text-white";
+
+    [Parameter] public bool AlignEnd { get; set; }
+
+    private bool ShowDiscountUi => ProductDiscountMath.Applies(Discount) && ListPrice > 0;
+
+    private decimal SalePrice => ProductDiscountMath.SaleUnitPrice(ListPrice, Discount);
+
+    private string WrapperClass =>
+        string.Join(' ', new[]
+        {
+            "flex flex-col gap-1",
+            AlignEnd ? "items-end text-end" : "items-start",
+        }.Where(static s => !string.IsNullOrEmpty(s)));
+
+    private string FormatMoney(decimal v) =>
+        WholeAmounts ? CurrencyDisplay.FormatWhole(v) : CurrencyDisplay.Format(v);
+}

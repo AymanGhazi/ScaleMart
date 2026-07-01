@@ -1,0 +1,86 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "Discount.Grpc";
+
+package discount;
+
+service DiscountProtoService {
+  rpc GetDiscount (GetDiscountRequest) returns (CouponModel);
+  rpc GetAllDiscounts (GetAllDiscountsRequest) returns (GetAllDiscountsResponse);
+  rpc CreateDiscount (CreateDiscountRequest) returns (CouponModel);
+  rpc UpdateDiscount (UpdateDiscountRequest) returns (CouponModel);
+  rpc DeleteDiscount (DeleteDiscountRequest) returns (DeleteDiscountResponse);
+  rpc BulkUpsertDiscounts (BulkUpsertDiscountsRequest) returns (BulkUpsertDiscountsResponse);
+  rpc ResolveCartPromotion (ResolveCartPromotionRequest) returns (ResolveCartPromotionResponse);
+  // Standalone basket codes (CouponId unset) for store-wide marketing, e.g. home page.
+  rpc ListAdvertisedCartPromotions (ListAdvertisedCartPromotionsRequest) returns (ListAdvertisedCartPromotionsResponse);
+}
+
+message GetDiscountRequest {
+  string productName = 1;
+}
+
+message CouponModel {
+  int32 id = 1;
+  string productName = 2;
+  string description = 3;
+  int32 amount = 4;
+  // When this coupon has a generated basket-level code (see CartPromotions), server fills it (UPPERCASE).
+  string basket_promotion_code = 5;
+}
+
+message CreateDiscountRequest {
+  CouponModel coupon = 1;
+}
+message UpdateDiscountRequest {
+  CouponModel coupon = 1;
+}
+message DeleteDiscountRequest {
+  string productName = 1;
+}
+message DeleteDiscountResponse {
+  bool success = 1;
+}
+
+message GetAllDiscountsRequest {
+  // Optional: when non-empty, return only coupons whose productName is in this list.
+  // Empty list = return every coupon in the catalog (admin grid use-case).
+  repeated string productNames = 1;
+}
+
+message GetAllDiscountsResponse {
+  repeated CouponModel coupons = 1;
+}
+
+// Atomic create-or-update for many products in one round-trip (admin "Save all" use-case).
+message BulkUpsertDiscountsRequest {
+  repeated CouponModel coupons = 1;
+}
+
+message BulkUpsertDiscountsResponse {
+  // Saved rows, in the same order as the request (with backend-assigned ids).
+  repeated CouponModel coupons = 1;
+  int32 createdCount = 2;
+  int32 updatedCount = 3;
+}
+
+message ResolveCartPromotionRequest {
+  string code = 1;
+}
+
+message ResolveCartPromotionResponse {
+  bool found = 1;
+  int32 percent_off = 2;
+  string normalized_code = 3;
+}
+
+message ListAdvertisedCartPromotionsRequest {}
+
+message AdvertisedCartPromotion {
+  string code = 1;
+  int32 percent_off = 2;
+}
+
+message ListAdvertisedCartPromotionsResponse {
+  repeated AdvertisedCartPromotion promotions = 1;
+}

@@ -1,0 +1,28 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager Nav
+
+<ToastHost />
+
+<div class="flex min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <AdminSidebar />
+    <div class="flex min-h-0 flex-1 flex-col">
+        <AdminTopbar />
+        <main id="admin-main" tabindex="-1" class="relative flex-1 overflow-y-auto px-4 py-6 sm:px-6 lg:px-10">
+            <div class="mx-auto max-w-[1400px]">
+                @Body
+            </div>
+        </main>
+    </div>
+</div>
+
+@code {
+    private void LocationHandler(object? _, LocationChangedEventArgs __) =>
+        InvokeAsync(StateHasChanged);
+
+    protected override void OnInitialized() =>
+        Nav.LocationChanged += LocationHandler;
+
+    public void Dispose() =>
+        Nav.LocationChanged -= LocationHandler;
+}

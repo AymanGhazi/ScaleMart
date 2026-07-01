@@ -1,0 +1,136 @@
+@inject NavigationManager Nav
+@inject IStringLocalizer<Strings> Loc
+
+<header class="sticky top-0 z-[55] flex h-14 items-center gap-3 border-b border-slate-200/80 bg-white/80 px-3 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80 md:hidden">
+    <button type="button"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            aria-label="@Loc["Admin_OpenMenuAria"]"
+            @onclick="@(() => _drawerOpen = true)">
+        <Icon Name="menu" class="h-5 w-5"/>
+    </button>
+    <div class="flex min-w-0 flex-col">
+        <p class="truncate text-xs font-semibold uppercase tracking-wide text-primary-700 dark:text-primary-300">
+            @Loc["Admin_CommerceMobile"]
+        </p>
+        <p class="truncate text-sm font-bold text-slate-900 dark:text-white">@PageTitle()</p>
+    </div>
+</header>
+
+<header class="sticky top-14 z-[52] hidden h-14 items-center justify-between gap-4 border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur dark:border-slate-800 dark:bg-slate-900/85 md:flex md:top-0 md:px-8">
+    <div class="min-w-0">
+        <p class="text-xs font-semibold uppercase tracking-wide text-primary-700 dark:text-primary-300">
+            @Loc["Admin_OperatingView"]
+        </p>
+        <h1 class="truncate text-xl font-semibold tracking-tight text-slate-900 dark:text-white">@PageTitle()</h1>
+        <AdminBreadcrumbs Items="@BreadcrumbTrail()"/>
+    </div>
+
+    <div class="flex items-center gap-2">
+        <button type="button"
+                disabled
+                class="hidden xl:inline-flex h-10 min-w-[260px] max-w-[320px] items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50 px-3 text-left text-xs text-slate-400 opacity-75 dark:border-slate-700 dark:bg-slate-950/60"
+                title="Coming soon">
+            <Icon Name="search" class="h-4 w-4 text-slate-400"/>
+            <span class="truncate">@Loc["Admin_QuickSearchPlaceholder"]</span>
+        </button>
+        <ThemeToggle/>
+        <LangToggle/>
+        @* <button type="button"
+                disabled
+                class="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-700 opacity-55 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                aria-label="@Loc["Admin_NotificationsAria"]">
+            <Icon Name="bell" class="h-5 w-5"/>
+            <span class="absolute top-2 end-2 h-1.5 w-1.5 rounded-full bg-green-600"></span>
+        </button> *@
+        <LoginDisplay/>
+    </div>
+</header>
+
+<Drawer Side="start" IsOpen="@_drawerOpen" IsOpenChanged="OnDrawerOpenChanged" AriaLabel="@Loc["Admin_DrawerAria"]">
+    <div class="flex h-full flex-col bg-white dark:bg-slate-950">
+        <div class="flex items-center justify-between border-b border-slate-200/80 px-4 py-3 dark:border-slate-800">
+            <div class="text-sm font-bold text-slate-900 dark:text-white">@Loc["Admin_DrawerTitle"]</div>
+            <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    aria-label="@Loc["Admin_CloseDrawerAria"]"
+                    @onclick="@(() => _drawerOpen = false)">
+                <Icon Name="x" class="h-5 w-5"/>
+            </button>
+        </div>
+        <nav class="flex flex-1 flex-col gap-1 overflow-y-auto p-4" aria-label="@Loc["Admin_SidebarNav"]">
+            <AdminNavLink Collapsed="false" Href="/admin" IconName="layout-dashboard" Label="@Loc["Admin_PageDashboard"]"/>
+            <AuthorizeView Policy="@KeycloakPolicies.RequireAdmin">
+                <Authorized>
+                    <AdminNavLink Collapsed="false" Href="/admin/products" IconName="package" Label="@Loc["Admin_PageProducts"]"/>
+                    <AdminNavLink Collapsed="false" Href="/admin/products/new" IconName="plus" Label="@Loc["Nav_NewProduct"]"/>
+                    <AdminNavLink Collapsed="false" Href="/admin/discounts" IconName="percent" Label="@Loc["Nav_Discounts"]"/>
+                </Authorized>
+            </AuthorizeView>
+            <AdminNavLink Collapsed="false" Href="/admin/orders" IconName="truck" Label="@Loc["Nav_Orders"]"/>
+            <div class="mt-4 border-t border-slate-200/70 pt-3 dark:border-slate-800">
+                <AdminNavLink Collapsed="false" Href="/" IconName="home" Label="@Loc["Admin_ViewStore"]"/>
+                <AdminNavLink Collapsed="false" Href="/products" IconName="external-link" Label="@Loc["Admin_BrowseProducts"]"/>
+            </div>
+        </nav>
+    </div>
+</Drawer>
+
+@code {
+    private bool _drawerOpen;
+
+    private Task OnDrawerOpenChanged(bool open)
+    {
+        _drawerOpen = open;
+        return Task.CompletedTask;
+    }
+
+    private string PageTitle()
+    {
+        var path = new Uri(Nav.Uri).AbsolutePath.ToLowerInvariant();
+        if (path.StartsWith("/admin/products/edit", StringComparison.Ordinal))
+            return Loc["Admin_PageEditProduct"];
+        return path switch
+        {
+            "/admin" or "/admin/" => Loc["Admin_PageDashboard"],
+            "/admin/products" => Loc["Admin_PageProducts"],
+            "/admin/products/new" => Loc["Nav_NewProduct"],
+            "/admin/discounts" => Loc["Nav_Discounts"],
+            "/admin/orders" => Loc["Nav_Orders"],
+            _ => Loc["Admin_PageRoot"],
+        };
+    }
+
+    private IReadOnlyList<(string Label, string? Href)> BreadcrumbTrail()
+    {
+        var path = new Uri(Nav.Uri).AbsolutePath.Trim('/').ToLowerInvariant();
+        var segs = path.Split('/', StringSplitOptions.RemoveEmptyEntries);
+
+        var items = new List<(string, string?)>
+        {
+            (Loc["Breadcrumb_Home"], "/"),
+            (Loc["Nav_Admin"], "/admin"),
+        };
+
+        if (segs.Length <= 1)
+            return items;
+
+        // segs[0] == admin
+        if (segs.Length >= 2 && segs[1] == "products")
+        {
+            items.Add((Loc["Admin_PageProducts"], "/admin/products"));
+            if (segs.Length >= 3 && segs[2] == "new")
+                items.Add((Loc["Nav_NewProduct"], null));
+            else if (segs.Length >= 3 && segs[2] == "edit")
+                items.Add((Loc["Admin_PageEditProduct"], null));
+        }
+        else if (segs.Length >= 2 && segs[1] == "discounts")
+        {
+            items.Add((Loc["Nav_Discounts"], null));
+        }
+        else if (segs.Length >= 2 && segs[1] == "orders")
+        {
+            items.Add((Loc["Nav_Orders"], null));
+        }
+
+        return items;
+    }
+}

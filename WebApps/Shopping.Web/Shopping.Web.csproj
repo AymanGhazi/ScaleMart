@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SuppressCheckGrpcNetClientFactoryVersion>true</SuppressCheckGrpcNetClientFactoryVersion>
+    <UserSecretsId>2cb5d091-61a4-4ef4-8e8b-075cf73742e4</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <DockerfileContext>..\..</DockerfileContext>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Grpc.AspNetCore" Version="2.71.0" />
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.22.1" />
+    <PackageReference Include="Refit.HttpClientFactory" Version="7.2.22" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="..\..\Services\Discount\Discount.Grpc\Protos\discount.proto" GrpcServices="Client">
+      <Link>Protos\discount.proto</Link>
+    </Protobuf>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\BuildingBlocks.Keycloak\BuildingBlocks.Keycloak.csproj" />
+    <ProjectReference Include="..\..\BuildingBlocks\ServiceDefaults\ServiceDefaults.csproj" />
+  </ItemGroup>
+
+  <!-- Compile Tailwind into wwwroot/css/app.css before .NET Build (requires Node + npm ci). -->
+  <Target Name="TailwindCss" BeforeTargets="BeforeBuild">
+    <Exec
+      Condition="Exists('$(MSBuildProjectDirectory)\node_modules\tailwindcss')"
+      WorkingDirectory="$(MSBuildProjectDirectory)"
+      Command="npm run build:css"
+      IgnoreExitCode="false" />
+  </Target>
+
+</Project>

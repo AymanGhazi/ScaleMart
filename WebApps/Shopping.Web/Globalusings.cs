@@ -1,0 +1,10 @@
+﻿global using BuildingBlocks.Keycloak;
+global using Discount.Grpc;
+global using Refit;
+global using Shopping.Web.Authentication;
+global using Shopping.Web.Endpoints;
+global using Shopping.Web.Models;
+global using Shopping.Web.Models.Basket;
+global using Shopping.Web.Models.Catalog;
+global using Shopping.Web.Services;
+global using System.Net;

@@ -1,0 +1,299 @@
+@page "/admin/products/new"
+@layout AdminLayout
+@using System.ComponentModel.DataAnnotations
+@using System.Globalization
+@using Microsoft.AspNetCore.Components.Forms
+@using Shopping.Web.Models
+@attribute [Authorize(Policy = KeycloakPolicies.RequireAdmin)]
+@inject ICatalogService Catalog
+@inject DiscountGrpcCouponService DiscountService
+@inject ProductImageStorage ImageStorage
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Strings> Loc
+
+<PageTitle>@Loc["Admin_NewProduct_PageTitle"]</PageTitle>
+
+
+<section class="relative mx-auto max-w-4xl space-y-6 pb-32">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-primary-700 dark:text-primary-300">@Loc["Admin_NewProduct_Kicker"]</p>
+            <h1 class="mt-2 text-3xl font-semibold text-slate-900 dark:text-white">@Loc["Admin_NewProduct_Headline"]</h1>
+        </div>
+        <Button Variant="outline" Size="sm" Type="button" Href="/admin/discounts">@Loc["Admin_NewProduct_DiscountsDesk"]</Button>
+    </div>
+    <p class="text-sm text-muted-custom">
+        @Loc["Admin_NewProduct_Subtitle"]
+    </p>
+
+    @if (_error is not null)
+    {
+        <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-100">@_error</div>
+    }
+    @if (_success is not null)
+    {
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-950 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-50">
+            @_success
+            @if (_createdId is { } id)
+            {
+                <span class="ms-2 text-xs text-muted-custom">(@id)</span>
+            }
+        </div>
+    }
+
+    <EditForm Model="_form" OnValidSubmit="SubmitAsync" class="space-y-6">
+        <DataAnnotationsValidator/>
+
+        <Card Hoverable="false">
+            <Header><span class="text-sm font-semibold text-slate-900 dark:text-white">@Loc["Admin_NewProduct_SectionDetails"]</span></Header>
+            <ChildContent>
+                <div class="space-y-5">
+                    <div>
+                        <label class="@Lbl">@Loc["Admin_NewProduct_LabelName"]</label>
+                        <InputText class="@Ctrl" @bind-Value="_form.Name" placeholder="@Loc["Admin_NewProduct_PlaceholderName"]" maxlength="@OrderingValidation.CatalogProductNameMaxLength"/>
+                        <ValidationMessage For="@(() => _form.Name)" class="mt-1 text-xs text-red-600"/>
+                    </div>
+                    <div class="grid gap-5 md:grid-cols-[2fr_minmax(0,10rem)]">
+                        <div>
+                            <label class="@Lbl">@Loc["Admin_NewProduct_LabelCategories"]</label>
+                            <InputText class="@Ctrl"
+                                       @bind-Value="_form.CategoriesCsv"
+                                       placeholder="@Loc["Admin_NewProduct_PlaceholderCategories"]"
+                                       maxlength="2000"/>
+                            <ValidationMessage For="@(() => _form.CategoriesCsv)" class="mt-1 text-xs text-red-600"/>
+                            <p class="mt-1 text-xs text-muted-custom">@Loc["Admin_NewProduct_HintCategories"]</p>
+                        </div>
+                        <div>
+                            <label class="@Lbl">@Loc["Admin_NewProduct_LabelPrice"]</label>
+                            <InputNumber class="@CtrlRight" @bind-Value="_form.Price"/>
+                            <ValidationMessage For="@(() => _form.Price)" class="mt-1 text-xs text-red-600"/>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="@Lbl">@Loc["Admin_NewProduct_LabelImage"]</label>
+                        <div class="mt-2 flex flex-col gap-4 sm:flex-row">
+                            <div class="flex-1 space-y-2">
+                                <InputFile OnChange="OnImageSelectedAsync"
+                                           class="@FileCtrl"
+                                           accept="image/png,image/jpeg,image/webp,image/gif"
+                                           disabled="@_imageBusy"/>
+                                <p class="text-xs text-muted-custom">
+                                    @string.Format(CultureInfo.CurrentUICulture, Loc["Admin_NewProduct_ImageHint"].Value, ProductImageStorage.MaxFileSizeBytes / (1024 * 1024))
+                                </p>
+                                <ValidationMessage For="@(() => _form.ImageFile)" class="text-xs text-red-600"/>
+                                @if (!string.IsNullOrEmpty(_imageError))
+                                {
+                                    <p class="text-xs text-red-600">@_imageError</p>
+                                }
+                                @if (!string.IsNullOrEmpty(_form.ImageFile))
+                                {
+                                    <div class="flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-300">
+                                        <Icon Name="check-circle" class="h-4 w-4"/> @Loc["Admin_NewProduct_SavedAsPrefix"] <code class="rounded bg-emerald-100 px-2 py-0.5 dark:bg-emerald-900/60">@_form.ImageFile</code>
+                                    </div>
+                                }
+                            </div>
+                            <div class="size-24 shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
+                                @if (_imageBusy)
+                                {
+                                    <div class="flex h-full w-full items-center justify-center"><Icon Name="loader" class="h-8 w-8 animate-spin text-muted-custom"/></div>
+                                }
+                                else if (!string.IsNullOrEmpty(_form.ImageFile))
+                                {
+                                    <img src="@($"{ProductImageStorage.PublicFolder}/{_form.ImageFile}")" alt="@Loc["Admin_NewProduct_PreviewAlt"]" class="h-full w-full object-cover"/>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="@Lbl">@Loc["Admin_NewProduct_LabelDescription"]</label>
+                        <InputTextArea class="@($"{Ctrl} min-h-[140px]")" rows="4" @bind-Value="_form.Description" maxlength="2000"/>
+                        <ValidationMessage For="@(() => _form.Description)" class="mt-1 text-xs text-red-600"/>
+                    </div>
+                </div>
+            </ChildContent>
+        </Card>
+
+        <Card Hoverable="false">
+            <Header>
+                <div class="flex w-full flex-wrap items-center gap-4">
+                    <span class="text-sm font-semibold text-slate-900 dark:text-white">@Loc["Admin_NewProduct_SectionDiscount"]</span>
+                    <label class="flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-700 ms-auto dark:text-slate-200">
+                        <InputCheckbox class="size-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500" @bind-Value="_form.ApplyDiscount"/>
+                        @Loc["Admin_NewProduct_ApplyOnSave"]
+                    </label>
+                </div>
+            </Header>
+            <ChildContent>
+                @if (_form.ApplyDiscount)
+                {
+                    <div class="grid gap-5 md:grid-cols-[2fr_minmax(0,10rem)]">
+                        <div>
+                            <label class="@Lbl">@Loc["Admin_NewProduct_LabelDiscountLabel"]</label>
+                            <InputText class="@Ctrl" @bind-Value="_form.DiscountDescription" placeholder="@Loc["Admin_NewProduct_PlaceholderDiscountLabel"]" maxlength="500"/>
+                            <ValidationMessage For="@(() => _form.DiscountDescription)" class="mt-1 text-xs text-red-600"/>
+                        </div>
+                        <div>
+                            <label class="@Lbl">@Loc["Admin_NewProduct_LabelDiscountAmount"]</label>
+                            <InputNumber class="@CtrlRight" min="0" max="100" @bind-Value="_form.DiscountAmount"/>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-xs text-muted-custom">
+                        @Loc["Admin_NewProduct_DiscountLinkedLead"]
+                        <a class="underline" href="/admin/discounts">@Loc["Nav_Discounts"]</a>
+                    </p>
+                }
+                else
+                {
+                    <p class="text-sm text-muted-custom">@Loc["Admin_NewProduct_DiscountHintOff"]</p>
+                }
+            </ChildContent>
+        </Card>
+
+        <div class="sticky bottom-4 z-[50] rounded-3xl border border-slate-200/80 bg-white/90 p-4 shadow-float backdrop-blur dark:border-slate-700 dark:bg-slate-900/85">
+            <div class="flex flex-wrap gap-3">
+                <Button Variant="primary" Type="submit" Disabled="@_busy" Loading="@_busy">
+                    @(_busy ? Loc["Admin_NewProduct_BtnSaving"] : Loc["Admin_NewProduct_BtnCreate"])
+                </Button>
+                <Button Variant="outline" Type="button" Href="/admin/products">@Loc["Admin_NewProduct_BtnCancel"]</Button>
+                <Button Variant="ghost" Size="sm" Type="button" Href="/admin/products">
+                    @Loc["Admin_NewProduct_BackToGrid"]
+                </Button>
+            </div>
+        </div>
+    </EditForm>
+</section>
+
+@code {
+    private const string Ctrl =
+        "mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-inner outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/30 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100";
+
+    private const string Lbl = "text-xs font-semibold uppercase tracking-wide text-muted-custom";
+
+    private static readonly string CtrlRight = $"{Ctrl} text-end";
+
+    private static readonly string FileCtrl =
+        $"{Ctrl} file:mr-4 file:rounded-lg file:border-0 file:bg-primary-600 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white";
+
+    private readonly NewProductForm _form = new();
+    private bool _busy;
+    private bool _imageBusy;
+    private string? _error;
+    private string? _success;
+    private string? _imageError;
+    private Guid? _createdId;
+
+    private async Task OnImageSelectedAsync(InputFileChangeEventArgs e)
+    {
+        _imageError = null;
+        var file = e.File;
+        if (file is null) return;
+
+        _imageBusy = true;
+        StateHasChanged();
+        try
+        {
+            _form.ImageFile = await ImageStorage.SaveAsync(file);
+        }
+        catch (Exception ex)
+        {
+            _imageError = ex.Message;
+            _form.ImageFile = null;
+        }
+        finally
+        {
+            _imageBusy = false;
+        }
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (_busy) return;
+        _error = _success = null;
+        _createdId = null;
+
+        var categories = (_form.CategoriesCsv ?? "")
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        if (categories.Count == 0)
+        {
+            _error = Loc["Admin_NewProduct_ErrCategories"].Value;
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(_form.ImageFile))
+        {
+            _error = Loc["Admin_NewProduct_ErrImage"].Value;
+            return;
+        }
+
+        _busy = true;
+        try
+        {
+            var created = await Catalog.CreateProduct(new CreateProductRequest(
+                _form.Name?.Trim() ?? "",
+                categories,
+                _form.Description?.Trim() ?? "",
+                _form.ImageFile.Trim(),
+                _form.Price));
+
+            _createdId = created.Id;
+
+            if (_form.ApplyDiscount && _form.DiscountAmount > 0)
+            {
+                var (ok, message) = await DiscountService.UpsertDiscountAsync(
+                    _form.Name?.Trim() ?? "",
+                    _form.DiscountDescription ?? "",
+                    _form.DiscountAmount);
+                _success = ok
+                    ? string.Format(CultureInfo.CurrentUICulture, Loc["Admin_NewProduct_SuccessWithDiscount"].Value, message)
+                    : string.Format(CultureInfo.CurrentUICulture, Loc["Admin_NewProduct_SuccessDiscountFail"].Value, message);
+            }
+            else
+            {
+                _success = string.Format(CultureInfo.CurrentUICulture, Loc["Admin_NewProduct_SuccessCreated"].Value, _form.Name?.Trim() ?? "");
+            }
+
+            // Soft reset so the admin can add another without losing focus.
+            // The image file is also cleared — the InputFile element re-mounts blank on next render.
+            _form.Name = _form.Description = _form.ImageFile = _form.CategoriesCsv = "";
+            _form.Price = 0;
+            _form.DiscountAmount = 0;
+            _form.DiscountDescription = "";
+        }
+        catch (Exception ex)
+        {
+            _error = string.Format(CultureInfo.CurrentUICulture, Loc["Admin_NewProduct_ErrCreate"].Value, ex.Message);
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private sealed class NewProductForm
+    {
+        [Required, StringLength(OrderingValidation.CatalogProductNameMaxLength, MinimumLength = 1)]
+        public string? Name { get; set; }
+
+        [Required, StringLength(2000)]
+        public string? CategoriesCsv { get; set; }
+
+        [Required, StringLength(2000)]
+        public string? Description { get; set; }
+
+        [Required]
+        public string? ImageFile { get; set; }
+
+        [Range(0.01, 1_000_000)]
+        public decimal Price { get; set; }
+
+        public bool ApplyDiscount { get; set; }
+
+        [StringLength(500)]
+        public string? DiscountDescription { get; set; }
+
+        [Range(0, 100)]
+        public int DiscountAmount { get; set; }
+    }
+}

@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Sdk Name="Aspire.AppHost.Sdk" Version="9.5.2" />
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsAspireHost>true</IsAspireHost>
+    <UserSecretsId>ScaleMart-Aspire-AppHost-41a8b107-9586-4e0d-aaee-f8e3acd603f0</UserSecretsId>
+    <RootNamespace>ScaleMart.AppHost</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="9.5.2" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="9.5.2" />
+    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="9.5.2" />
+    <PackageReference Include="Aspire.Hosting.Redis" Version="9.5.2" />
+    <PackageReference Include="Aspire.Hosting.SqlServer" Version="9.5.2" />
+    <PackageReference Include="Aspire.Hosting.Qdrant" Version="9.5.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Services\Catalog\catalog.API\catalog.API.csproj" />
+    <ProjectReference Include="..\Services\Basket\Basket.API\Basket.API.csproj" />
+    <ProjectReference Include="..\Services\Ordering\Ordering.API\Ordering.API.csproj" />
+    <ProjectReference Include="..\Services\Discount\Discount.Grpc\Discount.Grpc.csproj" />
+    <ProjectReference Include="..\Services\Management\Management.API\Management.API.csproj" />
+    <ProjectReference Include="..\ApiGateways\YarpApiGateway\YarpApiGateway.csproj" />
+    <ProjectReference Include="..\WebApps\Shopping.Web\Shopping.Web.csproj" />
+  </ItemGroup>
+
+</Project>

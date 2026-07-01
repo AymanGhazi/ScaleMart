@@ -1,0 +1,14 @@
+﻿global using Carter;
+global using Mapster;
+global using MediatR;
+global using BuildingBlocks.CQRS;
+global using catalog.API.Models;
+global using Marten;
+global using FluentValidation;
+global using BuildingBlocks.Behaviors;
+global using BuildingBlocks.Exceptions.handler;
+global using Marten.Pagination;
+global using catalog.API.Data;
+global using catalog.API.Products;
+global using BuildingBlocks.AI;
+global using BuildingBlocks.HealthChecks;

@@ -1,0 +1,608 @@
+@using System.Globalization
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.Extensions.Localization
+@using Microsoft.Extensions.Logging
+@using Refit
+@inject IOrderingService OrderingService
+@inject ICatalogService CatalogService
+@inject CurrentUser CurrentUser
+@inject IStringLocalizer<Strings> Loc
+@inject ILogger<OrdersShell> Logger
+
+<div class="space-y-6">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">@(IsAdmin ? Loc["Login_AllOrders"] : Loc["Login_MyOrders"])</h1>
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                @(IsAdmin ? Loc["Orders_SubtitleAdmin"] : Loc["Orders_SubtitleCustomer"])
+            </p>
+        </div>
+        @if (IsAdmin && _totalCount is long total)
+        {
+            <Badge>@string.Format(CultureInfo.CurrentCulture, Loc["Orders_CountBadge"], total)</Badge>
+        }
+    </div>
+
+    @if (!string.IsNullOrEmpty(_loadError))
+    {
+        <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-100">
+            @_loadError
+        </div>
+    }
+
+    @if (_loading)
+    {
+        <div class="grid gap-3">
+            @for (var i = 0; i < 4; i++)
+            {
+                <Skeleton Variant="line" ExtraClass="h-24 rounded-3xl"/>
+            }
+        </div>
+    }
+    else if (!_orders.Any())
+    {
+        <EmptyState Title="@Loc["Orders_EmptyTitle"].Value"
+                   Description="@(IsAdmin ? Loc["Orders_EmptyDescAdmin"].Value : Loc["Orders_EmptyDescCustomer"].Value)">
+            <Leading>
+                <Icon Name="package" class="h-6 w-6 text-primary-700 dark:text-primary-300"/>
+            </Leading>
+            <Actions>
+                <Button Variant="primary" Type="button" Href="/products">@Loc["Orders_BrowseProducts"]</Button>
+            </Actions>
+        </EmptyState>
+    }
+    else if (IsAdmin)
+    {
+        <Card Pad="false" Hoverable="false">
+            <div class="border-b border-slate-200/80 px-5 py-4 dark:border-slate-700/70">
+                <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                    <input class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none ring-primary-500/30 placeholder:text-slate-400 focus:ring-4 dark:border-slate-700 dark:bg-slate-950 dark:text-white lg:max-w-md"
+                           aria-label="@Loc["Orders_FilterTableAria"]"
+                           placeholder="@Loc["Orders_SearchPlaceholder"]"
+                           @bind="_filterText"
+                           @bind:event="oninput"/>
+                    <select class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none ring-primary-500/30 focus:ring-4 dark:border-slate-700 dark:bg-slate-950 dark:text-white lg:w-52"
+                            aria-label="@Loc["Orders_StatusFilterAria"]"
+                            @bind="_statusFilter">
+                        <option value="">@Loc["Orders_StatusAll"]</option>
+                        @foreach (var s in Enum.GetValues<OrderStatus>())
+                        {
+                            <option value="@s.ToString()">@StatusLabel(s)</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200/70 text-sm dark:divide-slate-800">
+                    <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-900/55 dark:text-slate-400">
+                    <tr>
+                        <th class="px-4 py-3 text-start whitespace-nowrap">@Loc["Orders_ColCustomer"]</th>
+                        <th class="px-4 py-3 text-start whitespace-nowrap">@Loc["Orders_ColOrder"]</th>
+                        <th class="px-4 py-3 text-start">@Loc["Orders_ColBuyer"]</th>
+                        <th class="px-4 py-3 text-start hidden 2xl:table-cell">@Loc["Orders_ColEmail"]</th>
+                        <th class="px-4 py-3 text-start hidden 2xl:table-cell">@Loc["Orders_ColShipping"]</th>
+                        <th class="px-4 py-3 text-start">@Loc["Orders_ColStatus"]</th>
+                        <th class="px-4 py-3 text-end">@Loc["Orders_ColTotal"]</th>
+                        <th class="px-4 py-3 text-end whitespace-nowrap">@Loc["Orders_ColActions"]</th>
+                    </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800">
+                    @foreach (var order in AdminFilteredOrders())
+                    {
+                        <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
+                            <td class="px-4 py-3 align-top text-xs text-slate-500 dark:text-slate-400"><code>@order.CustomerId</code></td>
+                            <td class="px-4 py-3 align-top font-semibold text-slate-900 dark:text-white">@order.OrderName</td>
+                            <td class="px-4 py-3 align-top">@($"{order.ShippingAddress.FirstName} {order.ShippingAddress.LastName}".Trim())</td>
+                            <td class="hidden px-4 py-3 align-top text-xs text-slate-600 dark:text-slate-300 2xl:table-cell">@order.ShippingAddress.EmailAddress</td>
+                            <td class="hidden px-4 py-3 align-top text-xs text-slate-600 dark:text-slate-400 2xl:table-cell">@order.ShippingAddress.AddressLine</td>
+                            <td class="px-4 py-3 align-top"><Badge Variant="@BadgeVariant(order.Status)">@StatusLabel(order.Status)</Badge></td>
+                            <td class="px-4 py-3 align-top text-end font-semibold" dir="ltr">@CurrencyDisplay.Format(order.TotalPrice)</td>
+                            <td class="px-4 py-3 align-top text-end">
+                                <Button Variant="outline" Size="sm" Type="button" OnClick="@(_ => OpenDetails(order))">@Loc["Orders_View"]</Button>
+                            </td>
+                        </tr>
+                        @if (order.OrderItems.Count > 0)
+                        {
+                            <tr class="bg-slate-50/55 dark:bg-slate-950/45">
+                                <td colspan="8" class="px-4 pb-4 pt-2">
+                                    <details class="group rounded-3xl border border-slate-200/70 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/40">
+                                        <summary class="cursor-pointer text-xs font-semibold text-slate-600 underline-offset-2 hover:text-slate-900 group-open:no-underline dark:text-slate-300 dark:hover:text-white">
+                                            @string.Format(CultureInfo.CurrentCulture, Loc["Orders_LineItemsSummary"], order.OrderItems.Count)
+                                        </summary>
+                                        <div class="mt-3 overflow-x-auto">
+                                            <table class="min-w-full text-xs">
+                                                <thead class="text-left uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                                <tr>
+                                                    <th class="pb-2 pe-6">@Loc["Orders_ColProduct"]</th>
+                                                    <th class="pb-2 pe-6 text-end">@Loc["Orders_ColQty"]</th>
+                                                    <th class="pb-2 pe-6 text-end">@Loc["Orders_ColPrice"]</th>
+                                                    <th class="pb-2 text-end">@Loc["Orders_ColLine"]</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800">
+                                                @foreach (var line in order.OrderItems)
+                                                {
+                                                    <tr>
+                                                        <td class="py-2 pe-6">
+                                                            <div class="font-semibold text-slate-900 dark:text-white">@ProductTitle(line.ProductId)</div>
+                                                            <div class="mt-1 text-xs text-slate-500 dark:text-slate-400"><code class="break-all" dir="ltr">@line.ProductId</code></div>
+                                                        </td>
+                                                        <td class="py-2 pe-6 text-end">@line.Quantity</td>
+                                                        <td dir="ltr" class="py-2 pe-6 text-end text-slate-600 dark:text-slate-400">@CurrencyDisplay.Format(line.Price)</td>
+                                                        <td dir="ltr" class="py-2 text-end font-semibold text-slate-900 dark:text-white">@CurrencyDisplay.Format(line.Price * line.Quantity)</td>
+                                                    </tr>
+                                                }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </details>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </Card>
+    }
+    else
+    {
+        <div class="grid gap-4">
+            @foreach (var order in _orders.OrderByDescending(o => o.OrderName))
+            {
+                <Card Hoverable="true">
+                    <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                        <div class="min-w-0 space-y-2">
+                            <div class="flex flex-wrap items-start justify-between gap-3">
+                                <div class="min-w-0 flex-1 space-y-3">
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">@Loc["Orders_OrderNoLabel"]</p>
+                                        <h2 class="mt-1 text-lg font-semibold tracking-tight text-slate-900 dark:text-white" dir="ltr">#@order.Id.ToString("N")[..8].ToUpperInvariant()</h2>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">@Loc["Orders_OrderNameLabel"]</p>
+                                        <p class="mt-1 text-base font-medium text-slate-900 dark:text-white">@order.OrderName</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">@Loc["Orders_FieldOrderId"]</span>
+                                        <code class="mt-1 block break-all text-sm text-slate-800 dark:text-slate-100" dir="ltr">@order.Id</code>
+                                    </div>
+                                </div>
+                                <Badge Variant="@BadgeVariant(order.Status)">@StatusLabel(order.Status)</Badge>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">
+                                @($"{order.ShippingAddress.FirstName} {order.ShippingAddress.LastName}".Trim())
+                            </p>
+                            @if (!string.IsNullOrWhiteSpace(order.ShippingAddress.AddressLine))
+                            {
+                                <p class="text-muted-custom text-sm">@order.ShippingAddress.AddressLine</p>
+                            }
+                        </div>
+                        <div class="flex shrink-0 flex-col items-start gap-2 md:items-end">
+                            <p dir="ltr" class="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">@CurrencyDisplay.Format(order.TotalPrice)</p>
+                            @if (order.OrderItems.Count > 0)
+                            {
+                                <Button Variant="outline" Size="sm" Type="button" OnClick="@(_ => ToggleCustomerExpand(order.Id))">
+                                    @(CustomerExpanded(order.Id) ? Loc["Orders_HideLineItems"] : Loc["Orders_ShowLineItems"])
+                                </Button>
+                            }
+                        </div>
+                    </div>
+
+                    @if (CustomerExpanded(order.Id) && order.OrderItems.Count > 0)
+                    {
+                        <div class="mt-6 border-t border-slate-200/80 pt-5 dark:border-slate-700/70">
+                            <div class="grid gap-3 sm:grid-cols-2">
+                                @foreach (var line in order.OrderItems)
+                                {
+                                    <div class="rounded-3xl bg-slate-50/70 p-4 text-sm dark:bg-slate-900/35">
+                                        <div class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">@Loc["Orders_ColProduct"]</div>
+                                        <div class="mt-1 font-semibold text-slate-900 dark:text-white">@ProductTitle(line.ProductId)</div>
+                                        <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                                            <span class="font-medium">@Loc["Orders_LineProductId"]</span>
+                                            <code class="ms-1 break-all text-slate-600 dark:text-slate-300" dir="ltr">@line.ProductId</code>
+                                        </div>
+                                        <div class="mt-3 flex justify-between gap-4 text-sm text-slate-600 dark:text-slate-400">
+                                            <span>@string.Format(CultureInfo.CurrentCulture, Loc["Orders_QtyLabel"], line.Quantity)</span>
+                                            <span dir="ltr" class="font-semibold text-slate-900 dark:text-white">@CurrencyDisplay.Format(line.Price) @Loc["Orders_EachSuffix"]</span>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </Card>
+            }
+        </div>
+    }
+</div>
+
+@if (_detailOrder is not null)
+{
+    var d = _detailOrder;
+    <Modal IsOpen="true"
+           IsOpenChanged="OnModalOpenChanged"
+           Title="@string.Format(CultureInfo.CurrentCulture, Loc["Orders_ModalTitle"], d.OrderName)"
+           Size="lg">
+        <ChildContent>
+            <dl class="grid gap-4 sm:grid-cols-2">
+                <div class="rounded-2xl bg-slate-50/70 p-4 text-sm dark:bg-slate-900/45">
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">@Loc["Orders_FieldOrderId"]</dt>
+                    <dd class="mt-1"><code>@d.Id</code></dd>
+                </div>
+                <div class="rounded-2xl bg-slate-50/70 p-4 text-sm dark:bg-slate-900/45">
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">@Loc["Orders_FieldCustomerId"]</dt>
+                    <dd class="mt-1"><code>@d.CustomerId</code></dd>
+                </div>
+                <div class="rounded-2xl bg-slate-50/70 p-4 text-sm dark:bg-slate-900/45">
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">@Loc["Orders_FieldStatus"]</dt>
+                    <dd class="mt-2">
+                        @if (IsAdmin)
+                        {
+                            @if (!string.IsNullOrEmpty(_modalStatusError))
+                            {
+                                <p class="mb-2 text-sm text-red-600 dark:text-red-400">@_modalStatusError</p>
+                            }
+                            <InputSelect TValue="OrderStatus" @bind-Value="_modalStatusEdit" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none ring-primary-500/30 focus:ring-4 dark:border-slate-700 dark:bg-slate-950 dark:text-white">
+                                @foreach (var st in Enum.GetValues<OrderStatus>())
+                                {
+                                    <option value="@st">@StatusLabel(st)</option>
+                                }
+                            </InputSelect>
+                            <Button Variant="primary" Size="sm" Type="button" Class="mt-3" Loading="@_statusSaving" Disabled="@(_statusSaving || _modalStatusEdit == d.Status)" OnClick="SaveOrderStatusAsync">
+                                @Loc["Orders_SaveStatus"]
+                            </Button>
+                        }
+                        else
+                        {
+                            <Badge Variant="@BadgeVariant(d.Status)">@StatusLabel(d.Status)</Badge>
+                        }
+                    </dd>
+                </div>
+                <div class="rounded-2xl bg-slate-50/70 p-4 text-sm dark:bg-slate-900/45">
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">@Loc["Orders_FieldTotal"]</dt>
+                    <dd dir="ltr" class="mt-1 text-xl font-semibold text-slate-900 dark:text-white">@CurrencyDisplay.Format(d.TotalPrice)</dd>
+                </div>
+            </dl>
+
+            <div class="mt-8 grid gap-6 lg:grid-cols-2">
+                <div class="space-y-3">
+                    <h3 class="text-sm font-semibold text-slate-900 dark:text-white">@Loc["Orders_SectionShipping"]</h3>
+                    @RenderAddress(d.ShippingAddress)
+                </div>
+                <div class="space-y-3">
+                    <h3 class="text-sm font-semibold text-slate-900 dark:text-white">@Loc["Orders_SectionBilling"]</h3>
+                    @RenderAddress(d.BillingAddress)
+                </div>
+            </div>
+
+            @* <div class="mt-8 space-y-3">
+                <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Payment</h3>
+                <dl class="grid gap-4 sm:grid-cols-2 text-sm">
+                    <div><dt class="text-xs uppercase tracking-wide text-slate-500">Card name</dt><dd>@DisplayOrDash(d.Payment.CardName)</dd></div>
+                    <div><dt class="text-xs uppercase tracking-wide text-slate-500">Method</dt><dd>@PaymentMethodLabel(d.Payment.PaymentMethod)</dd></div>
+                    <div class="sm:col-span-2"><dt class="text-xs uppercase tracking-wide text-slate-500">Card number</dt><dd><code>@MaskCardNumber(d.Payment.CardNumber)</code></dd></div>
+                    <div><dt class="text-xs uppercase tracking-wide text-slate-500">Expiry</dt><dd>@DisplayOrDash(d.Payment.Expiration)</dd></div>
+                    <div><dt class="text-xs uppercase tracking-wide text-slate-500">CVV</dt><dd>@MaskCvv(d.Payment.Cvv)</dd></div>
+                </dl>
+            </div> *@
+
+            @if (d.OrderItems.Count == 0)
+            {
+                <p class="mt-8 text-muted-custom text-sm">@Loc["Orders_NoLineItems"]</p>
+            }
+            else
+            {
+                <div class="mt-8 overflow-hidden rounded-3xl border border-slate-200/70 dark:border-slate-800">
+                    <table class="min-w-full divide-y divide-slate-200/70 text-sm dark:divide-slate-800">
+                        <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-900/55 dark:text-slate-400">
+                        <tr>
+                            <th class="px-4 py-3 text-start">@Loc["Orders_ColProduct"]</th>
+                            <th class="px-4 py-3 text-end">@Loc["Orders_ColQty"]</th>
+                            <th class="px-4 py-3 text-end">@Loc["Orders_ColUnit"]</th>
+                            <th class="px-4 py-3 text-end">@Loc["Orders_ColLine"]</th>
+                        </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                        @foreach (var line in d.OrderItems)
+                        {
+                            <tr>
+                                <td class="px-4 py-3">
+                                    <div class="font-medium text-slate-900 dark:text-white">@ProductTitle(line.ProductId)</div>
+                                    <div class="mt-1 text-xs text-slate-500 dark:text-slate-400"><code class="break-all" dir="ltr">@line.ProductId</code></div>
+                                </td>
+                                <td class="px-4 py-3 text-end">@line.Quantity</td>
+                                <td dir="ltr" class="px-4 py-3 text-end">@CurrencyDisplay.Format(line.Price)</td>
+                                <td dir="ltr" class="px-4 py-3 text-end font-semibold">@CurrencyDisplay.Format(line.Price * line.Quantity)</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </ChildContent>
+        <Footer>
+            <Button Variant="secondary" Type="button" OnClick="@(_ => CloseDetails())">@Loc["Catalog_CloseAria"]</Button>
+        </Footer>
+    </Modal>
+}
+
+@code {
+    private readonly HashSet<Guid> _customerExpanded = new();
+
+    private IReadOnlyList<OrderModel> _orders = Array.Empty<OrderModel>();
+    private bool _loading = true;
+    private string? _loadError;
+    private long? _totalCount;
+    private OrderModel? _detailOrder;
+    private OrderStatus _modalStatusEdit;
+    private bool _statusSaving;
+    private string? _modalStatusError;
+
+    private string _filterText = string.Empty;
+
+    private string _statusFilter = string.Empty;
+
+    private Dictionary<Guid, string> _productNames = new();
+
+    private const int PageSize = 1000;
+
+    private bool IsAdmin => CurrentUser.IsInRole(Roles.Admin);
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadOrdersAsync();
+    }
+
+    private async Task LoadOrdersAsync()
+    {
+        _loading = true;
+        StateHasChanged();
+        try
+        {
+            _loadError = null;
+            if (IsAdmin)
+            {
+                var response = await OrderingService.GetOrders(0, PageSize);
+                var page = response.Orders;
+                _orders = page?.Data?.ToList() ?? new List<OrderModel>();
+                _totalCount = page?.Count;
+            }
+            else
+            {
+                var customerId = CurrentUser.UserGuidOrEmpty;
+                if (customerId == Guid.Empty)
+                {
+                    _loadError = Loc["Orders_ErrorAccountId"];
+                    return;
+                }
+
+                var customerResponse = await OrderingService.GetOrdersByCustomer(customerId);
+                _orders = customerResponse.Orders?.ToList() ?? new List<OrderModel>();
+            }
+
+            await HydrateProductNamesFromCatalogAsync();
+        }
+        catch (Exception ex)
+        {
+            _loadError = IsAdmin
+                ? string.Format(CultureInfo.CurrentCulture, Loc["Orders_ErrorLoadAdmin"], ex.Message)
+                : string.Format(CultureInfo.CurrentCulture, Loc["Orders_ErrorLoadCustomer"], ex.Message);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private bool CustomerExpanded(Guid id) => _customerExpanded.Contains(id);
+
+    private void ToggleCustomerExpand(Guid id)
+    {
+        if (!_customerExpanded.Add(id))
+            _customerExpanded.Remove(id);
+    }
+
+    private IEnumerable<OrderModel> AdminFilteredOrders()
+    {
+        IEnumerable<OrderModel> q = _orders;
+
+        if (Enum.TryParse<OrderStatus>(_statusFilter, ignoreCase: true, out var parsed))
+            q = q.Where(o => o.Status == parsed);
+
+        var f = _filterText.Trim().ToLowerInvariant();
+        if (!string.IsNullOrEmpty(f))
+        {
+            q = q.Where(o =>
+                o.OrderName.ToLowerInvariant().Contains(f)
+                || o.CustomerId.ToString().ToLowerInvariant().Contains(f)
+                || $"{o.ShippingAddress.FirstName} {o.ShippingAddress.LastName}".ToLowerInvariant().Contains(f)
+                || (o.ShippingAddress.EmailAddress ?? "").ToLowerInvariant().Contains(f));
+        }
+
+        return q.OrderByDescending(o => o.OrderName).ToArray();
+    }
+
+    private string ProductTitle(Guid productId) =>
+        _productNames.TryGetValue(productId, out var title) && !string.IsNullOrWhiteSpace(title)
+            ? title
+            : Loc["Orders_ProductNameUnknown"].Value;
+
+    private async Task HydrateProductNamesFromCatalogAsync()
+    {
+        var ids = _orders.SelectMany(o => o.OrderItems).Select(i => i.ProductId).Distinct().ToArray();
+        if (ids.Length == 0)
+        {
+            _productNames = new Dictionary<Guid, string>();
+            return;
+        }
+
+        try
+        {
+            var results = await Task.WhenAll(ids.Select(async id =>
+            {
+                try
+                {
+                    var r = await CatalogService.GetProduct(id);
+                    var n = r.Product?.Name;
+                    return (id, name: string.IsNullOrWhiteSpace(n) ? null : n);
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogDebug(ex, "Catalog lookup failed for product {ProductId}", id);
+                    return (id, name: (string?)null);
+                }
+            }));
+
+            _productNames = results
+                .Where(x => !string.IsNullOrWhiteSpace(x.name))
+                .ToDictionary(x => x.id, x => x.name!);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning(ex, "Failed to resolve product names for orders view.");
+            _productNames = new Dictionary<Guid, string>();
+        }
+    }
+
+    private Task OnModalOpenChanged(bool open)
+    {
+        if (!open)
+        {
+            _detailOrder = null;
+            _modalStatusError = null;
+        }
+        return Task.CompletedTask;
+    }
+
+    private void OpenDetails(OrderModel order)
+    {
+        _detailOrder = order;
+        _modalStatusEdit = order.Status;
+        _modalStatusError = null;
+    }
+
+    private void CloseDetails()
+    {
+        _detailOrder = null;
+        _modalStatusError = null;
+    }
+
+    private RenderFragment RenderAddress(AddressModel a) => builder =>
+    {
+        builder.OpenElement(0, "address");
+        builder.AddAttribute(1, "class", "rounded-3xl bg-slate-50/70 p-4 text-sm leading-relaxed text-slate-700 dark:bg-slate-900/35 dark:text-slate-200");
+        builder.OpenElement(2, "div");
+        builder.AddAttribute(3, "class", "font-semibold text-slate-900 dark:text-white");
+        builder.AddContent(4, $"{a.FirstName} {a.LastName}".Trim());
+        builder.CloseElement();
+        if (!string.IsNullOrWhiteSpace(a.EmailAddress))
+        {
+            builder.OpenElement(5, "div");
+            builder.AddAttribute(6, "class", "mt-2 text-muted-custom");
+            builder.AddContent(7, a.EmailAddress);
+            builder.CloseElement();
+        }
+        if (!string.IsNullOrWhiteSpace(a.AddressLine))
+        {
+            builder.OpenElement(8, "div");
+            builder.AddAttribute(9, "class", "mt-2");
+            builder.AddContent(10, a.AddressLine);
+            builder.CloseElement();
+        }
+        var locality = string.Join(", ",
+            new[] { a.State, a.ZipCode, a.Country }.Where(s => !string.IsNullOrWhiteSpace(s)));
+        if (!string.IsNullOrWhiteSpace(locality))
+        {
+            builder.OpenElement(11, "div");
+            builder.AddAttribute(12, "class", "mt-2 text-muted-custom");
+            builder.AddContent(13, locality);
+            builder.CloseElement();
+        }
+        builder.CloseElement();
+    };
+
+    private static string DisplayOrDash(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? "—" : value;
+
+    private static string MaskCardNumber(string? cardNumber)
+    {
+        if (string.IsNullOrWhiteSpace(cardNumber))
+            return "—";
+        var digits = new string(cardNumber.Where(char.IsDigit).ToArray());
+        if (digits.Length <= 4)
+            return new string('•', digits.Length);
+        return new string('•', digits.Length - 4) + digits[^4..];
+    }
+
+    private static string MaskCvv(string? cvv) =>
+        string.IsNullOrWhiteSpace(cvv) ? "—" : new string('•', cvv.Trim().Length);
+
+    private static string PaymentMethodLabel(int method) => method switch
+    {
+        1 => "Credit card",
+        2 => "Debit card",
+        3 => "PayPal",
+        _ => $"Other ({method})",
+    };
+
+    private async Task SaveOrderStatusAsync()
+    {
+        if (_detailOrder is null || !IsAdmin || _modalStatusEdit == _detailOrder.Status)
+            return;
+
+        _statusSaving = true;
+        _modalStatusError = null;
+        StateHasChanged();
+
+        try
+        {
+            var updated = _detailOrder with { Status = _modalStatusEdit };
+            var response = await OrderingService.UpdateOrderAsync(new OrderingUpdateOrderRequest(updated));
+            if (!response.IsSuccess)
+            {
+                _modalStatusError = Loc["Orders_StatusUpdateFailed"].Value;
+                return;
+            }
+
+            await LoadOrdersAsync();
+            _detailOrder = _orders.FirstOrDefault(o => o.Id == updated.Id);
+            if (_detailOrder is not null)
+                _modalStatusEdit = _detailOrder.Status;
+        }
+        catch (ApiException ex)
+        {
+            Logger.LogWarning(ex, "Update order status failed.");
+            _modalStatusError = Loc["Orders_StatusUpdateError"].Value;
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Unexpected error updating order status.");
+            _modalStatusError = Loc["Orders_StatusUpdateError"].Value;
+        }
+        finally
+        {
+            _statusSaving = false;
+            StateHasChanged();
+        }
+    }
+
+    private string StatusLabel(OrderStatus status) => status switch
+    {
+        OrderStatus.Draft => Loc["Orders_Status_Draft"].Value,
+        OrderStatus.Pending => Loc["Orders_Status_Pending"].Value,
+        OrderStatus.Completed => Loc["Orders_Status_Completed"].Value,
+        OrderStatus.Cancelled => Loc["Orders_Status_Cancelled"].Value,
+        _ => status.ToString(),
+    };
+
+    private static string BadgeVariant(OrderStatus status) => status switch
+    {
+        OrderStatus.Completed => "success",
+        OrderStatus.Pending => "warning",
+        OrderStatus.Cancelled => "danger",
+        OrderStatus.Draft => "neutral",
+        _ => "neutral",
+    };
+}

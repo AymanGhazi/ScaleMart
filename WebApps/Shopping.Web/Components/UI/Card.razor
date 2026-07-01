@@ -1,0 +1,33 @@
+<div class="@RootClass">
+    @if (Header is not null)
+    {
+        <div class="border-b border-slate-200/80 px-5 py-4 dark:border-slate-700/80">
+            @Header
+        </div>
+    }
+    <div class="@BodyClass">
+        @ChildContent
+    </div>
+    @if (Footer is not null)
+    {
+        <div class="border-t border-slate-200/80 bg-slate-50/60 px-5 py-4 dark:border-slate-700/80 dark:bg-slate-900/40">
+            @Footer
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public bool Hoverable { get; set; }
+    [Parameter] public bool Pad { get; set; } = true;
+    [Parameter] public RenderFragment? Header { get; set; }
+    [Parameter] public RenderFragment? Footer { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string RootClass => string.Join(' ', new[]
+    {
+        "overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-700/80 dark:bg-slate-900",
+        Hoverable ? "transition duration-200 hover:-translate-y-0.5 hover:shadow-card" : "",
+    }.Where(static s => !string.IsNullOrEmpty(s)));
+
+    private string BodyClass => Pad ? "p-5" : "p-0";
+}

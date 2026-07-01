@@ -1,0 +1,600 @@
+@page "/checkout"
+
+@attribute [Authorize(Policy = KeycloakPolicies.RequireCustomer)]
+
+@inject IBasketService BasketService
+@inject ILogger<CheckOut> Logger
+@inject NavigationManager Navigation
+@inject CurrentUser CurrentUser
+@inject IStringLocalizer<Strings> Loc
+
+<PageTitle>@Loc["Checkout_PageTitle"]</PageTitle>
+
+
+
+<section class="app-container px-4 py-8 sm:px-6 lg:px-8">
+
+    <EditForm Model="order" OnValidSubmit="SubmitCheckoutAsync" class="space-y-8">
+
+        <DataAnnotationsValidator/>
+
+
+
+        <Breadcrumbs Items="@_crumbs"/>
+
+
+
+        <div class="flex flex-wrap items-end justify-between gap-4">
+
+            <div>
+
+                <h1 class="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">@Loc["Checkout_Headline"]</h1>
+
+                <p class="mt-2 text-sm text-muted-custom">@Loc["Checkout_Subtitle"]</p>
+
+            </div>
+
+            <Badge Variant="info">@string.Format(Loc["Checkout_LinesBadge"], cart.Items.Count)</Badge>
+
+        </div>
+
+
+
+        <ValidationSummary class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-100"/>
+
+
+
+        <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-10 lg:items-start">
+
+            <div class="space-y-10 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-card dark:border-slate-700/80 dark:bg-slate-900">
+
+                <div>
+
+                    <h2 class="text-lg font-semibold text-slate-900 dark:text-white">@Loc["Checkout_Billing"]</h2>
+
+
+
+                    <div class="mt-6 grid gap-6 sm:grid-cols-2">
+
+                        <div>
+
+                            <label class="@Lbl" for="firstName">@Loc["Checkout_FirstName"]</label>
+
+                            <InputText id="firstName" @bind-Value="order.FirstName" class="@Ctrl" maxlength="50"/>
+
+                            <ValidationMessage For="@(() => order.FirstName)" class="mt-1 text-xs text-red-600 dark:text-red-400"/>
+
+                        </div>
+
+                        <div>
+
+                            <label class="@Lbl" for="lastName">@Loc["Checkout_LastName"]</label>
+
+                            <InputText id="lastName" @bind-Value="order.LastName" class="@Ctrl" maxlength="50"/>
+
+                            <ValidationMessage For="@(() => order.LastName)" class="mt-1 text-xs text-red-600 dark:text-red-400"/>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="mt-6">
+
+                        <label class="@Lbl" for="username">@Loc["Checkout_Username"]</label>
+
+                        <div class="relative mt-2">
+
+                            <span class="pointer-events-none absolute inset-y-0 flex items-start pt-3 ps-3 text-slate-400">@@</span>
+
+                            <InputText id="username" @bind-Value="order.UserName" class="@($"{Ctrl} ps-10")" maxlength="100"/>
+
+                        </div>
+
+                        <ValidationMessage For="@(() => order.UserName)" class="mt-1 text-xs text-red-600 dark:text-red-400"/>
+
+                    </div>
+
+
+
+                    <div class="mt-6">
+
+                        <label class="@Lbl" for="email">@Loc["Checkout_Email"]</label>
+
+                        <InputText id="email" type="email" @bind-Value="order.EmailAddress" class="@Ctrl" maxlength="50"/>
+
+                        <ValidationMessage For="@(() => order.EmailAddress)" class="mt-1 text-xs text-red-600 dark:text-red-400"/>
+
+                    </div>
+
+
+
+                    <div class="mt-6">
+
+                        <label class="@Lbl" for="address">@Loc["Checkout_Street"]</label>
+
+                        <InputText id="address" @bind-Value="order.AddressLine" class="@Ctrl" maxlength="180"/>
+
+                        <ValidationMessage For="@(() => order.AddressLine)" class="mt-1 text-xs text-red-600 dark:text-red-400"/>
+
+                    </div>
+
+
+
+                    <div class="mt-6 grid gap-6 md:grid-cols-12">
+
+                        <div class="md:col-span-5">
+
+                            <label class="@Lbl" for="country">@Loc["Checkout_Country"]</label>
+
+                            <InputSelect id="country" @bind-Value="order.Country" class="@Ctrl">
+
+                                <option value="">@Loc["Checkout_CountryChoose"]</option>
+
+                                <option value="United States">@Loc["Checkout_CountryUS"]</option>
+
+                            </InputSelect>
+
+                            <ValidationMessage For="@(() => order.Country)" class="mt-1 text-xs text-red-600 dark:text-red-400"/>
+
+                        </div>
+
+                        <div class="md:col-span-4">
+
+                            <label class="@Lbl" for="state">@Loc["Checkout_State"]</label>
+
+                            <InputSelect id="state" @bind-Value="order.State" class="@Ctrl">
+
+                                <option value="">@Loc["Checkout_CountryChoose"]</option>
+
+                                <option value="California">@Loc["Checkout_StateCalifornia"]</option>
+
+                            </InputSelect>
+
+                            <ValidationMessage For="@(() => order.State)" class="mt-1 text-xs text-red-600 dark:text-red-400"/>
+
+                        </div>
+
+                        <div class="md:col-span-3">
+
+                            <label class="@Lbl" for="zip">@Loc["Checkout_ZIP"]</label>
+
+                            <InputText id="zip" @bind-Value="order.ZipCode" class="@Ctrl" maxlength="5" inputmode="text"/>
+
+                            <ValidationMessage For="@(() => order.ZipCode)" class="mt-1 text-xs text-red-600 dark:text-red-400"/>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="border-t border-dashed border-slate-200/70 pt-8 dark:border-slate-700">
+
+                    <h2 class="text-lg font-semibold text-slate-900 dark:text-white">@Loc["Checkout_Payment"]</h2>
+
+                    <div class="mt-4 space-y-3">
+
+                        <label class="@PaymentOptionClass(1)">
+
+                            <input type="radio" class="mt-1" name="pm" checked="@(order.PaymentMethod == 1)" @onclick="@(() => order.PaymentMethod = 1)"/>
+
+                            <span>
+
+                                <span class="font-semibold text-slate-900 dark:text-white">@Loc["Checkout_CreditCard"]</span>
+
+                                <span class="mt-1 block text-xs text-muted-custom">@Loc["Checkout_CreditCard_Sub"]</span>
+
+                            </span>
+
+                        </label>
+
+                 @*        <label class="@PaymentOptionClass(2)">
+
+                            <input type="radio" class="mt-1" name="pm" checked="@(order.PaymentMethod == 2)" @onclick="@(() => order.PaymentMethod = 2)"/>
+
+                            <span>
+
+                                <span class="font-semibold text-slate-900 dark:text-white">@Loc["Checkout_DebitCard"]</span>
+
+                                <span class="mt-1 block text-xs text-muted-custom">@Loc["Checkout_DebitCard_Sub"]</span>
+
+                            </span>
+
+                        </label>
+
+                        <label class="@PaymentOptionClass(3)">
+
+                            <input type="radio" class="mt-1" name="pm" checked="@(order.PaymentMethod == 3)" @onclick="@(() => order.PaymentMethod = 3)"/>
+
+                            <span>
+
+                                <span class="font-semibold text-slate-900 dark:text-white">@Loc["Checkout_Paypal"]</span>
+
+                                <span class="mt-1 block text-xs text-muted-custom">@Loc["Checkout_Paypal_Sub"]</span>
+
+                            </span>
+
+                        </label> *@
+
+                    </div>
+
+
+
+                    <div class="mt-6 grid gap-6 sm:grid-cols-2">
+
+                        <div>
+
+                            <label class="@Lbl" for="cc-name">@Loc["Checkout_CardName"]</label>
+
+                            <InputText id="cc-name" @bind-Value="order.CardName" class="@Ctrl" maxlength="50"/>
+
+                            <ValidationMessage For="@(() => order.CardName)" class="mt-1 text-xs text-red-600 dark:text-red-400"/>
+
+                        </div>
+
+                        <div>
+
+                            <label class="@Lbl" for="cc-number">@Loc["Checkout_CardNumber"]</label>
+
+                            <InputText id="cc-number" @bind-Value="order.CardNumber" class="@Ctrl" maxlength="24" inputmode="numeric" autocomplete="cc-number"/>
+
+                            <ValidationMessage For="@(() => order.CardNumber)" class="mt-1 text-xs text-red-600 dark:text-red-400"/>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="mt-6 grid gap-6 sm:grid-cols-2">
+
+                        <div>
+
+                            <label class="@Lbl" for="cc-expiration">@Loc["Checkout_Expiry"]</label>
+
+                            <InputText id="cc-expiration" class="@Ctrl" maxlength="5"
+                                       placeholder="@Loc["Checkout_ExpiryPlaceholder"]"
+                                       inputmode="numeric" autocomplete="cc-exp" dir="ltr"
+                                       Value="@order.Expiration"
+                                       ValueChanged="OnExpirationChanged"
+                                       ValueExpression="@(() => order.Expiration)"/>
+
+                            <p class="mt-1 text-[11px] text-muted-custom">@Loc["Checkout_ExpiryHint"]</p>
+
+                            <ValidationMessage For="@(() => order.Expiration)" class="mt-1 text-xs text-red-600 dark:text-red-400"/>
+
+                        </div>
+
+                        <div>
+
+                            <label class="@Lbl" for="cc-cvv">@Loc["Checkout_CVV"]</label>
+
+                            <InputText id="cc-cvv" @bind-Value="order.CVV" class="@Ctrl"
+
+                                       maxlength="3" pattern="\d{3}" inputmode="numeric"
+
+                                       title="3 digits" autocomplete="cc-csc"/>
+
+                            <ValidationMessage For="@(() => order.CVV)" class="mt-1 text-xs text-red-600 dark:text-red-400"/>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="flex flex-wrap gap-3 border-t border-slate-100 pt-8 dark:border-slate-800 lg:hidden">
+
+                    <Button Variant="outline" Size="lg" Type="button" Href="/cart">@Loc["Checkout_BackToBag"]</Button>
+
+                    <Button Variant="primary" Type="submit" Size="lg" Loading="@_submitting" Disabled="@_submitting">
+
+                        @Loc["Checkout_PlaceOrder"]
+
+                    </Button>
+
+                </div>
+
+            </div>
+
+
+
+            <aside class="mt-8 space-y-4 lg:sticky lg:top-28 lg:mt-0">
+
+                <Card Hoverable="false">
+
+                    <ChildContent>
+
+                        <div class="flex items-center justify-between gap-3">
+
+                            <div>
+
+                                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-muted-custom">@Loc["Checkout_OrderPulse"]</p>
+
+                                <p class="text-lg font-semibold text-slate-900 dark:text-white">@Loc["Checkout_StickySummary"]</p>
+
+                            </div>
+
+                            <Badge Variant="neutral">@cart.Items.Count</Badge>
+
+                        </div>
+
+                        <ul class="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
+
+                            @foreach (var item in cart.Items)
+
+                            {
+
+                                <li class="flex gap-3 py-3">
+
+                                    <div class="min-w-0 flex-1">
+
+                                        <p class="truncate font-semibold text-slate-900 dark:text-white">@item.ProductName</p>
+
+                                        <p class="text-xs text-muted-custom">@string.Format(Loc["Checkout_Qty"], item.Quantity)</p>
+
+                                    </div>
+
+                                    <p dir="ltr" class="shrink-0 text-sm font-bold text-slate-900 dark:text-white">@CurrencyDisplay.Format(item.Price * item.Quantity)</p>
+
+                                </li>
+
+                            }
+
+                            <li class="flex justify-between px-2 pt-4 text-base font-semibold text-slate-900 dark:text-white">
+
+                                <span>@Loc["Checkout_Total"]</span>
+
+                                <span dir="ltr">@CurrencyDisplay.Format(cart.TotalPrice)</span>
+
+                            </li>
+
+                        </ul>
+
+
+
+                        <PromotionCodeSection UserName="@CurrentUser.UserName"
+
+
+                                              Cart="cart"
+
+
+                                              OnChanged="@ReloadCheckoutCartAsync"/>
+
+
+
+                        <div class="mt-6 hidden lg:block">
+
+                            <Button Variant="primary" Type="submit" Size="lg" Block="true" Loading="@_submitting" Disabled="@_submitting">
+
+                                @string.Format(Loc["Checkout_CheckoutButton"], CurrencyDisplay.Format(cart.TotalPrice))
+
+                            </Button>
+
+                            <Button Variant="ghost" Size="sm" Block="true" Type="button" Href="/cart">
+
+                                @Loc["Checkout_EditBag"]
+
+                            </Button>
+
+                        </div>
+
+                    </ChildContent>
+
+                </Card>
+
+
+
+                <p class="rounded-3xl bg-slate-900/95 p-5 text-[11px] leading-relaxed text-white/75 dark:bg-black">
+
+                    @Loc["Checkout_PciNote"]
+
+                </p>
+
+            </aside>
+
+        </div>
+
+    </EditForm>
+
+</section>
+
+
+
+@code {
+
+    private const string Ctrl =
+
+        "mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-inner outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/30 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100";
+
+
+
+    private const string Lbl =
+
+        "block text-xs font-semibold uppercase tracking-wide text-muted-custom";
+
+
+
+    private IReadOnlyList<Breadcrumbs.BreadcrumbItem> _crumbs = [];
+
+
+
+    private bool _submitting;
+
+    private ShoppingCartModel cart = new();
+
+    private BasketCheckoutModel order = new()
+
+    {
+
+        FirstName = "",
+
+        LastName = "",
+
+        UserName = "",
+
+        EmailAddress = "",
+
+        AddressLine = "",
+
+        Country = "",
+
+        State = "",
+
+        ZipCode = "",
+
+        CardName = "",
+
+        CardNumber = "",
+
+        Expiration = "",
+
+        CVV = "",
+
+        PaymentMethod = 1
+
+    };
+
+
+
+    protected override async Task OnInitializedAsync()
+
+    {
+
+        _crumbs =
+        [
+            new(Loc["Nav_Home"], "/"),
+            new(Loc["Nav_Cart"], "/cart"),
+            new(Loc["Checkout_Crumb"], null),
+        ];
+
+        cart = await BasketService.LoadUserBasket(CurrentUser.UserName);
+
+        cart.Items ??= [];
+
+        order.UserName = CurrentUser.UserName;
+
+        order.EmailAddress = CurrentUser.Email;
+
+    }
+
+
+
+    private async Task ReloadCheckoutCartAsync()
+
+    {
+
+        cart = await BasketService.LoadUserBasket(CurrentUser.UserName);
+
+        cart.Items ??= [];
+
+        StateHasChanged();
+
+    }
+
+
+
+    private Task OnExpirationChanged(string? value)
+
+    {
+
+        order.Expiration = FormatExpiryMmYy(value);
+
+        return Task.CompletedTask;
+
+    }
+
+
+
+    private static string FormatExpiryMmYy(string? input)
+
+    {
+
+        var digits = string.Concat((input ?? "").Where(char.IsDigit));
+
+        if (digits.Length == 0)
+
+            return "";
+
+        if (digits.Length <= 2)
+
+            return digits;
+
+        return digits[..2] + "/" + digits[2..Math.Min(4, digits.Length)];
+
+    }
+
+
+
+    private string PaymentOptionClass(int pm)
+
+    {
+
+        const string baseCls = "flex cursor-pointer gap-3 rounded-2xl border border-slate-200/70 px-4 py-3 dark:border-slate-700";
+
+        const string on = "border-primary-500 bg-primary-50/40 dark:border-primary-500/60 dark:bg-primary-900/50";
+
+        return order.PaymentMethod == pm ? $"{baseCls} {on}" : baseCls;
+
+    }
+
+
+
+    private async Task SubmitCheckoutAsync()
+
+    {
+
+        if (_submitting) return;
+
+
+
+        _submitting = true;
+
+        StateHasChanged();
+
+
+
+        try
+
+        {
+
+            Logger.LogInformation("Checkout button clicked");
+
+            cart = await BasketService.LoadUserBasket(CurrentUser.UserName);
+
+            cart.Items ??= [];
+
+            order.CustomerId = CurrentUser.UserGuidOrEmpty;
+
+            order.UserName = cart.UserName;
+
+            order.TotalPrice = cart.TotalPrice;
+
+
+
+            await BasketService.CheckoutBasket(new CheckoutBasketRequest(order));
+
+
+
+            Navigation.NavigateTo("/confirmation/order");
+
+        }
+
+        finally
+
+        {
+
+            _submitting = false;
+
+        }
+
+    }
+
+}
+

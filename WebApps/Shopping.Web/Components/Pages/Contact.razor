@@ -1,0 +1,171 @@
+@page "/contact"
+@attribute [AllowAnonymous]
+@using System.ComponentModel.DataAnnotations
+@using Shopping.Web.Models
+@inject NavigationManager Navigation
+@inject IConfiguration Configuration
+@inject IJSRuntime JsRuntime
+@inject IStringLocalizer<Strings> Loc
+
+<PageTitle>@Loc["Contact_PageTitle"]</PageTitle>
+
+<section class="app-container space-y-8 px-4 py-10 sm:px-6 lg:px-8">
+    <header class="rounded-3xl border border-slate-200/70 bg-gradient-to-br from-primary-600/10 via-white to-blue-50 px-6 py-12 text-center shadow-sm dark:border-slate-700 dark:from-primary-500/10 dark:via-slate-900 dark:to-slate-950 sm:px-10">
+        <p class="text-xs font-semibold uppercase tracking-[0.35em] text-primary-700 dark:text-primary-300">@Loc["Contact_Kicker"]</p>
+        <h1 class="mt-4 text-balance text-4xl font-semibold text-slate-900 dark:text-white">@Loc["Contact_Headline"]</h1>
+        <p class="mx-auto mt-4 max-w-2xl text-slate-600 dark:text-slate-300">
+            @Loc["Contact_Subtitle"]
+        </p>
+    </header>
+
+    <Breadcrumbs Items="@Crumbs"/>
+
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <Card Hoverable="false">
+            <Header>
+                <div class="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
+                    <Icon Name="mail" class="h-5 w-5 text-primary-600"/> @Loc["Contact_Compose"]
+                </div>
+            </Header>
+            <ChildContent>
+                @if (!string.IsNullOrEmpty(_configError))
+                {
+                    <div class="mb-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-100" role="alert">@_configError</div>
+                }
+                @if (_mailtoOpened)
+                {
+                    <div class="mb-4 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950 dark:border-sky-900/50 dark:bg-sky-950/30 dark:text-sky-50">
+                        <p>@Loc["Contact_MailOpened_Lead"]</p>
+                        <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <span>@Loc["Contact_MailOpened_BeforeMailLink"]</span>
+                            <a class="font-semibold underline" dir="ltr" href="mailto:@_recipientDisplay">@_recipientDisplay</a>
+                        </p>
+                    </div>
+                }
+
+                <EditForm Model="_model" OnValidSubmit="SubmitContactAsync" class="space-y-5">
+                    <DataAnnotationsValidator/>
+                    <ValidationSummary class="rounded-2xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-100"/>
+                    <div>
+                        <label class="@Lbl" for="name">@Loc["Contact_Label_Name"]</label>
+                        <InputText id="name" class="@Ctrl" placeholder="@Loc["Contact_Placeholder_Name"]" @bind-Value="_model.Name" maxlength="@OrderingValidation.CustomerDisplayNameMaxLength" disabled="@_mailtoOpened"/>
+                        <ValidationMessage For="@(() => _model.Name)" class="mt-1 text-xs text-red-600"/>
+                    </div>
+                    <div>
+                        <label class="@Lbl" for="email">@Loc["Contact_Label_Email"]</label>
+                        <InputText id="email" type="email" class="@Ctrl" placeholder="@Loc["Contact_Placeholder_Email"]" @bind-Value="_model.Email" maxlength="@OrderingValidation.CustomerEmailMaxLength" disabled="@_mailtoOpened"/>
+                        <p class="mt-1 text-[11px] text-muted-custom">@Loc["Contact_Helper_EmailPrivacy"]</p>
+                        <ValidationMessage For="@(() => _model.Email)" class="mt-1 text-xs text-red-600"/>
+                    </div>
+                    <div>
+                        <label class="@Lbl" for="message">@Loc["Contact_Label_Message"]</label>
+                        <InputTextArea id="message" class="@($"{Ctrl} min-h-[10rem]")" rows="6" @bind-Value="_model.Message" maxlength="2000" disabled="@_mailtoOpened"/>
+                        <ValidationMessage For="@(() => _model.Message)" class="mt-1 text-xs text-red-600"/>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <Button Variant="primary" Type="submit" Disabled="@_mailtoOpened">@Loc["Contact_Button_OpenMail"]</Button>
+                        @if (_mailtoOpened)
+                        {
+                            <Button Variant="outline" Type="button" Href="/">@Loc["Contact_Button_BackHome"]</Button>
+                        }
+                    </div>
+                    <p class="text-xs text-muted-custom">@Loc["Contact_ClientSendNote"]</p>
+                </EditForm>
+            </ChildContent>
+        </Card>
+
+        <aside class="space-y-4">
+            <Card Hoverable="true">
+                <ChildContent>
+                    <p class="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
+                        <Icon Name="map-pin" class="h-4 w-4 text-emerald-500"/> @Loc["Contact_StudioTitle"]
+                    </p>
+                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-300">@Loc["Contact_Address_Line1"]</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300">@Loc["Contact_Address_Line2"]</p>
+                    <hr class="my-4 border-slate-100 dark:border-slate-800"/>
+                    <p class="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200" dir="ltr">
+                        <Icon Name="mail" class="h-4 w-4 shrink-0"/> @Loc["Contact_Email_Line"]
+                    </p>
+                    <p class="mt-2 flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200" dir="ltr">
+                        <Icon Name="phone" class="h-4 w-4 shrink-0"/> @Loc["Contact_Phone_Line"]
+                    </p>
+                </ChildContent>
+            </Card>
+        </aside>
+    </div>
+</section>
+
+@code {
+    private const string Ctrl =
+        "mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-50";
+
+    private const string Lbl = "text-xs font-semibold uppercase tracking-wide text-muted-custom";
+
+    private IReadOnlyList<Breadcrumbs.BreadcrumbItem> Crumbs =>
+    [
+        new(Loc["Breadcrumb_Home"], "/"),
+        new(Loc["Nav_Contact"], null),
+    ];
+
+    private readonly ContactFormModel _model = new();
+    private string? _configError;
+    private bool _mailtoOpened;
+    private string _recipientDisplay = "";
+
+    private async Task SubmitContactAsync()
+    {
+        _configError = null;
+
+        var recipient = Configuration["Contact:RecipientEmail"]?.Trim();
+        if (string.IsNullOrWhiteSpace(recipient))
+        {
+            _configError = Loc["Contact_Config_NoRecipient"].Value;
+            return;
+        }
+
+        var prefix = Configuration["Contact:SubjectPrefix"]?.Trim();
+        if (string.IsNullOrEmpty(prefix))
+            prefix = Loc["Contact_Subject_DefaultPrefix"].Value;
+
+        var subject = $"{prefix}: {_model.Name}";
+        var body =
+            $"{Loc["Contact_Label_Name"]}: {_model.Name}\r\n" +
+            $"{Loc["Contact_Label_Email"]}: {_model.Email}\r\n\r\n" +
+            _model.Message;
+
+        var mailtoUrl =
+            "mailto:" + recipient +
+            "?subject=" + Uri.EscapeDataString(subject) +
+            "&body=" + Uri.EscapeDataString(body);
+
+        _recipientDisplay = recipient;
+
+        try
+        {
+            await JsRuntime.InvokeVoidAsync("contactInterop.navigateMailto", mailtoUrl);
+        }
+        catch (JSException)
+        {
+            Navigation.NavigateTo(mailtoUrl, forceLoad: true);
+        }
+
+        _mailtoOpened = true;
+    }
+
+    private sealed class ContactFormModel
+    {
+        [Required(ErrorMessage = "Name is required.")]
+        [StringLength(OrderingValidation.CustomerDisplayNameMaxLength)]
+        public string Name { get; set; } = "";
+
+        [Required(ErrorMessage = "Email is required.")]
+        [EmailAddress]
+        [StringLength(OrderingValidation.CustomerEmailMaxLength)]
+        public string Email { get; set; } = "";
+
+        [Required(ErrorMessage = "Message is required.")]
+        [StringLength(2000)]
+        public string Message { get; set; } = "";
+    }
+}

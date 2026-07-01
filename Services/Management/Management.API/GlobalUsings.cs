@@ -1,0 +1,12 @@
+global using System.IdentityModel.Tokens.Jwt;
+global using System.Security.Claims;
+global using Carter;
+global using MediatR;
+global using Mapster;
+global using FluentValidation;
+global using BuildingBlocks.CQRS;
+global using BuildingBlocks.Exceptions;
+global using BuildingBlocks.Exceptions.handler;
+global using BuildingBlocks.Keycloak;
+global using Management.API.Application.Abstractions;
+global using Management.API.Application.Dtos;

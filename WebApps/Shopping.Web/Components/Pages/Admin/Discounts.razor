@@ -1,0 +1,301 @@
+@page "/admin/discounts"
+@layout AdminLayout
+@attribute [Authorize(Policy = KeycloakPolicies.RequireAdmin)]
+@inject ICatalogService Catalog
+@inject DiscountGrpcCouponService DiscountService
+@inject IStringLocalizer<Strings> Loc
+
+<PageTitle>@Loc["Admin_Discounts_PageTitle"]</PageTitle>
+
+<section class="space-y-6 pb-28">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+            <h1 class="text-3xl font-semibold text-slate-900 dark:text-white">@Loc["Admin_Discounts_Headline"]</h1>
+            <p class="mt-2 max-w-3xl text-sm text-muted-custom">
+                @Loc["Admin_Discounts_Subtitle"]
+            </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+            @if (!_loading && _rows.Count > 0)
+            {
+                <Badge Variant="neutral">@_rows.Count products</Badge>
+                @if (_dirtyCount > 0)
+                {
+                    <Badge Variant="warning">@_dirtyCount unsaved</Badge>
+                }
+                <Button Variant="success" Size="sm" Type="button"
+                        Disabled="@(_bulkSaving || _dirtyCount == 0)"
+                        OnClick="SaveAllAsync">
+                    @(_bulkSaving ? "Saving…" : $"Save all ({_dirtyCount})")
+                </Button>
+            }
+            <Button Variant="primary" Size="sm" Type="button" Href="/admin/products/new">
+                <Icon Name="plus" class="h-4 w-4"/> @Loc["Admin_Discounts_NewProductBtn"]
+            </Button>
+        </div>
+    </div>
+
+    @if (_loadError is not null)
+    {
+        <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-100">@_loadError</div>
+    }
+    @if (_flash is not null)
+    {
+        <div class="rounded-2xl border px-4 py-3 text-sm @(_flashOk ? "border-emerald-200 bg-emerald-50 text-emerald-950 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-50" : "border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-50")">
+            @_flash
+        </div>
+    }
+
+    @if (_loading)
+    {
+        <div class="flex items-center gap-2 text-sm text-muted-custom">
+            <Icon Name="loader" class="h-4 w-4 animate-spin"/> Loading products…
+        </div>
+    }
+    else if (_rows.Count == 0)
+    {
+        <EmptyState Title="No products" Description="Seed the catalog before tuning discounts.">
+            <Leading><Icon Name="percent" class="h-9 w-9 text-amber-500"/></Leading>
+        </EmptyState>
+    }
+    else
+    {
+        <Card Pad="false" Hoverable="false">
+            <ChildContent>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800">
+                        <thead class="bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wide text-muted-custom dark:bg-slate-950/50">
+                        <tr>
+                            <th class="px-4 py-3 text-start"></th>
+                            <th class="px-4 py-3 text-start">Product</th>
+                            <th class="px-4 py-3 text-end">Price</th>
+                            <th class="px-4 py-3 text-start">Label</th>
+                            <th class="px-4 py-3 text-end">Discount %</th>
+                            <th class="px-4 py-3 text-start">Bag promo</th>
+                            <th class="px-4 py-3 text-end">Action</th>
+                        </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-slate-900">
+                        @foreach (var row in _rows)
+                        {
+                            <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
+                                <td class="px-4 py-3">
+                                    <img src="@($"{ProductImageStorage.PublicFolder}/{row.Product.ImageFile}")"
+                                         alt=""
+                                         onerror="this.src='https://dummyimage.com/40x40/55595c/fff';"
+                                         class="size-10 rounded-xl object-cover"/>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <p class="font-semibold text-slate-900 dark:text-white">@row.Product.Name</p>
+                                    <p class="text-xs text-muted-custom">@string.Join(", ", row.Product.Category)</p>
+                                </td>
+                                <td class="px-4 py-3 text-end font-medium text-slate-900 dark:text-white">@CurrencyDisplay.Format(row.Product.Price)</td>
+                                <td class="px-4 py-3">
+                                    <input class="@InpSm"
+                                           value="@row.Description"
+                                           maxlength="500"
+                                           @oninput="e => OnDescriptionChanged(row, e.Value?.ToString())"
+                                           placeholder="Reason / label"/>
+                                </td>
+                                <td class="px-4 py-3 text-end">
+                                    <input type="number"
+                                           min="0" max="100" step="1"
+                                           value="@row.Amount"
+                                           @oninput="e => OnAmountChanged(row, e.Value?.ToString())"
+                                           class="@InpSm text-end"/>
+                                </td>
+                                <td class="px-4 py-3">
+                                    @if (!string.IsNullOrWhiteSpace(row.BasketPromotionCode))
+                                    {
+                                        <code class="rounded-lg bg-slate-100 px-2 py-1 text-xs font-semibold dark:bg-slate-800">@row.BasketPromotionCode</code>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-xs text-muted-custom">—</span>
+                                    }
+                                </td>
+                                <td class="px-4 py-3 text-end">
+                                    <Button Variant="@(row.Dirty ? "primary" : "outline")"
+                                            Size="sm"
+                                            Type="button"
+                                            Disabled="@(row.Busy || !row.Dirty)"
+                                            OnClick="@(() => SaveAsync(row))">
+                                        @(row.Busy ? "Saving…" : row.Exists ? "Update" : "Save")
+                                    </Button>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </ChildContent>
+        </Card>
+    }
+
+    @if (!_loading && _rows.Count > 0 && _dirtyCount > 0)
+    {
+        <div class="pointer-events-none fixed inset-x-0 bottom-6 z-[90] flex justify-center px-4">
+            <div class="pointer-events-auto flex flex-wrap items-center gap-4 rounded-3xl border border-slate-200/80 bg-white/95 px-6 py-4 shadow-float backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-muted-custom">Sticky save rail</p>
+                    <p class="text-lg font-semibold text-slate-900 dark:text-white">@(_dirtyCount) edits staged</p>
+                </div>
+                <Button Variant="success"
+                        Size="lg"
+                        Type="button"
+                        Disabled="@(_bulkSaving || _dirtyCount == 0)"
+                        OnClick="SaveAllAsync">
+                    @(_bulkSaving ? "Publishing…" : "Save all drafts")
+                </Button>
+            </div>
+        </div>
+    }
+</section>
+
+@code {
+    private const string InpSm =
+        "w-full rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-900 outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100";
+    private readonly List<DiscountRow> _rows = new();
+    private bool _loading = true;
+    private bool _bulkSaving;
+    private string? _loadError;
+    private string? _flash;
+    private bool _flashOk;
+
+    private int _dirtyCount => _rows.Count(r => r.Dirty);
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            // 1 catalog call + 1 bulk discount call (replaces the previous N+1 GetDiscount loop).
+            var response = await Catalog.GetProducts(1, 100);
+            var products = (response.Products ?? Array.Empty<ProductModel>()).ToList();
+
+            var discountsByName = await DiscountService.GetAllDiscountsAsync(
+                products.Select(p => p.Name));
+
+            foreach (var p in products)
+            {
+                var existing = discountsByName.TryGetValue(p.Name, out var d)
+                    ? d
+                    : new ProductDiscount(false, 0, "", 0);
+
+                _rows.Add(new DiscountRow
+                {
+                    Product = p,
+                    Description = existing.Description,
+                    Amount = existing.Amount,
+                    Exists = existing.Exists,
+                    OriginalDescription = existing.Description,
+                    OriginalAmount = existing.Amount,
+                    BasketPromotionCode = existing.BasketPromotionCode,
+                });
+            }
+        }
+        catch (Exception ex)
+        {
+            _loadError = $"Could not load products: {ex.Message}";
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private void OnDescriptionChanged(DiscountRow row, string? value)
+    {
+        row.Description = value ?? string.Empty;
+    }
+
+    private void OnAmountChanged(DiscountRow row, string? value)
+    {
+        row.Amount = int.TryParse(value, out var n) ? Math.Clamp(n, 0, 100) : row.Amount;
+    }
+
+    private async Task SaveAsync(DiscountRow row)
+    {
+        if (row.Busy) return;
+
+        row.Busy = true;
+        _flash = null;
+        StateHasChanged();
+        try
+        {
+            var (ok, message) = await DiscountService.UpsertDiscountAsync(
+                row.Product.Name, row.Description ?? "", row.Amount);
+            _flashOk = ok;
+            _flash = message;
+            if (ok)
+            {
+                var refreshed = await DiscountService.GetAllDiscountsAsync(new[] { row.Product.Name });
+                if (refreshed.TryGetValue(row.Product.Name, out var d))
+                    row.BasketPromotionCode = d.BasketPromotionCode;
+
+                row.Exists = true;
+                row.OriginalDescription = row.Description ?? "";
+                row.OriginalAmount = row.Amount;
+            }
+        }
+        finally
+        {
+            row.Busy = false;
+        }
+    }
+
+    private async Task SaveAllAsync()
+    {
+        if (_bulkSaving) return;
+        var dirty = _rows.Where(r => r.Dirty).ToList();
+        if (dirty.Count == 0) return;
+
+        _bulkSaving = true;
+        _flash = null;
+        StateHasChanged();
+        try
+        {
+            var (ok, message, _, _) = await DiscountService.BulkUpsertDiscountsAsync(
+                dirty.Select(r => (r.Product.Name, (string?)r.Description, r.Amount)));
+
+            _flashOk = ok;
+            _flash = message;
+
+            if (ok)
+            {
+                var names = dirty.Select(r => r.Product.Name).ToList();
+                var refreshed = await DiscountService.GetAllDiscountsAsync(names);
+
+                foreach (var row in dirty)
+                {
+                    if (refreshed.TryGetValue(row.Product.Name, out var d))
+                        row.BasketPromotionCode = d.BasketPromotionCode;
+
+                    row.Exists = true;
+                    row.OriginalDescription = row.Description ?? "";
+                    row.OriginalAmount = row.Amount;
+                }
+            }
+        }
+        finally
+        {
+            _bulkSaving = false;
+        }
+    }
+
+    private sealed class DiscountRow
+    {
+        public ProductModel Product { get; set; } = default!;
+        public string? Description { get; set; }
+        public int Amount { get; set; }
+        public bool Busy { get; set; }
+        public bool Exists { get; set; }
+
+        public string BasketPromotionCode { get; set; } = "";
+
+        public string OriginalDescription { get; set; } = "";
+        public int OriginalAmount { get; set; }
+
+        public bool Dirty =>
+            (Description ?? "") != OriginalDescription || Amount != OriginalAmount;
+    }
+}

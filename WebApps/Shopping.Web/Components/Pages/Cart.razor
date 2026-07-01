@@ -1,0 +1,182 @@
+@page "/cart"
+@using Shopping.Web.Components.UI
+@attribute [Authorize(Policy = KeycloakPolicies.RequireCustomer)]
+@inject IBasketService BasketService
+@inject CurrentUser CurrentUser
+@inject ILogger<Cart> Logger
+@inject IStringLocalizer<Strings> Loc
+
+<PageTitle>@Loc["Cart_PageTitle"]</PageTitle>
+
+<section class="app-container space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+    <Breadcrumbs Items="@_crumbs" />
+
+    <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+            <h1 class="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">@Loc["Cart_Headline"]</h1>
+            <p class="mt-2 text-sm text-muted-custom">@Loc["Cart_Subtitle"]</p>
+        </div>
+        <Button Variant="outline" Type="button" Href="/products">@Loc["Cart_ContinueBrowsing"]</Button>
+    </div>
+
+    @if (cart.Items.Count == 0)
+    {
+        <EmptyState Title="@Loc["Cart_EmptyTitle"]"
+                    Description="@Loc["Cart_EmptyDesc"]">
+            <Leading><Icon Name="shopping-cart" class="h-7 w-7 text-primary-600" /></Leading>
+            <Actions>
+                <Button Variant="primary" Type="button" Href="/products">@Loc["Home_ExploreCatalog"]</Button>
+            </Actions>
+        </EmptyState>
+    }
+    else
+    {
+        <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-8 lg:items-start">
+            <div class="divide-y divide-slate-200/80 rounded-3xl border border-slate-200/80 bg-white shadow-card dark:divide-slate-800 dark:border-slate-700/80 dark:bg-slate-900">
+                @foreach (var cartItem in cart.Items)
+                {
+                    <article class="flex flex-wrap gap-4 p-5 sm:flex-nowrap sm:items-center">
+                        <div class="relative size-24 shrink-0 overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-800">
+                            <img src="https://dummyimage.com/96x96/1e293b/94a3b8&text=S" alt="" class="h-full w-full object-cover" />
+                        </div>
+                        <div class="min-w-0 flex-1 space-y-1">
+                            <p class="text-lg font-semibold text-slate-900 dark:text-white">@cartItem.ProductName</p>
+                            <p class="text-sm text-muted-custom">@Loc["Cart_ColorSku", cartItem.Color]</p>
+                            <div class="pt-3">
+                                <div class="inline-flex items-center rounded-2xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-950/60">
+                                    <button type="button"
+                                            class="inline-flex size-9 items-center justify-center rounded-xl text-slate-700 hover:bg-white dark:text-slate-100 dark:hover:bg-slate-800"
+                                            @onclick="@(() => ChangeQtyAsync(cartItem.ProductId, -1))">
+                                        <Icon Name="minus" class="h-4 w-4" />
+                                    </button>
+                                    <span class="min-w-[2.75rem] text-center font-semibold text-slate-900 dark:text-white">@cartItem.Quantity</span>
+                                    <button type="button"
+                                            class="inline-flex size-9 items-center justify-center rounded-xl text-slate-700 hover:bg-white dark:text-slate-100 dark:hover:bg-slate-800"
+                                            @onclick="@(() => ChangeQtyAsync(cartItem.ProductId, +1))">
+                                        <Icon Name="plus" class="h-4 w-4" />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-1 basis-full flex-col items-end gap-3 sm:flex-none">
+                            <p dir="ltr" class="text-xl font-bold text-slate-900 dark:text-white">@CurrencyDisplay.Format(cartItem.Price * cartItem.Quantity)</p>
+                            <button type="button"
+                                    class="inline-flex items-center gap-2 text-sm font-semibold text-red-600 hover:text-red-700 dark:text-red-400"
+                                    @onclick="@(() => RemoveAsync(cartItem.ProductId))">
+                                <Icon Name="trash-2" class="h-4 w-4" /> @Loc["Cart_Remove"]
+                            </button>
+                        </div>
+                    </article>
+                }
+            </div>
+
+            <aside class="mt-8 space-y-4 lg:sticky lg:top-28 lg:mt-0">
+                <Card Hoverable="false">
+                    <ChildContent>
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-muted-custom">@Loc["Cart_Totals"]</p>
+                        <dl class="mt-4 space-y-3">
+                            <div class="flex items-center justify-between text-sm">
+                                <dt class="text-muted-custom">@Loc["Cart_Merchandise"]</dt>
+                                <dd dir="ltr" class="font-semibold text-slate-900 dark:text-white">@CurrencyDisplay.Format(cart.TotalPrice)</dd>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-muted-custom">
+                                <dt>@Loc["Cart_EstimatedDuties"]</dt>
+                                <dd>@Loc["Cart_DutiesWaived"]</dd>
+                            </div>
+                            <PromotionCodeSection UserName="@CurrentUser.UserName"
+                                                  Cart="@cart"
+                                                  OnChanged="@ReloadCartSummaryAsync"/>
+                            <hr class="border-slate-200/80 dark:border-slate-800" />
+                            <div class="flex items-center justify-between text-lg font-bold text-slate-900 dark:text-white">
+                                <dt>@Loc["Cart_GrandTotal"]</dt>
+                                <dd dir="ltr">@CurrencyDisplay.Format(cart.TotalPrice)</dd>
+                            </div>
+                        </dl>
+                        <div class="mt-6">
+                            <Button Variant="primary" Type="button" Size="lg" Block="true" Href="/checkout">
+                                @Loc["Cart_ProceedCheckout"]
+                            </Button>
+                        </div>
+                        <div class="mt-3">
+                            <Button Variant="ghost" Type="button" Size="sm" Block="true" Href="/products">
+                                @Loc["Cart_KeepDiscovering"]
+                            </Button>
+                        </div>
+                    </ChildContent>
+                </Card>
+
+                <p class="text-xs leading-relaxed text-muted-custom px-2">
+                    @Loc["Cart_PolicyNote"]
+                </p>
+            </aside>
+        </div>
+    }
+</section>
+
+@code {
+    private IReadOnlyList<Breadcrumbs.BreadcrumbItem> _crumbs =
+    [
+        new("Home", "/"),
+        new("Cart", null),
+    ];
+
+    private ShoppingCartModel cart = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _crumbs =
+        [
+            new(Loc["Breadcrumb_Home"], "/"),
+            new(Loc["Cart_Breadcrumb"], null),
+        ];
+        Logger.LogInformation("cart page visited");
+        await ReloadAsync();
+    }
+
+    private async Task ReloadAsync()
+    {
+        await ReloadCartSummaryAsync();
+    }
+
+    private async Task ReloadCartSummaryAsync()
+    {
+        cart = await BasketService.LoadUserBasket(CurrentUser.UserName);
+        cart.Items ??= [];
+        if (string.IsNullOrWhiteSpace(cart.UserName))
+            cart.UserName = CurrentUser.UserName;
+    }
+
+    private async Task ChangeQtyAsync(Guid productId, int delta)
+    {
+        var item = cart.Items.FirstOrDefault(x => x.ProductId == productId);
+        if (item is null) return;
+
+        var next = item.Quantity + delta;
+        if (next <= 0)
+        {
+            await RemoveAsync(productId);
+            return;
+        }
+
+        if (next > 999) next = 999;
+        cart = await BasketService.LoadUserBasket(CurrentUser.UserName);
+        cart.Items ??= [];
+
+        item = cart.Items.FirstOrDefault(x => x.ProductId == productId);
+        if (item is null) return;
+
+        item.Quantity = next;
+        await BasketService.StoreBasket(new StoreBasketRequest(cart));
+        await ReloadAsync();
+    }
+
+    private async Task RemoveAsync(Guid productId)
+    {
+        Logger.LogInformation("Remove line {Product}", productId);
+        cart = await BasketService.LoadUserBasket(CurrentUser.UserName);
+        cart.Items ??= [];
+        cart.Items.RemoveAll(x => x.ProductId == productId);
+        await BasketService.StoreBasket(new StoreBasketRequest(cart));
+        await ReloadAsync();
+    }
+}
